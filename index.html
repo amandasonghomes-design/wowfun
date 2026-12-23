@@ -516,26 +516,26 @@ footer{border-top:2px dotted var(--line)}
   .banner-wrap .crew-banner{margin:0}
 }
 .menu-btn{
-  position:absolute; top:14px; left:14px; z-index:72;
-  width:54px; height:54px; min-height:54px; padding:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  position:absolute; top:10px; left:10px; z-index:72;
+  width:30px; height:30px; min-height:30px; padding:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
   border-radius:50%; border:2px solid var(--gold-bright);
   background:radial-gradient(circle at 36% 30%, rgba(122,82,40,.88), rgba(44,30,14,.82) 70%);
   box-shadow:0 8px 20px rgba(30,18,4,.45), inset 0 0 0 2px rgba(251,240,210,.35);
   -webkit-tap-highlight-color:transparent;
 }
 .menu-btn span{
-  display:block; width:23px; height:3px; border-radius:3px;
+  display:block; width:13px; height:2px; border-radius:2px;
   background:#f7e7bd; box-shadow:0 1px 2px rgba(0,0,0,.5);
   transition:transform .22s ease, opacity .18s ease;
 }
 .menu-btn:active{transform:scale(.96)}
 .menu-btn:focus-visible{outline:3px solid #fff3d9; outline-offset:2px}
-.menu-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn.open span:nth-child(1){transform:translateY(5px) rotate(45deg)}
 .menu-btn.open span:nth-child(2){opacity:0}
-.menu-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-btn.open span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .site-menu{
-  position:absolute; top:78px; left:14px; z-index:71;
+  position:absolute; top:48px; left:10px; z-index:71;
   width:min(344px, calc(100vw - 28px));
   padding:12px;
   border:2px solid var(--line);
@@ -574,8 +574,8 @@ footer{border-top:2px dotted var(--line)}
   color:#fff3d9; background:var(--red); border-radius:999px; padding:2px 8px;
 }
 @media (max-width:760px){
-  .menu-btn{top:12px; left:12px; width:52px; height:52px; min-height:52px}
-  .site-menu{top:74px; left:12px}
+  .menu-btn{top:9px; left:9px; width:30px; height:30px; min-height:30px}
+  .site-menu{top:47px; left:9px}
 }
 #top,#map-h,#fp-h{scroll-margin-top:16px}
 
@@ -589,6 +589,75 @@ footer{border-top:2px dotted var(--line)}
   color:#fff3d9; background:var(--red); border-radius:999px; padding:3px 10px;
 }
 .coming-card p{color:var(--muted); font-size:16.5px; margin-top:7px}
+
+/* ---------- Alliance book gathering guide ---------- */
+#book-locations{scroll-margin-top:16px}
+.book-progress{
+  position:sticky; top:10px; z-index:30;
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+  padding:14px 18px; margin:18px 0 6px;
+  border:1px solid var(--line); border-radius:18px 24px 16px 26px / 24px 18px 26px 16px;
+  background:linear-gradient(160deg,var(--paper2),var(--paper) 60%);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+}
+.book-progress .count{font-family:"Cinzel Decorative",serif; font-weight:700; font-size:21px; color:var(--gold); white-space:nowrap}
+.book-bar{flex:1 1 160px; height:14px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); overflow:hidden}
+.book-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--gold-bright),var(--red)); transition:width .35s ease}
+.book-progress .next{font-size:15.5px; color:var(--muted); font-weight:700}
+.book-filters{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 2px}
+.book-filters button{
+  border:1.5px solid var(--line); background:linear-gradient(160deg,var(--paper2),var(--paper));
+  color:var(--ink); border-radius:999px; padding:8px 16px; min-height:42px;
+  font-family:"Alegreya Sans",sans-serif; font-weight:800; font-size:14.5px;
+}
+.book-filters button.active{border-color:var(--gold-bright); box-shadow:0 0 0 2px var(--gold-bright) inset}
+.book-band{margin-top:30px}
+.book-band-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:12px}
+.book-band-head h3{font-size:clamp(20px,3.4vw,25px)}
+.book-band-head span{font-family:"IM Fell English",serif; font-style:italic; color:var(--muted); font-size:16.5px}
+.book-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:820px){.book-grid{grid-template-columns:1fr}}
+.book-card{
+  position:relative; display:flex; flex-direction:column; gap:7px;
+  padding:17px 18px 15px;
+  border:1px solid var(--line-soft); border-radius:18px 24px 16px 26px / 24px 18px 26px 16px;
+  background:
+    radial-gradient(260px 160px at 95% 0%, rgba(146,102,38,.15), transparent 70%),
+    linear-gradient(160deg,var(--paper2),var(--paper) 58%);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+}
+.book-card.found{opacity:.72}
+.book-card.found h4{text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:2px}
+.book-card[hidden]{display:none}
+.book-top{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
+.book-zone{font-family:"Alegreya Sans",sans-serif; font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:12px; color:var(--gold)}
+.danger-tag{
+  margin-left:auto; font-family:"Alegreya Sans",sans-serif; font-size:11px; font-weight:800;
+  letter-spacing:.09em; text-transform:uppercase; border-radius:999px; padding:3px 10px; white-space:nowrap;
+}
+.danger-tag.safe{background:var(--green-bg); color:var(--green); border:1px solid var(--green)}
+.danger-tag.careful{background:#f3e2b8; color:#7a5208; border:1px solid var(--gold-bright)}
+.danger-tag.danger{background:var(--red-bg); color:var(--red); border:1px solid var(--red)}
+.danger-tag.horde{background:var(--red); color:#fff3d9; border:1px solid #711c10}
+.danger-tag.unconfirmed{background:var(--purple-bg); color:var(--purple); border:1px solid var(--purple)}
+@media (prefers-color-scheme: dark){ .danger-tag.careful{background:#4a3a14; color:#f0cd7e} }
+.book-card h4{font-family:"Cinzel",serif; font-size:18.5px; line-height:1.25; margin:0}
+.book-spot{font-size:16.5px}
+.book-strategy{font-size:15.5px; color:var(--muted)}
+.book-strategy b{color:var(--ink)}
+.book-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:6px}
+.book-actions code.coord{font-size:14px; padding:8px 11px}
+.found-btn{
+  margin-left:auto; border:1.5px solid var(--green); background:transparent; color:var(--green);
+  border-radius:999px; padding:7px 15px; min-height:40px;
+  font-family:"Alegreya Sans",sans-serif; font-weight:800; font-size:14.5px;
+}
+.found-btn[aria-pressed="true"]{background:var(--green); color:#fff3d9}
+.reward-grid.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.reward-grid.four{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.reward-grid.four{grid-template-columns:1fr}}
+.route-list{margin:0; padding-left:24px; display:grid; gap:8px; font-size:16.5px}
+.route-list li::marker{font-family:"Alegreya Sans",sans-serif; font-weight:800; color:var(--red)}
 </style>
 </head>
 <body>
@@ -659,9 +728,9 @@ footer{border-top:2px dotted var(--line)}
         <span><b>Cozy Sleeping Bag Quest</b><small>Treasure map &amp; the six steps</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#book-locations" data-toast="📚 Book Locations — coming soon!">
+      <a href="#book-locations">
         <span class="menu-ico" aria-hidden="true">📚</span>
-        <span><b>Book Locations<span class="soon-tag">Soon</span></b><small>Readable books hidden in the world</small></span>
+        <span><b>Book Locations</b><small>Alliance book gathering, low → high level</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#more-quests" data-toast="🗺️ More Quest Lines — coming soon!">
@@ -1229,23 +1298,546 @@ footer{border-top:2px dotted var(--line)}
     </div>
   </section>
 
+  <section aria-labelledby="books-h" id="book-locations">
+    <div class="sec-head">
+      <p class="kicker">Book gathering · Alliance</p>
+      <h2 id="books-h">📚 The Library Books — low level to high</h2>
+      <p>About <strong>39–40 library books</strong> lie scattered across Azeroth, and <strong>any class</strong> can collect them. Pick one up, carry it to <strong>Garion Wendell</strong> in the Mage Tower, Mage Quarter of Stormwind (<code class="coord">/way Stormwind 49.0 86.4</code>), and hand it in for XP and silver. Some high-level books are handed to <strong>Jennea Cannon</strong>, nearby in the same tower. Mages get a bonus: after your first hand-in you learn <strong>Study</strong>, for making scrolls in a library.</p>
+    </div>
+
+    <div class="callout warn">
+      <div class="ico" aria-hidden="true">!</div>
+      <div>
+        <h3>Never delete a book</h3>
+        <p>As things stand, <strong>a deleted book cannot be looted again</strong> — that title is lost to your character for good. If your bags are full, bank it or hand it in, but never throw one away.</p>
+      </div>
+    </div>
+
+    <div class="reward-grid four" style="margin-top:14px">
+      <div class="reward-card"><div class="big">10 books</div><h3>Friend of the Library</h3><p>Choose a necklace: Scholarly Pendant or Erudite's Amulet. No level requirement — reachable at 19 with the route below.</p></div>
+      <div class="reward-card"><div class="big">20 books</div><h3>Greater Friend of the Library</h3><p>Level 20+: choose a ring — Field Researcher's Loop or Philanthropist's Ring.</p></div>
+      <div class="reward-card"><div class="big">25 books</div><h3>Greater Friend of the Library</h3><p>Level 35 quest: Truthseeker's Bow, Crest of Elucidation (shield) or Researcher's Night Light (off-hand) — all three need level 40 to wear.</p></div>
+      <div class="reward-card"><div class="big">35 books</div><h3>Greater Friend of the Library</h3><p>Level 50: a shield or necklace for near-complete collectors. You never need the Horde-capital books to get here.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="check-card">
+        <h3>⭐ Your safest first 10 (level 19, from Westfall)</h3>
+        <ol class="route-list">
+          <li><b>Rumi of Gnomeregan</b> — Sentinel Hill inn, Westfall. Free.</li>
+          <li><b>Bewitchments and Glamours</b> — Moonbrook house, Westfall.</li>
+          <li><b>Theocritus' Journal</b> — Tower of Azora, Elwynn. Then hand in at Stormwind.</li>
+          <li><b>Antonidas' Autobiography</b> — Deeprun Tram to Ironforge, Hall of Explorers.</li>
+          <li><b>Goaz Scrolls</b> — Wetlands excavation (via Loch Modan; grab flight paths).</li>
+          <li><b>Nar'thalas Almanac</b> — boat Menethil → Auberdine, Darkshore ruins.</li>
+          <li><b>Baxtan</b> — Ratchet, the Barrens (neutral town, safe).</li>
+          <li><b>Secrets of the Dreamers</b> — Cavern of Mists cave, Barrens.</li>
+          <li><b>Arcanic Systems Manual</b> — top of the Sludge Fen oil rig, Barrens.</li>
+          <li><b>Fury of the Land</b> — Grimtotem Post, Stonetalon. Necklace time! 🎉</li>
+        </ol>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="callout good">
+          <div class="ico" aria-hidden="true">✓</div>
+          <div>
+            <h3>Combine it with the Sleeping Bag trip</h3>
+            <p>Books 7–10 sit right on the sleeping bag route through the Barrens and Stonetalon. Do both in one journey, grab <strong>every flight path</strong> you pass (Sentinel Hill, Stormwind, Ironforge, Thelsamar, Menethil, Auberdine, Ratchet), and set your hearthstone to Stormwind for hand-ins.</p>
+          </div>
+        </div>
+        <div class="callout info">
+          <div class="ico" aria-hidden="true">?</div>
+          <div>
+            <h3>About the Horde-land books</h3>
+            <p>Brill, the Sepulcher and the Orgrimmar tablet are guarded Horde spots — death-runs at 19. <strong>Skip them for now</strong>; there are enough safe books for every reward. The one exception: <strong>Ambermill's NPCs are neutral to Alliance</strong>, so the Dalaran Digest is lootable if you can reach Silverpine. And remember, <strong>Rumi counts once</strong> whether you take the Westfall or Loch Modan copy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-progress" role="status" aria-live="polite">
+      <span class="count" id="bookCount">0 / 40 found</span>
+      <span class="book-bar" aria-hidden="true"><i id="bookBarFill"></i></span>
+      <span class="next" id="bookNext">Next reward: 10 books — Friend of the Library necklace</span>
+    </div>
+    <div class="book-filters" role="group" aria-label="Filter books">
+      <button type="button" class="active" data-book-filter="all">All 40 books</button>
+      <button type="button" data-book-filter="first10">⭐ Safest first 10</button>
+      <button type="button" data-book-filter="missing">Not found yet</button>
+    </div>
+    <p class="small" style="margin-top:10px">Tap <b>Mark found</b> as you collect each book to track your progress here. Coordinates are community-reported from the beta/live guides below and may shift slightly — the “where to look” description is your backup.</p>
+
+    <div class="book-band">
+      <div class="book-band-head"><h3>Levels 1–20 · Eastern Kingdoms</h3><span>Start here — most of these are a short run from Westfall and Stormwind.</span></div>
+      <div class="book-grid">
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Westfall · Lv 10–20</span><span class="danger-tag safe">Safe</span></div>
+          <h4>1. Rumi of Gnomeregan: The Collected Works</h4>
+          <p class="book-spot">Sentinel Hill inn, on the table just behind the innkeeper.</p>
+          <p class="book-strategy"><b>Safe.</b> You are already questing here — grab it on your next repair run. A second copy sits upstairs in the Stoutlager Inn, Thelsamar, Loch Modan (35.6, 48.9), but it <b>counts only once</b>.</p>
+          <div class="book-actions">
+            <code class="coord">/way Westfall 52.7 53.8 Rumi of Gnomeregan: The Collected Works</code>
+            <button class="copy-btn" type="button" data-copy="/way Westfall 52.7 53.8 Rumi of Gnomeregan: The Collected Works">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Westfall · Lv 10–20</span><span class="danger-tag careful">Careful</span></div>
+          <h4>2. Bewitchments and Glamours</h4>
+          <p class="book-spot">Moonbrook — the first house as you enter the village from the east.</p>
+          <p class="book-strategy"><b>Careful.</b> Level ~15 Defias wander Moonbrook; slip in along the road, loot, and slip out. Easy at 19 if you don't pull the whole street.</p>
+          <div class="book-actions">
+            <code class="coord">/way Westfall 45.4 70.5 Bewitchments and Glamours</code>
+            <button class="copy-btn" type="button" data-copy="/way Westfall 45.4 70.5 Bewitchments and Glamours">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Elwynn Forest · Lv 1–10</span><span class="danger-tag safe">Safe</span></div>
+          <h4>3. Archmage Theocritus&#x27; Research Journal</h4>
+          <p class="book-spot">Tower of Azora, east of Goldshire — third floor, on the table by the stairs.</p>
+          <p class="book-strategy"><b>Safe.</b> Friendly tower, no fighting. Pair it with a Stormwind trip and hand your first books in on the same visit.</p>
+          <div class="book-actions">
+            <code class="coord">/way Elwynn Forest 65.4 70.1 Archmage Theocritus&#x27; Research Journal</code>
+            <button class="copy-btn" type="button" data-copy="/way Elwynn Forest 65.4 70.1 Archmage Theocritus&#x27; Research Journal">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Ironforge · Lv City</span><span class="danger-tag safe">Safe</span></div>
+          <h4>4. Archmage Antonidas: The Unabridged Autobiography</h4>
+          <p class="book-spot">Hall of Explorers, on the large table in the back room.</p>
+          <p class="book-strategy"><b>Safe.</b> Ride the Deeprun Tram from Stormwind, grab the Ironforge flight path while you are there, and this book is free.</p>
+          <div class="book-actions">
+            <code class="coord">/way Ironforge 75.7 10.5 Archmage Antonidas: The Unabridged Autobiography</code>
+            <button class="copy-btn" type="button" data-copy="/way Ironforge 75.7 10.5 Archmage Antonidas: The Unabridged Autobiography">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Loch Modan · Lv 10–20</span><span class="danger-tag careful">Careful</span></div>
+          <h4>5. Runes of the Sorcerer-Kings</h4>
+          <p class="book-spot">Mo'grosh Stronghold ogre cave in the northeast — take the left path, past the two ogres.</p>
+          <p class="book-strategy"><b>Careful.</b> The ogres hit hard for the level. Wait for a gap, or bring a friend; if it goes wrong, run out and reset rather than fighting deep in the cave.</p>
+          <div class="book-actions">
+            <code class="coord">/way Loch Modan 77.5 14.1 Runes of the Sorcerer-Kings</code>
+            <button class="copy-btn" type="button" data-copy="/way Loch Modan 77.5 14.1 Runes of the Sorcerer-Kings">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Duskwood · Lv 18–30</span><span class="danger-tag careful">Careful</span></div>
+          <h4>6. Crimes Against Anatomy</h4>
+          <p class="book-spot">Raven Hill Crypt — westernmost entrance, down the stairs, on the bench at the very end.</p>
+          <p class="book-strategy"><b>Careful.</b> Undead patrol the crypt and Duskwood mobs are above your level at 19. Sneak or corpse-run; much easier at 25+.</p>
+          <div class="book-actions">
+            <code class="coord">/way Duskwood 16.7 28.5 Crimes Against Anatomy</code>
+            <button class="copy-btn" type="button" data-copy="/way Duskwood 16.7 28.5 Crimes Against Anatomy">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Wetlands · Lv 20–30</span><span class="danger-tag careful">Careful</span></div>
+          <h4>7. Goaz Scrolls</h4>
+          <p class="book-spot">Whelgar's Excavation Site, lower level — keep to the right as you descend.</p>
+          <p class="book-strategy"><b>Careful.</b> Excavation mobs are around your level. Grab the Menethil Harbor flight path first, then boat to Darkshore for the next book.</p>
+          <div class="book-actions">
+            <code class="coord">/way Wetlands 33.6 47.9 Goaz Scrolls</code>
+            <button class="copy-btn" type="button" data-copy="/way Wetlands 33.6 47.9 Goaz Scrolls">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Silverpine Forest · Lv 10–20</span><span class="danger-tag careful">Neutral NPCs</span></div>
+          <h4>8. The Dalaran Digest, Vol. 23</h4>
+          <p class="book-spot">Ambermill — main hall of the large building, on the shelf in front of you as you enter.</p>
+          <p class="book-strategy"><b>Surprisingly safe.</b> The Ambermill NPCs are <b>neutral to Alliance</b>, so you can walk in and loot. The run through Hillsbrad/Silverpine is the dangerous part — stick to the road and water's edge.</p>
+          <div class="book-actions">
+            <code class="coord">/way Silverpine Forest 63.5 63.1 The Dalaran Digest, Vol. 23</code>
+            <button class="copy-btn" type="button" data-copy="/way Silverpine Forest 63.5 63.1 The Dalaran Digest, Vol. 23">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Tirisfal Glades · Lv 1–10 · Horde</span><span class="danger-tag horde">Horde land</span></div>
+          <h4>9. The Apothecary&#x27;s Metaphysical Primer</h4>
+          <p class="book-spot">Brill — on the shelf inside the alchemy shop.</p>
+          <p class="book-strategy"><b>Horde town.</b> Guards will attack on sight. At 19 this is a death-run: charge in, loot, die, corpse-run out. Save it for later — you don't need it for the first rewards.</p>
+          <div class="book-actions">
+            <code class="coord">/way Tirisfal Glades 59.4 52.3 The Apothecary&#x27;s Metaphysical Primer</code>
+            <button class="copy-btn" type="button" data-copy="/way Tirisfal Glades 59.4 52.3 The Apothecary&#x27;s Metaphysical Primer">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Silverpine Forest · Lv 10–20 · Horde</span><span class="danger-tag horde">Horde land</span></div>
+          <h4>10. Ataeric: On Arcane Curiosities</h4>
+          <p class="book-spot">The Sepulcher — bottom floor of the crypt, on the shelf next to the armorer.</p>
+          <p class="book-strategy"><b>Deep Horde territory.</b> Guards plus Horde players questing nearby. Skip until you are much higher level or travelling in a group.</p>
+          <div class="book-actions">
+            <code class="coord">/way Silverpine Forest 43.4 41.2 Ataeric: On Arcane Curiosities</code>
+            <button class="copy-btn" type="button" data-copy="/way Silverpine Forest 43.4 41.2 Ataeric: On Arcane Curiosities">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="book-band">
+      <div class="book-band-head"><h3>Levels 1–20 · Kalimdor</h3><span>Combine these with the Sleeping Bag trip — you pass almost every one of them.</span></div>
+      <div class="book-grid">
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Darkshore · Lv 10–20</span><span class="danger-tag careful">Careful</span></div>
+          <h4>11. Nar&#x27;thalas Almanac, Vol. 74</h4>
+          <p class="book-spot">Ruins of Mathystra, north of Auberdine — on the stairs above the flooded ground floor.</p>
+          <p class="book-strategy"><b>Careful.</b> Naga and ghosts haunt the ruins. Boat from Menethil Harbor to Auberdine, grab the flight path, then run north along the coast.</p>
+          <div class="book-actions">
+            <code class="coord">/way Darkshore 59.6 22.2 Nar&#x27;thalas Almanac, Vol. 74</code>
+            <button class="copy-btn" type="button" data-copy="/way Darkshore 59.6 22.2 Nar&#x27;thalas Almanac, Vol. 74">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">The Barrens · Lv 10–25</span><span class="danger-tag safe">Safe</span></div>
+          <h4>12. Baxtan: On Destructive Magics</h4>
+          <p class="book-spot">Ratchet — engineering building behind the flight master, near Gazlowe.</p>
+          <p class="book-strategy"><b>Safe.</b> Ratchet is a neutral goblin town; Alliance are welcome. Grab the flight path — you will use it on the Sleeping Bag run too.</p>
+          <div class="book-actions">
+            <code class="coord">/way The Barrens 62.7 36.3 Baxtan: On Destructive Magics</code>
+            <button class="copy-btn" type="button" data-copy="/way The Barrens 62.7 36.3 Baxtan: On Destructive Magics">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">The Barrens · Lv 10–25</span><span class="danger-tag careful">Careful</span></div>
+          <h4>13. Secrets of the Dreamers</h4>
+          <p class="book-spot">Cavern of Mists, last room of the cave. Cave mouth is at 46.0, 36.5 — you do <b>not</b> enter the Wailing Caverns dungeon.</p>
+          <p class="book-strategy"><b>Careful.</b> Druids and beasts guard the cave. Follow the cave to the end, loot, and hearth or run back to Ratchet.</p>
+          <div class="book-actions">
+            <code class="coord">/way The Barrens 52.8 54.7 Secrets of the Dreamers</code>
+            <button class="copy-btn" type="button" data-copy="/way The Barrens 52.8 54.7 Secrets of the Dreamers">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">The Barrens · Lv 10–25</span><span class="danger-tag careful">Careful</span></div>
+          <h4>14. Arcanic Systems Manual</h4>
+          <p class="book-spot">Sludge Fen oil rig in the northeast Barrens — control room at the very top.</p>
+          <p class="book-strategy"><b>Careful.</b> Climb the rig carefully; venture-company mobs patrol below. The view from the top is worth it.</p>
+          <div class="book-actions">
+            <code class="coord">/way The Barrens 56.3 8.8 Arcanic Systems Manual</code>
+            <button class="copy-btn" type="button" data-copy="/way The Barrens 56.3 8.8 Arcanic Systems Manual">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="1">
+          <div class="book-top"><span class="book-zone">Stonetalon Mountains · Lv 15–27</span><span class="danger-tag careful">Careful</span></div>
+          <h4>15. Fury of the Land</h4>
+          <p class="book-spot">Grimtotem Post — on a barrel in the tent beside the large totem.</p>
+          <p class="book-strategy"><b>Careful.</b> Grimtotem tauren patrol the post. This is right by Sleeping Bag stops 3–4, so grab it on that trip and save a second journey.</p>
+          <div class="book-actions">
+            <code class="coord">/way Stonetalon Mountains 74.4 85.7 Fury of the Land</code>
+            <button class="copy-btn" type="button" data-copy="/way Stonetalon Mountains 74.4 85.7 Fury of the Land">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Orgrimmar · Lv City · Horde</span><span class="danger-tag horde">Horde land</span></div>
+          <h4>16. The Lessons of Ta&#x27;zo</h4>
+          <p class="book-spot">Darkbriar Lodge, Valley of Spirits — the large stone tablet.</p>
+          <p class="book-strategy"><b>Horde capital.</b> Very dangerous at any low level: city guards will swarm you. Leave this one until high level — there are plenty of books without it.</p>
+          <div class="book-actions">
+            <code class="coord">/way Orgrimmar 38.6 78.4 The Lessons of Ta&#x27;zo</code>
+            <button class="copy-btn" type="button" data-copy="/way Orgrimmar 38.6 78.4 The Lessons of Ta&#x27;zo">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="book-band">
+      <div class="book-band-head"><h3>Levels 25–45 · The mid-level sweep</h3><span>Come back for these as you level through the zones — most sit inside enemy camps.</span></div>
+      <div class="book-grid">
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Thousand Needles · Lv 25–35</span><span class="danger-tag careful">Careful</span></div>
+          <h4>17. Geomancy: The Stone-Cold Truth</h4>
+          <p class="book-spot">Darkcloud Pinnacle — large hut on the left. The path up starts at 31.9, 38.5, over rope bridges.</p>
+          <p class="book-strategy"><b>Careful.</b> One guard watches the hut. Cross the bridges slowly — falling here is the real boss.</p>
+          <div class="book-actions">
+            <code class="coord">/way Thousand Needles 34.4 40.0 Geomancy: The Stone-Cold Truth</code>
+            <button class="copy-btn" type="button" data-copy="/way Thousand Needles 34.4 40.0 Geomancy: The Stone-Cold Truth">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Stranglethorn Vale · Lv 30–45</span><span class="danger-tag careful">Careful</span></div>
+          <h4>18. Basilisks: Should Petrification be Feared?</h4>
+          <p class="book-spot">On the large table in front of the basilisk cave; the path in starts around 37.1, 48.8.</p>
+          <p class="book-strategy"><b>Careful.</b> Basilisks and trolls nearby, and STV is contested ground. Loot fast and keep moving.</p>
+          <div class="book-actions">
+            <code class="coord">/way Stranglethorn Vale 41.3 50.9 Basilisks: Should Petrification be Feared?</code>
+            <button class="copy-btn" type="button" data-copy="/way Stranglethorn Vale 41.3 50.9 Basilisks: Should Petrification be Feared?">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Alterac Mountains · Lv 30–40</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>19. Defensive Magics 101</h4>
+          <p class="book-spot">Ogre tower at the crossroads (Gallows' Corner).</p>
+          <p class="book-strategy"><b>Dangerous.</b> A level ~40 ogre guards it. Trick: hide in the corner behind the box while he walks down to the stairs, then loot and run.</p>
+          <div class="book-actions">
+            <code class="coord">/way Alterac Mountains 48.4 57.6 Defensive Magics 101</code>
+            <button class="copy-btn" type="button" data-copy="/way Alterac Mountains 48.4 57.6 Defensive Magics 101">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Arathi Highlands · Lv 30–40</span><span class="danger-tag careful">Careful</span></div>
+          <h4>20. A Web of Lies: Debunking Myths and Legends</h4>
+          <p class="book-spot">Witherbark Village — eastern hut, behind the scrolls.</p>
+          <p class="book-strategy"><b>Sneaky.</b> You can loot it <b>through the tent wall</b> from inside the tent behind the scrolls, without fighting the village.</p>
+          <div class="book-actions">
+            <code class="coord">/way Arathi Highlands 73.6 65.2 A Web of Lies: Debunking Myths and Legends</code>
+            <button class="copy-btn" type="button" data-copy="/way Arathi Highlands 73.6 65.2 A Web of Lies: Debunking Myths and Legends">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Dustwallow Marsh · Lv 35–45</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>21. RwlRwlRwlRwl</h4>
+          <p class="book-spot">In the furnace in the middle of the murloc camp at Witch Hill.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Murlocs everywhere — they will swarm. Clear a path, grab it, and don't stop running.</p>
+          <div class="book-actions">
+            <code class="coord">/way Dustwallow Marsh 57.2 20.8 RwlRwlRwlRwl</code>
+            <button class="copy-btn" type="button" data-copy="/way Dustwallow Marsh 57.2 20.8 RwlRwlRwlRwl">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Desolace · Lv 30–40</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>22. Demons and You</h4>
+          <p class="book-spot">Thunder Axe Fortress — large building in the inner ring.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Burning Blade cultists hold the fortress. Wait for patrol gaps or bring a friend.</p>
+          <div class="book-actions">
+            <code class="coord">/way Desolace 55.1 26.2 Demons and You</code>
+            <button class="copy-btn" type="button" data-copy="/way Desolace 55.1 26.2 Demons and You">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Badlands · Lv 35–45</span><span class="danger-tag careful">Careful</span></div>
+          <h4>23. Mummies: A Guide to the Unsavory Undead</h4>
+          <p class="book-spot">In the crypt above the dwarf camp, beside two bodies.</p>
+          <p class="book-strategy"><b>Careful.</b> Undead in and around the crypt. The dwarf camp below is a safe place to recover.</p>
+          <div class="book-actions">
+            <code class="coord">/way Badlands 56.7 39.9 Mummies: A Guide to the Unsavory Undead</code>
+            <button class="copy-btn" type="button" data-copy="/way Badlands 56.7 39.9 Mummies: A Guide to the Unsavory Undead">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Swamp of Sorrows · Lv 35–45</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>24. Sanguine Sorcery</h4>
+          <p class="book-spot">Temple of Atal'Hakkar — top level, at the back.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Dragonkin and trolls guard the temple steps. Much easier once the zone is green to you.</p>
+          <div class="book-actions">
+            <code class="coord">/way Swamp of Sorrows 70.0 51.0 Sanguine Sorcery</code>
+            <button class="copy-btn" type="button" data-copy="/way Swamp of Sorrows 70.0 51.0 Sanguine Sorcery">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Swamp of Sorrows · Lv 35–45</span><span class="danger-tag unconfirmed">Unconfirmed</span></div>
+          <h4>25. A Luddite&#x27;s Guide to Caring for Your Demonic Pet</h4>
+          <p class="book-spot">Fallow Sanctuary — inside a cage. Loot the Rusted Cage Key from the Lost Ones nearby to open it.</p>
+          <p class="book-strategy"><b>Unconfirmed.</b> One player list says this copy was removed. Check when you pass, but don't make a special trip for it.</p>
+          <div class="book-actions">
+            <code class="coord">/way Swamp of Sorrows 61.4 22.4 A Luddite&#x27;s Guide to Caring for Your Demonic Pet</code>
+            <button class="copy-btn" type="button" data-copy="/way Swamp of Sorrows 61.4 22.4 A Luddite&#x27;s Guide to Caring for Your Demonic Pet">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="book-band">
+      <div class="book-band-head"><h3>Levels 40–60 · The high-level shelves</h3><span>Endgame collecting — several sit in elite camps, so patience and stealth beat fighting.</span></div>
+      <div class="book-grid">
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">The Hinterlands · Lv 40–50</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>26. Venomous Journeys</h4>
+          <p class="book-spot">Shadra'Alor — first pyramid on the left, against the half-circle wall.</p>
+          <p class="book-strategy"><b>Sneaky.</b> Trick: pull the mob from the pyramid, jump, and loot the book through the wall before it reaches you.</p>
+          <div class="book-actions">
+            <code class="coord">/way The Hinterlands 36.0 72.8 Venomous Journeys</code>
+            <button class="copy-btn" type="button" data-copy="/way The Hinterlands 36.0 72.8 Venomous Journeys">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Searing Gorge · Lv 43–50</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>27. A Mind of Metal</h4>
+          <p class="book-spot">The Cauldron — inside a tent, with a Dark Iron dwarf beside it.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Dark Iron dwarves everywhere. Wait for the tent's occupant to wander, or clear him quickly.</p>
+          <div class="book-actions">
+            <code class="coord">/way Searing Gorge 37.8 49.3 A Mind of Metal</code>
+            <button class="copy-btn" type="button" data-copy="/way Searing Gorge 37.8 49.3 A Mind of Metal">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Tanaris · Lv 40–50</span><span class="danger-tag careful">Careful</span></div>
+          <h4>28. Legends of the Tidesages</h4>
+          <p class="book-spot">Lost Rigger Cove — bookshelf in the middle building.</p>
+          <p class="book-strategy"><b>Careful.</b> Pirates hold the cove. Slip between patrols along the beach.</p>
+          <div class="book-actions">
+            <code class="coord">/way Tanaris 72.6 47.5 Legends of the Tidesages</code>
+            <button class="copy-btn" type="button" data-copy="/way Tanaris 72.6 47.5 Legends of the Tidesages">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Feralas · Lv 40–50</span><span class="danger-tag unconfirmed">Unconfirmed</span></div>
+          <h4>29. The Liminal and the Arcane</h4>
+          <p class="book-spot">Reported in northern Feralas at these coordinates.</p>
+          <p class="book-strategy"><b>Unconfirmed.</b> Not on every player list — check it when you are questing nearby rather than travelling just for it.</p>
+          <div class="book-actions">
+            <code class="coord">/way Feralas 50.6 15.7 The Liminal and the Arcane</code>
+            <button class="copy-btn" type="button" data-copy="/way Feralas 50.6 15.7 The Liminal and the Arcane">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Azshara · Lv 48–55</span><span class="danger-tag careful">Careful</span></div>
+          <h4>30. Everyday Etiquette</h4>
+          <p class="book-spot">North of the flight path, before the Haldarr ruins.</p>
+          <p class="book-strategy"><b>Careful.</b> Satyrs roam the ruins. Grab the Azshara flight path first so the trip back is easy.</p>
+          <div class="book-actions">
+            <code class="coord">/way Azshara 20.7 62.0 Everyday Etiquette</code>
+            <button class="copy-btn" type="button" data-copy="/way Azshara 20.7 62.0 Everyday Etiquette">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Felwood · Lv 48–55</span><span class="danger-tag careful">Careful</span></div>
+          <h4>31. Northern Kalimdor Comprehensive Guide</h4>
+          <p class="book-spot">Timbermaw Hold tunnel — halfway through, left of the bridge.</p>
+          <p class="book-strategy"><b>Careful.</b> Timbermaw furbolgs may be hostile until you raise reputation. Run through and loot on the way.</p>
+          <div class="book-actions">
+            <code class="coord">/way Felwood 65.2 3.3 Northern Kalimdor Comprehensive Guide</code>
+            <button class="copy-btn" type="button" data-copy="/way Felwood 65.2 3.3 Northern Kalimdor Comprehensive Guide">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Blasted Lands · Lv 47–55</span><span class="danger-tag careful">Careful</span></div>
+          <h4>32. Conjurer&#x27;s Codex</h4>
+          <p class="book-spot">In the rubble along the road, middle of the zone.</p>
+          <p class="book-strategy"><b>Careful.</b> Demons and ogres near the road. One of the easier high-level books — no camp to fight through.</p>
+          <div class="book-actions">
+            <code class="coord">/way Blasted Lands 55.4 32.2 Conjurer&#x27;s Codex</code>
+            <button class="copy-btn" type="button" data-copy="/way Blasted Lands 55.4 32.2 Conjurer&#x27;s Codex">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Burning Steppes · Lv 50–58</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>33. Stonewrought Design</h4>
+          <p class="book-spot">Blackrock Mountain — past Lothos Riftwaker, inside the mountain.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Elite Dark Iron dwarves. Combine with the next book on the same trip in.</p>
+          <div class="book-actions">
+            <code class="coord">/way Burning Steppes 31.1 30.1 Stonewrought Design</code>
+            <button class="copy-btn" type="button" data-copy="/way Burning Steppes 31.1 30.1 Stonewrought Design">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Burning Steppes · Lv 50–58</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>34. Magma or Lava?</h4>
+          <p class="book-spot">Blackrock Mountain — at the tomb by the summoning stone.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Same trip as Stonewrought Design: grab both, then leave the mountain the way you came.</p>
+          <div class="book-actions">
+            <code class="coord">/way Burning Steppes 29.0 28.9 Magma or Lava?</code>
+            <button class="copy-btn" type="button" data-copy="/way Burning Steppes 29.0 28.9 Magma or Lava?">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Western Plaguelands · Lv 51–58</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>35. Necromancy 101</h4>
+          <p class="book-spot">Caer Darrow — upstairs in the Scholomance building, on a table. Outside the instance; no dungeon run needed.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Undead and cultists on the island. The bridge approach is the safest way in.</p>
+          <div class="book-actions">
+            <code class="coord">/way Western Plaguelands 69.4 72.8 Necromancy 101</code>
+            <button class="copy-btn" type="button" data-copy="/way Western Plaguelands 69.4 72.8 Necromancy 101">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Western Plaguelands · Lv 51–58</span><span class="danger-tag careful">Careful</span></div>
+          <h4>36. Undead Potatoes</h4>
+          <p class="book-spot">Felstone Field — second floor of the house beside the barn.</p>
+          <p class="book-strategy"><b>Careful.</b> Scourge farmers guard the field. Clear the house floor by floor.</p>
+          <div class="book-actions">
+            <code class="coord">/way Western Plaguelands 38.3 54.6 Undead Potatoes</code>
+            <button class="copy-btn" type="button" data-copy="/way Western Plaguelands 38.3 54.6 Undead Potatoes">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Eastern Plaguelands · Lv 53–60</span><span class="danger-tag safe">Safe</span></div>
+          <h4>37. A Study of the Light</h4>
+          <p class="book-spot">Inside Light's Hope Chapel.</p>
+          <p class="book-strategy"><b>Safe.</b> A friendly chapel in a deadly zone — grab the flight path and rest here between Plaguelands books.</p>
+          <div class="book-actions">
+            <code class="coord">/way Eastern Plaguelands 71.8 48.2 A Study of the Light</code>
+            <button class="copy-btn" type="button" data-copy="/way Eastern Plaguelands 71.8 48.2 A Study of the Light">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Eastern Plaguelands · Lv 53–60</span><span class="danger-tag careful">Careful</span></div>
+          <h4>38. The Knight and the Lady</h4>
+          <p class="book-spot">Burnt house at Blackwood Lake.</p>
+          <p class="book-strategy"><b>Careful.</b> Wait for the bats to fly away from the house before you step in and loot.</p>
+          <div class="book-actions">
+            <code class="coord">/way Eastern Plaguelands 47.3 42.3 The Knight and the Lady</code>
+            <button class="copy-btn" type="button" data-copy="/way Eastern Plaguelands 47.3 42.3 The Knight and the Lady">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Eastern Plaguelands · Lv 53–60</span><span class="danger-tag danger">Dangerous</span></div>
+          <h4>39. The Scourge: Undead Menace</h4>
+          <p class="book-spot">On the bridge in front of Stratholme, on the zone side — no need to enter the city.</p>
+          <p class="book-strategy"><b>Dangerous.</b> Elite undead patrol the approach. Loot from the bridge and retreat immediately.</p>
+          <div class="book-actions">
+            <code class="coord">/way Eastern Plaguelands 26.5 14.5 The Scourge: Undead Menace</code>
+            <button class="copy-btn" type="button" data-copy="/way Eastern Plaguelands 26.5 14.5 The Scourge: Undead Menace">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+        <article class="book-card" data-first10="0">
+          <div class="book-top"><span class="book-zone">Winterspring · Lv 55–60</span><span class="danger-tag safe">Safe</span></div>
+          <h4>40. Ka-Boom!</h4>
+          <p class="book-spot">Everlook, the neutral goblin town.</p>
+          <p class="book-strategy"><b>Safe.</b> A friendly town book to finish the set — grab the flight path while you are there.</p>
+          <div class="book-actions">
+            <code class="coord">/way Winterspring 60.4 37.4 Ka-Boom!</code>
+            <button class="copy-btn" type="button" data-copy="/way Winterspring 60.4 37.4 Ka-Boom!">Copy /way</button>
+            <button class="found-btn" type="button" aria-pressed="false">Mark found</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="more-h">
     <div class="sec-head">
       <p class="kicker">More adventures</p>
       <h2 id="more-h">Coming soon to this map table</h2>
       <p>New guides will be pinned here, in the same step-by-step style. Tap the ☰ menu on the banner any time to jump between them.</p>
     </div>
-    <div class="grid2">
-      <div class="check-card coming-card" id="book-locations">
-        <span class="coming-ico" aria-hidden="true">📚</span>
-        <h3>Book Locations <span class="soon-tag">Coming soon</span></h3>
-        <p>The readable books tucked away in starting zones and cities — where each one sits, its coordinates, and how to reach it safely. This guide is being prepared and will land here soon.</p>
-      </div>
-      <div class="check-card coming-card" id="more-quests">
-        <span class="coming-ico" aria-hidden="true">🗺️</span>
-        <h3>More Quest Lines <span class="soon-tag">Coming soon</span></h3>
-        <p>More hidden quest lines, drawn as treasure maps with every boat, flight and run explained — one adventure at a time, just like the sleeping bag chain above.</p>
-      </div>
+    <div class="check-card coming-card" id="more-quests">
+      <span class="coming-ico" aria-hidden="true">🗺️</span>
+      <h3>More Quest Lines <span class="soon-tag">Coming soon</span></h3>
+      <p>More hidden quest lines, drawn as treasure maps with every boat, flight and run explained — one adventure at a time, just like the sleeping bag chain and the book hunt above.</p>
     </div>
   </section>
 
@@ -1260,6 +1852,8 @@ footer{border-top:2px dotted var(--line)}
       <li><a href="https://forever.wowfun.fyi/en/quests/cozy-sleeping-bag/" target="_blank" rel="noopener">ForeverDB / wowfun — Cozy Sleeping Bag quest locations</a></li>
       <li><a href="https://space4games.com/en/games-en/wow-forever-beginner-tips/" target="_blank" rel="noopener">SPACE4GAMES — WoW Forever beginner tips (sleeping bag &amp; camps)</a></li>
       <li><a href="https://wowforeveratlas.com/boat-routes-guide" target="_blank" rel="noopener">Forever Atlas — Boat routes: Stormwind Harbor, Auberdine, Menethil, Southshore</a></li>
+      <li><a href="https://wowforever.be/guides/library-books/" target="_blank" rel="noopener">WoW Forever (wowforever.be) — Library books: all 39 locations, rewards and hand-ins</a></li>
+      <li><a href="https://thewowdb.com/wow-forever/guides/library-books/" target="_blank" rel="noopener">TheWoWDB — WoW Forever library books: all locations and rewards (updated 22 Dec 2026)</a></li>
     </ul>
     <p class="small" style="margin-top:14px">Good luck, and happy napping. The bag is worth the run. ✦</p>
   </footer>
@@ -1483,6 +2077,64 @@ footer{border-top:2px dotted var(--line)}
     setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
   }, {passive:false});
   window.addEventListener('resize', function(){ if (!lightbox.hidden) applyScale(true); });
+
+
+  /* ---------- book gathering: found marks + filters ---------- */
+  var bookCards = Array.prototype.slice.call(document.querySelectorAll('.book-card'));
+  var bookCount = document.getElementById('bookCount');
+  var bookBarFill = document.getElementById('bookBarFill');
+  var bookNext = document.getElementById('bookNext');
+  var bookFilter = 'all';
+  function refreshBooks(){
+    var found = bookCards.filter(function(c){ return c.classList.contains('found'); }).length;
+    if (bookCount) bookCount.textContent = found + ' / ' + bookCards.length + ' found';
+    if (bookBarFill) bookBarFill.style.width = (bookCards.length ? (found / bookCards.length * 100) : 0) + '%';
+    if (bookNext) {
+      bookNext.textContent =
+        found < 10 ? 'Next reward: 10 books — Friend of the Library necklace' :
+        found < 20 ? 'Next reward: 20 books — ring (level 20+)' :
+        found < 25 ? 'Next reward: 25 books — bow / shield / off-hand (level 35 quest)' :
+        found < 35 ? 'Next reward: 35 books — shield or necklace (level 50)' :
+        'Every library reward unlocked — master collector! 🎉';
+    }
+    bookCards.forEach(function(card){
+      var show = bookFilter === 'all' ||
+        (bookFilter === 'first10' && card.getAttribute('data-first10') === '1') ||
+        (bookFilter === 'missing' && !card.classList.contains('found'));
+      card.hidden = !show;
+    });
+    document.querySelectorAll('.book-band').forEach(function(band){
+      var any = Array.prototype.some.call(band.querySelectorAll('.book-card'), function(c){ return !c.hidden; });
+      band.style.display = any ? '' : 'none';
+    });
+  }
+  bookCards.forEach(function(card){
+    var btn = card.querySelector('.found-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var nowFound = !card.classList.contains('found');
+      card.classList.toggle('found', nowFound);
+      btn.setAttribute('aria-pressed', nowFound ? 'true' : 'false');
+      btn.textContent = nowFound ? '✓ Found' : 'Mark found';
+      refreshBooks();
+      if (nowFound) {
+        var found = bookCards.filter(function(c){ return c.classList.contains('found'); }).length;
+        if (found === 10 || found === 20 || found === 25 || found === 35) {
+          showToast('🎉 ' + found + ' books — a library reward is waiting in Stormwind!');
+        }
+      }
+    });
+  });
+  document.querySelectorAll('[data-book-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bookFilter = btn.getAttribute('data-book-filter');
+      document.querySelectorAll('[data-book-filter]').forEach(function(b){
+        b.classList.toggle('active', b === btn);
+      });
+      refreshBooks();
+    });
+  });
+  refreshBooks();
 
   pins.forEach(function(pin){
     var n = pin.getAttribute('data-step');
