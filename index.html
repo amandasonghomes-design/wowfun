@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Sleeping Bag Quest Map — Alliance Level 19, from Westfall</title>
-<meta name="description" content="Step-by-step diagram map for the Cozy Sleeping Bag quest in WoW Forever, Alliance from Westfall at level 19: every boat, flight path and run explained.">
+<title>WoW Forever Quest Atlas — Sleeping Bag &amp; Library Books</title>
+<meta name="description" content="WoW Forever quest atlas for Alliance from Westfall: the Cozy Sleeping Bag treasure map and the Alliance library book gathering guide, low level to high.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -658,6 +658,73 @@ footer{border-top:2px dotted var(--line)}
 @media(max-width:520px){.reward-grid.four{grid-template-columns:1fr}}
 .route-list{margin:0; padding-left:24px; display:grid; gap:8px; font-size:16.5px}
 .route-list li::marker{font-family:"Alegreya Sans",sans-serif; font-weight:800; color:var(--red)}
+
+/* ---------- separate pages (views) under one shared banner ---------- */
+.page[hidden]{display:none}
+.page{animation:page-in .28s ease-out}
+@keyframes page-in{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.page > .hero{margin-top:20px}
+.site-menu a.active{
+  background:linear-gradient(160deg,var(--paper2),var(--paper));
+  border-color:var(--gold-bright);
+  box-shadow:0 0 0 2px var(--gold-bright) inset;
+}
+.site-menu a.active b{color:var(--red)}
+.site-menu a.active .menu-arrow{color:var(--red)}
+.quest-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+@media(max-width:760px){.quest-grid{grid-template-columns:1fr}}
+.quest-card{
+  display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--ink);
+  padding:24px 24px 20px; position:relative; overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:20px 28px 18px 30px / 28px 20px 30px 18px;
+  background:
+    radial-gradient(320px 190px at 95% 0%, rgba(146,102,38,.18), transparent 70%),
+    radial-gradient(260px 200px at 0% 100%, rgba(120,78,28,.14), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,84,32,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, var(--paper2), var(--paper) 58%);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.quest-card:hover{transform:translateY(-3px)}
+.quest-card:focus-visible{outline:3px solid var(--gold-bright); outline-offset:3px}
+.quest-card .quest-ico{font-size:44px; line-height:1}
+.quest-card h3{font-size:clamp(22px,3.6vw,28px)}
+.quest-card p{color:var(--muted); font-size:16.5px; max-width:62ch}
+.quest-card .quest-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.quest-card .open-cta{
+  margin-top:auto; padding-top:12px;
+  font-family:"Cinzel Decorative",serif; font-weight:700; font-size:16.5px; color:var(--red);
+}
+.quest-card.featured-quest{margin-top:22px; padding:30px 28px 24px}
+.quest-card.featured-quest .quest-ico{font-size:56px}
+.quest-card.featured-quest h3{font-size:clamp(27px,4.6vw,36px)}
+.quest-card.featured-quest p{font-size:18px}
+.quest-card .soon-tag{
+  display:inline-block; vertical-align:3px; margin-left:9px;
+  font-family:"Alegreya Sans",sans-serif; font-size:11px; font-weight:800;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:#fff3d9; background:var(--red); border-radius:999px; padding:3px 10px;
+}
+.page-nav{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between;
+  margin-top:40px;
+}
+.page-nav a{
+  display:inline-flex; align-items:center; gap:9px; min-height:50px;
+  padding:11px 20px; border-radius:999px; text-decoration:none;
+  border:2px solid var(--line); color:var(--ink);
+  background:linear-gradient(160deg,var(--paper2),var(--paper));
+  font-family:"Cinzel Decorative",serif; font-weight:700; font-size:15.5px;
+  box-shadow:0 8px 18px rgba(74,48,14,.22), inset 0 0 0 2px rgba(251,240,210,.5);
+}
+.page-nav a:hover{border-color:var(--gold-bright)}
+.page-nav a:focus-visible{outline:3px solid var(--gold-bright); outline-offset:3px}
+.page-nav a.primary{
+  border-color:#711c10; color:#fff3d9;
+  background:radial-gradient(circle at 36% 30%, #e0684c, #b2321f 58%, #7e2113);
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
 </style>
 </head>
 <body>
@@ -718,27 +785,27 @@ footer{border-top:2px dotted var(--line)}
     </button>
     <nav class="site-menu" id="siteMenu" aria-label="Guide menu" hidden>
       <p class="site-menu-title">Choose your adventure ✦</p>
-      <a href="#top">
+      <a href="#featured" data-page="featured">
         <span class="menu-ico" aria-hidden="true">⭐</span>
-        <span><b>Featured</b><small>This page — the sleeping bag guide</small></span>
+        <span><b>Featured</b><small>Home — pick your quest</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#map-h">
+      <a href="#sleeping-bag" data-page="sleeping">
         <span class="menu-ico" aria-hidden="true">🛏️</span>
         <span><b>Cozy Sleeping Bag Quest</b><small>Treasure map &amp; the six steps</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#book-locations">
+      <a href="#book-locations" data-page="books">
         <span class="menu-ico" aria-hidden="true">📚</span>
         <span><b>Book Locations</b><small>Alliance book gathering, low → high level</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#more-quests" data-toast="🗺️ More Quest Lines — coming soon!">
+      <a href="#more-quests" data-page="more">
         <span class="menu-ico" aria-hidden="true">🗺️</span>
         <span><b>More Quest Lines<span class="soon-tag">Soon</span></b><small>New quest-line maps on the way</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#fp-h">
+      <a href="#travel" data-page="sleeping" data-target="fp-h">
         <span class="menu-ico" aria-hidden="true">🎒</span>
         <span><b>Travel &amp; Flight Paths</b><small>Boats, runs &amp; flight masters</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
@@ -746,6 +813,69 @@ footer{border-top:2px dotted var(--line)}
     </nav>
   </div>
 
+  <!-- ================= PAGE 1 · FEATURED / LANDING ================= -->
+  <div class="page" id="page-featured">
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">✦</div>
+      <p class="kicker">WoW Forever · Alliance · Level 19 · Starting in Westfall</p>
+      <h1>The Quest Atlas <span class="thin">Treasure maps for hidden quest lines</span></h1>
+      <p class="lede">Welcome, adventurer! Every guide here is drawn like a pirate treasure chart — each boat, flight path and run explained step by step, with copyable <strong>/way</strong> coordinates. Pick a quest below, or tap the little <strong>☰</strong> button on the banner any time to switch pages.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+    </header>
+
+    <a class="quest-card featured-quest" href="#sleeping-bag" data-page-link="sleeping">
+      <span class="quest-ico" aria-hidden="true">🛏️</span>
+      <p class="kicker">⭐ Featured quest</p>
+      <h3>The Cozy Sleeping Bag</h3>
+      <p>Six clickable objects hidden across two continents, zero required fighting — and a permanent <strong>+3% XP</strong> resting buff at the end. The full treasure map, every boat and guard-dodge, written for a level 19 starting in Westfall.</p>
+      <span class="quest-meta">
+        <span class="chip">+3% XP buff</span>
+        <span class="chip">6 stops</span>
+        <span class="chip">~90 min – 2 hrs</span>
+        <span class="chip">Level 14+</span>
+      </span>
+      <span class="open-cta">Open the treasure map →</span>
+    </a>
+
+    <div class="quest-grid">
+      <a class="quest-card" href="#book-locations" data-page-link="books">
+        <span class="quest-ico" aria-hidden="true">📚</span>
+        <p class="kicker">Book gathering · Alliance</p>
+        <h3>The Library Books</h3>
+        <p>About 40 library books hidden all over Azeroth, listed low level to high with coordinates, danger notes and strategy. Start with the safest first 10 from Westfall — book 1 is in Elwynn — and earn the Friend of the Library necklace.</p>
+        <span class="quest-meta">
+          <span class="chip">40 books</span>
+          <span class="chip">10 books = necklace</span>
+          <span class="chip">Any class</span>
+        </span>
+        <span class="open-cta">Open the book guide →</span>
+      </a>
+      <a class="quest-card" href="#travel" data-page-link="sleeping" data-target="fp-h">
+        <span class="quest-ico" aria-hidden="true">🎒</span>
+        <p class="kicker">Travel &amp; flight paths</p>
+        <h3>Boats, Runs &amp; Flight Masters</h3>
+        <p>Which boat goes where, which Horde towns to skirt at level 19, and every flight master worth grabbing on the way — so future trips take minutes, not half an hour of running.</p>
+        <span class="quest-meta">
+          <span class="chip">Stormwind Harbor boat</span>
+          <span class="chip">Menethil → Southshore</span>
+        </span>
+        <span class="open-cta">See travel &amp; flight paths →</span>
+      </a>
+    </div>
+
+    <a class="quest-card" href="#more-quests" data-page-link="more" style="margin-top:14px">
+      <span class="quest-ico" aria-hidden="true">🗺️</span>
+      <p class="kicker">More adventures</p>
+      <h3>More Quest Lines<span class="soon-tag">Coming soon</span></h3>
+      <p>New hidden quest lines will be pinned to this map table, one treasure chart at a time — same banner, same step-by-step style, different quest.</p>
+      <span class="open-cta">Peek at what's coming →</span>
+    </a>
+  </div>
+
+  <!-- ================= PAGE 2 · COZY SLEEPING BAG QUEST ================= -->
+  <div class="page" id="page-sleeping" hidden>
   <header class="hero">
     <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
     <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
@@ -1298,10 +1428,34 @@ footer{border-top:2px dotted var(--line)}
     </div>
   </section>
 
+    <nav class="page-nav" aria-label="More quests">
+      <a href="#featured" data-page-link="featured">⭐ Back to Featured</a>
+      <a class="primary" href="#book-locations" data-page-link="books">📚 Next quest: The Library Books →</a>
+    </nav>
+  </div>
+
+  <!-- ================= PAGE 3 · BOOK LOCATIONS ================= -->
+  <div class="page" id="page-books" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">📚</div>
+      <p class="kicker">WoW Forever · Alliance · Book Gathering</p>
+      <h1>The Library Books <span class="thin">Forty hidden books, low level to high</span></h1>
+      <p class="lede">Library books lie scattered across Azeroth, and <strong>any class</strong> can collect them. Carry each one to <strong>Garion Wendell</strong> in the Stormwind Mage Tower for XP, silver — and milestone rewards at 10, 20, 25 and 35 books.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>40 books</b><span>Listed low → high level zones, each with coordinates, the exact spot and a danger rating.</span></div>
+        <div class="fact"><b>10 = necklace</b><span>Friend of the Library at 10 books — reachable at level 19 with the safest-first-10 route.</span></div>
+        <div class="fact"><b>Stormwind</b><span>Hand in at the Mage Tower, Mage Quarter: Garion Wendell, /way Stormwind 49.0 86.4.</span></div>
+        <div class="fact"><b>Never delete</b><span>A deleted book cannot be looted again. Bank it or hand it in — never throw one away.</span></div>
+      </div>
+    </header>
+
   <section aria-labelledby="books-h" id="book-locations">
     <div class="sec-head">
       <p class="kicker">Book gathering · Alliance</p>
-      <h2 id="books-h">📚 The Library Books — low level to high</h2>
+      <h2 id="books-h">Hand-in, rewards &amp; your safest first 10</h2>
       <p>About <strong>39–40 library books</strong> lie scattered across Azeroth, and <strong>any class</strong> can collect them. Pick one up, carry it to <strong>Garion Wendell</strong> in the Mage Tower, Mage Quarter of Stormwind (<code class="coord">/way Stormwind 49.0 86.4</code>), and hand it in for XP and silver. Some high-level books are handed to <strong>Jennea Cannon</strong>, nearby in the same tower. Mages get a bonus: after your first hand-in you learn <strong>Study</strong>, for making scrolls in a library.</p>
     </div>
 
@@ -1828,6 +1982,24 @@ footer{border-top:2px dotted var(--line)}
     </div>
   </section>
 
+    <nav class="page-nav" aria-label="More quests">
+      <a href="#featured" data-page-link="featured">⭐ Back to Featured</a>
+      <a class="primary" href="#sleeping-bag" data-page-link="sleeping">🛏️ The Cozy Sleeping Bag Quest →</a>
+    </nav>
+  </div>
+
+  <!-- ================= PAGE 4 · MORE QUEST LINES ================= -->
+  <div class="page" id="page-more" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">🗺️</div>
+      <p class="kicker">WoW Forever · More Adventures</p>
+      <h1>More Quest Lines <span class="thin">New treasure charts on the way</span></h1>
+      <p class="lede">More hidden quest lines will be pinned to this map table — same crew banner up top, same step-by-step style, a different quest on every page.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+    </header>
+
   <section aria-labelledby="more-h">
     <div class="sec-head">
       <p class="kicker">More adventures</p>
@@ -1840,6 +2012,13 @@ footer{border-top:2px dotted var(--line)}
       <p>More hidden quest lines, drawn as treasure maps with every boat, flight and run explained — one adventure at a time, just like the sleeping bag chain and the book hunt above.</p>
     </div>
   </section>
+
+    <nav class="page-nav" aria-label="More quests">
+      <a href="#featured" data-page-link="featured">⭐ Back to Featured</a>
+      <a href="#sleeping-bag" data-page-link="sleeping">🛏️ Sleeping Bag Quest</a>
+      <a class="primary" href="#book-locations" data-page-link="books">📚 Book Locations →</a>
+    </nav>
+  </div>
 
   <footer>
     <p class="kicker">Sources</p>
@@ -1921,16 +2100,80 @@ footer{border-top:2px dotted var(--line)}
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
+  /* ---------- separate pages under the shared banner ---------- */
+  var pageViews = {
+    featured: document.getElementById('page-featured'),
+    sleeping: document.getElementById('page-sleeping'),
+    books: document.getElementById('page-books'),
+    more: document.getElementById('page-more')
+  };
+  var pageTitles = {
+    featured: 'WoW Forever Quest Atlas — Featured Quests',
+    sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
+    books: 'Book Locations — Alliance Library Book Gathering, Low to High',
+    more: 'More Quest Lines — Coming Soon'
+  };
+  var pageHashes = { featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  function showPage(name, targetId, opts){
+    if (!pageViews[name]) name = 'featured';
+    Object.keys(pageViews).forEach(function(key){
+      if (pageViews[key]) pageViews[key].hidden = key !== name;
+    });
+    document.querySelectorAll('.site-menu a[data-page]').forEach(function(link){
+      var isActive = link.getAttribute('data-page') === name &&
+        (targetId === 'fp-h'
+          ? link.getAttribute('data-target') === 'fp-h'
+          : !link.getAttribute('data-target'));
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    document.title = pageTitles[name];
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + (targetId === 'fp-h' ? 'travel' : pageHashes[name]));
+    }
+    setMenu(false);
+    if (opts && opts.keepScroll) return;
+    if (targetId) {
+      var target = document.getElementById(targetId);
+      if (target) {
+        setTimeout(function(){ target.scrollIntoView({behavior:'instant', block:'start'}); }, 60);
+        return;
+      }
+    }
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  document.querySelectorAll('[data-page-link]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      showPage(link.getAttribute('data-page-link'), link.getAttribute('data-target') || null);
+    });
+  });
+  function routeFromHash(){
+    var hash = (window.location.hash || '').replace('#', '');
+    if (!hash || hash === 'top' || hash === 'featured') { showPage('featured'); return; }
+    if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
+    if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
+    if (hash === 'more-quests' || hash === 'more-h') { showPage('more'); return; }
+    if (hash === 'travel' || hash === 'fp-h') { showPage('sleeping', 'fp-h'); return; }
+    var el = document.getElementById(hash);
+    if (el && pageViews.sleeping && pageViews.sleeping.contains(el)) { showPage('sleeping', hash); return; }
+    if (el && pageViews.books && pageViews.books.contains(el)) { showPage('books', hash); return; }
+    if (el && pageViews.more && pageViews.more.contains(el)) { showPage('more', hash); return; }
+    showPage('featured');
+  }
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
+
   if (menuBtn && siteMenu) {
     menuBtn.addEventListener('click', function(e){
       e.stopPropagation();
       setMenu(siteMenu.hidden);
     });
     siteMenu.querySelectorAll('a').forEach(function(link){
-      link.addEventListener('click', function(){
-        setMenu(false);
-        var note = link.getAttribute('data-toast');
-        if (note) setTimeout(function(){ showToast(note); }, 500);
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        showPage(link.getAttribute('data-page'), link.getAttribute('data-target') || null);
       });
     });
     document.addEventListener('click', function(e){
@@ -1947,6 +2190,7 @@ footer{border-top:2px dotted var(--line)}
   function goToStep(n){
     var target = document.getElementById('step-' + n);
     if (!target) return;
+    showPage('sleeping', null, {keepScroll: true});
     pins.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-step') === String(n)); });
     nav.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-step') === String(n)); });
     target.scrollIntoView({behavior:'smooth', block:'start'});
