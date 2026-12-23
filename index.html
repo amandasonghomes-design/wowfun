@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sleeping Bag Quest Map — Alliance Level 19, from Westfall</title>
+<meta name="description" content="Step-by-step diagram map for the Cozy Sleeping Bag quest in WoW Forever, Alliance from Westfall at level 19: every boat, flight path and run explained.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9dcc0; --bg2:#dfcda6; --paper:#f7eed6; --paper2:#fdf6e3; --ink:#2e2114; --muted:#6d5a3e;
+  --line:#b99a62; --line-soft:#d8c08f; --gold:#9a6b1e; --gold-bright:#c9972f; --blue:#1d4e7a; --blue-bg:#dbe7f2;
+  --red:#8e2f22; --red-bg:#f6ddd2; --green:#33603a; --green-bg:#dde8d2; --purple:#5b3a7a; --purple-bg:#e7ddf2;
+  --sea:#a9c6d4; --sea-ink:#2c5a74; --land:#e3cf9f; --land2:#d5bd84; --shadow:0 10px 28px rgba(74,52,20,.18);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171208; --bg2:#211809; --paper:#2a2012; --paper2:#332713; --ink:#f2e4c4; --muted:#c9b088;
+    --line:#7a5f33; --line-soft:#57431f; --gold:#e0aa45; --gold-bright:#f0bc55; --blue:#8fc0e8; --blue-bg:#1d3348;
+    --red:#f0a08c; --red-bg:#47231b; --green:#a8d3a2; --green-bg:#24391f; --purple:#cdb0ec; --purple-bg:#36254a;
+    --sea:#274b5e; --sea-ink:#b9d9ea; --land:#4a3a1c; --land2:#5a4823; --shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Alegreya", Georgia, serif; font-size:18px; line-height:1.55;
+  background:
+    radial-gradient(1100px 520px at 50% -120px, var(--bg2), transparent 70%),
+    var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{font:inherit;cursor:pointer;min-height:40px}
+a{color:var(--blue)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:"Cinzel",serif;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4.5vw,36px);letter-spacing:.02em}
+h3{font-size:21px}
+p{margin:0}
+.small{font-size:15.5px;color:var(--muted)}
+.kicker{font-family:"Alegreya Sans",sans-serif;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
+section{margin-top:44px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);max-width:72ch;margin-top:6px}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 6px;text-align:center}
+.hero .kicker{color:var(--red)}
+.hero h1{font-size:clamp(34px,7vw,58px);font-weight:800;margin:10px auto 8px;max-width:16ch}
+.hero h1 .thin{display:block;font-size:.52em;font-weight:600;color:var(--gold);letter-spacing:.06em;margin-top:8px}
+.hero .lede{max-width:62ch;margin:12px auto 0;font-size:19.5px}
+.rule{display:flex;align-items:center;gap:12px;max-width:520px;margin:22px auto 0;color:var(--gold)}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:var(--line)}
+.rule span{font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px;text-align:left}
+.fact{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:"Cinzel",serif;font-size:22px;color:var(--gold)}
+.fact span{font-size:15px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+/* ---------- callouts ---------- */
+.callout{border-radius:var(--radius);padding:16px 18px;border:1px solid var(--line-soft);background:var(--paper);display:flex;gap:14px;align-items:flex-start}
+.callout .ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Cinzel",serif;font-weight:800;font-size:19px;border:2px solid currentColor}
+.callout.warn{background:var(--red-bg);color:var(--ink)} .callout.warn .ico{color:var(--red)}
+.callout.good{background:var(--green-bg)} .callout.good .ico{color:var(--green)}
+.callout.info{background:var(--blue-bg)} .callout.info .ico{color:var(--blue)}
+.callout h3{font-size:18px;margin-bottom:3px}
+.callout p{font-size:16.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- map ---------- */
+.map-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 14px 10px}
+.map-scroll{overflow:hidden;border-radius:14px;border:1px solid var(--line-soft)}
+svg.map{display:block;width:100%;height:auto;background:var(--sea)}
+.map text{font-family:"Alegreya Sans",sans-serif}
+.pin{cursor:pointer}
+.pin circle.core{fill:var(--red);stroke:var(--paper2);stroke-width:2.5}
+.pin text.num{fill:#fff;font-weight:800;font-size:15px;text-anchor:middle;pointer-events:none}
+.pin .halo{fill:none;stroke:var(--red);stroke-width:2;opacity:0}
+.pin:hover .halo,.pin.active .halo{opacity:.85}
+.pin.active circle.core{fill:var(--gold-bright)}
+.zone-label{font-weight:800;fill:var(--ink);font-size:14.5px}
+.zone-sub{fill:var(--muted);font-size:11.5px;font-weight:700}
+.continent{font-family:"Cinzel",serif;font-weight:800;fill:var(--sea-ink);letter-spacing:.22em;font-size:17px}
+.sea-label{fill:var(--sea-ink);font-style:italic;font-size:13px;font-family:"Alegreya",serif}
+.route{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:8 6;stroke-linecap:round}
+.route.sea-route{stroke:var(--blue)}
+.route.hearth-route{stroke:var(--purple)}
+.travel-tag{font-size:11px;font-weight:800;letter-spacing:.08em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 4px 4px;font-family:"Alegreya Sans",sans-serif;font-size:14px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:26px;border-top:3px dashed var(--red);vertical-align:middle;margin-right:7px}
+.legend i.sea{border-color:var(--blue)} .legend i.hearth{border-color:var(--purple)}
+.map-note{padding:6px 4px 8px}
+.pin-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pin-nav button{
+  border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;
+  padding:8px 14px 8px 8px;font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:14.5px;
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+}
+.pin-nav button .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+.pin-nav button.active{border-color:var(--gold-bright);background:var(--paper);box-shadow:0 0 0 2px var(--gold-bright) inset}
+
+/* ---------- route glance ---------- */
+.glance{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.glance li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line-soft);padding:13px 16px}
+.glance li:first-child{border-radius:var(--radius) var(--radius) 0 0}
+.glance li:last-child{border-radius:0 0 var(--radius) var(--radius)}
+.glance li+li{border-top:0}
+.glance .n{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Cinzel",serif;font-weight:800;display:grid;place-items:center}
+.glance b{font-size:17.5px}
+.glance .where{color:var(--muted);font-size:15.5px;display:block}
+.glance .quest{font-style:italic;color:var(--gold);font-size:15.5px;text-align:right}
+@media(max-width:620px){.glance li{grid-template-columns:40px 1fr}.glance .quest{grid-column:2;text-align:left}}
+
+/* ---------- steps & travel ---------- */
+.step{background:var(--paper);border:1px solid var(--line-soft);border-radius:20px;box-shadow:var(--shadow);padding:22px;margin-top:18px;scroll-margin-top:16px}
+.step.flash{outline:3px solid var(--gold-bright);outline-offset:2px}
+.step-head{display:flex;gap:16px;align-items:flex-start}
+.step-num{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-family:"Cinzel",serif;font-weight:800;font-size:24px;display:grid;place-items:center;border:3px solid var(--paper2);box-shadow:0 0 0 2px var(--red)}
+.step-head .zone{font-family:"Alegreya Sans",sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
+.step-head h3{font-size:clamp(21px,3.6vw,27px);margin-top:2px}
+.step-head .quest-name{font-style:italic;color:var(--muted);font-size:16.5px}
+.step-body{margin-top:14px;display:grid;gap:10px}
+.step-body p{max-width:74ch}
+.click-line{background:var(--paper2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+.click-line b{color:var(--red)}
+.way{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+code.coord{font-family:"IBM Plex Mono",monospace;font-size:15.5px;font-weight:600;background:var(--ink);color:var(--paper2);padding:9px 13px;border-radius:9px;overflow-wrap:anywhere}
+.copy-btn{border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:7px 16px;font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:14.5px;min-height:40px}
+.copy-btn:active{background:var(--gold);color:var(--paper2)}
+.reward{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px}
+.reward .tag{font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.chip{border:1px solid var(--line-soft);background:var(--paper2);border-radius:999px;padding:4px 12px;font-size:15px}
+.danger{background:var(--red-bg);border-radius:12px;padding:12px 14px;font-size:16.5px}
+.danger b{color:var(--red)}
+.tip{background:var(--green-bg);border-radius:12px;padding:12px 14px;font-size:16.5px}
+.tip b{color:var(--green)}
+
+.travel{margin:18px 0 0 26px;border-left:3px dashed var(--blue);padding:4px 0 4px 22px;position:relative}
+.travel.hearth{border-color:var(--purple)}
+.travel::before{content:"";position:absolute;left:-9px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.travel.hearth::before{background:var(--purple)}
+.travel h3{font-size:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mode{font-family:"Alegreya Sans",sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;padding:4px 11px;border-radius:999px;color:#fff;background:var(--blue)}
+.mode.run{background:var(--green)} .mode.hearth-m{background:var(--purple)} .mode.fly{background:var(--gold)} .mode.boat{background:var(--blue)}
+.travel ol{margin:10px 0 0;padding-left:22px;display:grid;gap:7px;max-width:74ch}
+.travel ol li::marker{font-family:"Alegreya Sans",sans-serif;font-weight:800;color:var(--blue)}
+.travel .avoid{margin-top:12px;background:var(--paper);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;font-size:16px;max-width:74ch}
+.travel .avoid b{color:var(--red)}
+@media(max-width:620px){.travel{margin-left:10px;padding-left:18px}.step{padding:18px 16px}}
+
+/* ---------- checklists / lists ---------- */
+.check-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.check-card h3{margin-bottom:10px}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.ticks li{padding-left:30px;position:relative;font-size:16.5px}
+ul.ticks li::before{content:"✦";position:absolute;left:2px;color:var(--gold-bright);font-size:16px}
+ul.ticks li b{font-weight:700}
+ul.ticks .why{color:var(--muted)}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.fp-grid{grid-template-columns:1fr}}
+
+/* ---------- rewards / use ---------- */
+.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.reward-grid{grid-template-columns:1fr}}
+.reward-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.reward-card .big{font-family:"Cinzel",serif;font-size:30px;font-weight:800;color:var(--gold)}
+.reward-card h3{font-size:18px;margin:4px 0 6px}
+.reward-card p{font-size:16px;color:var(--muted)}
+
+.copyall{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px}
+.copyall pre{margin:0;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.7;flex:1 1 280px;overflow-wrap:anywhere;white-space:pre-wrap}
+.big-btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:16px;min-height:48px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:var(--ink);color:var(--paper2);padding:12px 20px;border-radius:999px;font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{margin-top:52px;border-top:1px solid var(--line-soft);padding-top:20px}
+footer ul{margin:8px 0 0;padding-left:20px;display:grid;gap:5px;font-size:15.5px}
+footer a{overflow-wrap:anywhere}
+
+/* ============================================================
+   PIRATE TREASURE MAP / WoW FANTASY ATLAS RESTYLE
+   Aged parchment, burnt edges, wax seals, scattered icons.
+   All decoration is hand-drawn inline SVG / CSS — no game art.
+   ============================================================ */
+:root{
+  --bg:#d9bf8a; --bg2:#c8a869; --paper:#f4e6c2; --paper2:#fbf0d2; --ink:#2c1e0e; --muted:#67502c;
+  --line:#a67c3d; --line-soft:#c9a45e; --gold:#8a5a12; --gold-bright:#c9972f;
+  --sea:#93b3a6; --sea-ink:#33584e; --land:#e8d09c; --land2:#d9bc7c;
+  --shadow:0 14px 30px rgba(74,48,14,.28), inset 0 0 34px rgba(146,102,38,.20);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161009; --bg2:#241708; --paper:#2e2212; --paper2:#3a2b16; --ink:#f4e5c0; --muted:#d3b57e;
+    --line:#9a7434; --line-soft:#6f5324; --gold:#e8b34e; --gold-bright:#f4c65e;
+    --sea:#22403e; --sea-ink:#a9cdc0; --land:#54401e; --land2:#665026;
+    --shadow:0 14px 30px rgba(0,0,0,.55), inset 0 0 34px rgba(0,0,0,.35);
+  }
+}
+body{
+  background:
+    radial-gradient(420px 300px at 12% 6%, rgba(146,102,38,.30), transparent 70%),
+    radial-gradient(520px 380px at 88% 22%, rgba(120,78,28,.26), transparent 70%),
+    radial-gradient(460px 340px at 78% 78%, rgba(146,102,38,.24), transparent 70%),
+    radial-gradient(380px 300px at 8% 88%, rgba(110,70,24,.26), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,84,32,.045) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(90deg, rgba(120,84,32,.04) 0 2px, transparent 2px 9px),
+    radial-gradient(1100px 560px at 50% -140px, var(--bg2), transparent 72%),
+    var(--bg);
+}
+/* burnt / singed frame around the whole chart */
+body::after{
+  content:""; position:fixed; inset:0; z-index:40; pointer-events:none;
+  box-shadow:
+    inset 0 0 26px rgba(58,32,6,.55),
+    inset 0 0 90px rgba(74,44,10,.38),
+    inset 0 0 190px rgba(90,56,16,.22);
+}
+.wrap{position:relative; z-index:1}
+
+/* scattered WoW-style icon layer (fixed, behind the parchment cards) */
+.bg-decor{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.bg-decor::before{ /* coffee-ring stains */
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle 74px at 6% 30%, transparent 58px, rgba(110,66,20,.20) 62px, rgba(110,66,20,.10) 68px, transparent 74px),
+    radial-gradient(circle 96px at 94% 58%, transparent 78px, rgba(110,66,20,.18) 82px, rgba(110,66,20,.09) 90px, transparent 96px),
+    radial-gradient(circle 56px at 88% 8%, transparent 42px, rgba(110,66,20,.16) 46px, transparent 56px),
+    radial-gradient(circle 64px at 12% 82%, transparent 50px, rgba(110,66,20,.16) 54px, transparent 64px);
+}
+.bg-decor svg{position:absolute; opacity:.16; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.bg-decor .c-red{color:var(--red)} .bg-decor .c-gold{color:var(--gold)}
+.bg-decor .c-blue{color:var(--blue)} .bg-decor .c-green{color:var(--green)}
+.bg-decor .c-purple{color:var(--purple)} .bg-decor .c-ink{color:var(--ink)}
+@media (prefers-color-scheme: dark){ .bg-decor svg{opacity:.22} }
+@media (max-width:760px){ .bg-decor svg{opacity:.13} }
+
+/* typography — pirate display + fantasy atlas headings */
+h1{font-family:"Pirata One","Cinzel Decorative",serif; font-weight:400; letter-spacing:.01em}
+h2,h3{font-family:"Cinzel Decorative","Cinzel",serif; font-weight:700}
+.hero h1{font-size:clamp(44px,9vw,76px); text-shadow:0 2px 0 rgba(146,102,38,.35)}
+.hero h1 .thin{font-family:"IM Fell English",serif; font-style:italic; font-size:.42em; letter-spacing:.02em}
+.hero .lede{font-family:"IM Fell English",serif; font-size:21px}
+.kicker{display:flex; align-items:center; gap:10px}
+.kicker::before{content:""; width:30px; height:2px; background:linear-gradient(90deg,transparent,var(--gold-bright)); flex:0 0 auto}
+.hero .kicker{justify-content:center}
+.hero .kicker::after{content:""; width:30px; height:2px; background:linear-gradient(90deg,var(--gold-bright),transparent); flex:0 0 auto}
+.sec-head h2::after{content:" ⚜"; color:var(--gold-bright); font-size:.72em}
+.step-head .quest-name,.glance .quest{font-family:"IM Fell English",serif; font-size:1.08em}
+.rule{color:var(--red); font-size:22px}
+.rule::before{background:linear-gradient(90deg,transparent,var(--line))}
+.rule::after{background:linear-gradient(90deg,var(--line),transparent)}
+
+/* parchment cards with ornate double gold trim + singed corners */
+.hero,.fact,.callout,.map-card,.step,.check-card,.reward-card,.copyall,.glance li,.travel .avoid{
+  background:
+    radial-gradient(300px 180px at 92% 0%, rgba(146,102,38,.16), transparent 70%),
+    radial-gradient(260px 200px at 0% 100%, rgba(120,78,28,.14), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,84,32,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, var(--paper2), var(--paper) 55%, var(--paper));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+}
+.callout.warn{background:radial-gradient(300px 180px at 92% 0%,rgba(146,102,38,.16),transparent 70%),linear-gradient(160deg,var(--red-bg),var(--paper))}
+.callout.good{background:radial-gradient(300px 180px at 92% 0%,rgba(146,102,38,.16),transparent 70%),linear-gradient(160deg,var(--green-bg),var(--paper))}
+.callout.info{background:radial-gradient(300px 180px at 92% 0%,rgba(146,102,38,.16),transparent 70%),linear-gradient(160deg,var(--blue-bg),var(--paper))}
+.hero{
+  position:relative; margin-top:22px; padding:44px 24px 30px; overflow:hidden;
+  border-radius:26px 34px 24px 38px / 34px 26px 38px 24px;
+}
+.fact,.check-card,.reward-card,.copyall{border-radius:18px 24px 16px 26px / 24px 18px 26px 16px}
+.step{position:relative; overflow:hidden; border-radius:22px 30px 20px 32px / 30px 22px 32px 20px}
+.map-card{position:relative; border-radius:24px 32px 22px 34px / 32px 24px 34px 22px; padding-top:26px}
+.glance li{box-shadow:inset 0 0 22px rgba(146,102,38,.16)}
+.fact b{font-family:"Cinzel Decorative",serif}
+.reward-card .big{font-family:"Cinzel Decorative",serif; text-shadow:0 2px 0 rgba(146,102,38,.30)}
+
+/* hero compass rose + wax seal */
+.hero-compass{
+  position:absolute; right:-34px; top:-34px; width:190px; height:190px;
+  color:var(--gold); opacity:.28; fill:none; stroke:currentColor; stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+  animation:compass-spin 90s linear infinite;
+}
+.hero-compass.left{right:auto; left:-52px; top:auto; bottom:-58px; width:160px; height:160px; opacity:.20; animation-direction:reverse}
+@keyframes compass-spin{to{transform:rotate(360deg)}}
+.wax-seal{
+  position:absolute; left:50%; top:-4px; transform:translateX(-50%) rotate(-6deg);
+  width:64px; height:64px; display:grid; place-items:center; z-index:2;
+  font-family:"Pirata One",serif; font-size:34px; color:#ffe9c9;
+  background:radial-gradient(circle at 36% 30%, #d95f43, #a52f1d 55%, #711c10 100%);
+  border-radius:52% 46% 55% 45% / 46% 54% 44% 56%;
+  box-shadow:0 6px 14px rgba(74,30,8,.45), inset 0 0 0 3px rgba(255,220,180,.35), inset 0 -6px 12px rgba(0,0,0,.35);
+  text-shadow:0 2px 3px rgba(0,0,0,.5);
+}
+.hero{padding-top:56px}
+
+/* wax-seal numbers everywhere a stop is marked */
+.step-num,.glance .n,.pin-nav button .n,.callout .ico{
+  background:radial-gradient(circle at 36% 30%, #d95f43, #a52f1d 55%, #711c10 100%);
+  color:#ffe9c9; border-color:#711c10;
+  box-shadow:0 5px 12px rgba(74,30,8,.42), inset 0 0 0 2.5px rgba(255,220,180,.35), inset 0 -5px 10px rgba(0,0,0,.32);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.step-num{border-radius:52% 46% 55% 45% / 46% 54% 44% 56%; transform:rotate(-5deg); font-family:"Pirata One",serif; font-size:29px}
+.glance .n{border-radius:52% 46% 55% 45% / 46% 54% 44% 56%; transform:rotate(-5deg); font-family:"Pirata One",serif; font-size:19px}
+.pin-nav button .n{border-radius:52% 46% 55% 45% / 46% 54% 44% 56%}
+.callout .ico{border-radius:52% 46% 55% 45% / 46% 54% 44% 56%}
+.pin-nav button{background:linear-gradient(160deg,var(--paper2),var(--paper)); border-color:var(--line)}
+.pin-nav button.active{box-shadow:0 0 0 2px var(--gold-bright) inset, 0 6px 14px rgba(74,48,14,.25)}
+
+/* ribbon badges for travel modes */
+.mode{
+  border-radius:3px; padding:5px 16px 5px 12px; letter-spacing:.16em;
+  clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,6px 50%);
+  box-shadow:0 4px 10px rgba(74,48,14,.30);
+}
+.travel{border-left-style:dotted; border-left-width:4px}
+.travel::before{border-color:var(--paper)}
+.big-btn{
+  background:radial-gradient(circle at 36% 30%, #d95f43, #a52f1d 60%, #711c10);
+  box-shadow:0 8px 18px rgba(74,30,8,.40), inset 0 0 0 2px rgba(255,220,180,.35);
+  font-family:"Cinzel Decorative",serif; letter-spacing:.03em;
+}
+.copy-btn{border-color:var(--gold); background:linear-gradient(160deg,var(--paper2),transparent)}
+code.coord{background:#2c1e0e; color:#f7e7bd; box-shadow:inset 0 0 0 1px var(--gold-bright)}
+@media (prefers-color-scheme: dark){ code.coord{background:#120c05; color:#f7e7bd} }
+.click-line{border:1.5px dashed var(--gold); background:radial-gradient(260px 140px at 95% 0%,rgba(146,102,38,.18),transparent 70%),var(--paper2)}
+.chip{border-color:var(--line-soft); background:linear-gradient(160deg,var(--paper2),var(--paper))}
+ul.ticks li::before{content:"✕"; color:var(--red); font-family:"Pirata One",serif; font-size:15px; left:4px}
+
+/* faint icon watermark inside each step card */
+.step-icon{
+  position:absolute; right:-14px; top:-10px; width:132px; height:132px;
+  color:var(--gold); opacity:.13; fill:none; stroke:currentColor; stroke-width:2.6;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none; transform:rotate(8deg);
+}
+.step-head,.step-body{position:relative; z-index:1}
+@media (prefers-color-scheme: dark){ .step-icon{opacity:.18} }
+
+/* ---------- the treasure chart itself ---------- */
+.map-scroll{border:2px solid var(--line); box-shadow:inset 0 0 46px rgba(74,48,14,.35); border-radius:16px 22px 14px 24px / 22px 16px 24px 14px}
+svg.map{background:
+  radial-gradient(420px 260px at 50% 42%, rgba(251,240,210,.35), transparent 72%),
+  radial-gradient(300px 200px at 8% 92%, rgba(110,66,20,.20), transparent 70%),
+  var(--sea)}
+.continent{font-family:"Pirata One",serif; font-weight:400; font-size:24px; letter-spacing:.14em}
+.zone-label{font-family:"IM Fell English",serif; font-size:16.5px}
+.zone-sub{font-family:"IM Fell English",serif; font-style:italic; font-size:13px}
+.sea-label{font-family:"IM Fell English",serif; font-style:italic; font-size:16px; letter-spacing:.08em}
+.travel-tag{font-family:"Cinzel",serif; font-size:11.5px}
+/* dotted treasure trail */
+.route{stroke-width:4.6; stroke-dasharray:.1 11.5; stroke-linecap:round; filter:drop-shadow(0 1px 0 rgba(251,240,210,.65))}
+.legend i{border-top:4px dotted var(--red)}
+.legend i.sea{border-color:var(--blue)} .legend i.hearth{border-color:var(--purple)}
+/* wax-seal pins with a gold treasure ring */
+.pin circle.core{fill:url(#waxGrad); stroke:#5d150e; stroke-width:2}
+.pin text.num{font-family:"Pirata One",serif; font-size:18px; fill:#ffe9c9}
+.pin .halo{stroke:var(--gold-bright); stroke-width:2.4; stroke-dasharray:3 5; opacity:.65}
+.pin:hover .halo,.pin.active .halo{opacity:1}
+.pin.active circle.core{fill:url(#goldGrad); stroke:#7a5208}
+.pin{filter:drop-shadow(0 3px 3px rgba(58,32,6,.45))}
+.map-decor{fill:none; stroke:var(--sea-ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; opacity:.62}
+.map-decor.land-ink{stroke:var(--muted)}
+.map-decor .filled{fill:var(--muted); stroke:none; opacity:.55}
+.map-x{stroke:var(--red); stroke-width:5; stroke-linecap:round; opacity:.9; filter:drop-shadow(0 2px 2px rgba(58,32,6,.4))}
+.map-ribbon{
+  position:absolute; left:50%; top:-14px; transform:translateX(-50%) rotate(-1.2deg); z-index:2;
+  font-family:"Pirata One",serif; font-size:19px; letter-spacing:.04em; color:#ffe9c9; white-space:nowrap;
+  background:linear-gradient(180deg,#b23a24,#7e2113); padding:6px 34px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);
+  box-shadow:0 8px 16px rgba(74,30,8,.40); text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+@media (max-width:560px){ .map-ribbon{font-size:16px; padding:5px 26px} .hero-compass{width:130px;height:130px} }
+footer{border-top:2px dotted var(--line)}
+.toast{background:#2c1e0e; color:#f7e7bd; border:1px solid var(--gold-bright)}
+
+/* ============================================================
+   MAP ZOOM + BOLD SEPARATED ROUTES
+   Run = vivid green solid · Boat = bright red dashes ·
+   Hearthstone = electric blue dots. No purple/blue confusion.
+   ============================================================ */
+:root{--route-run:#07883a; --route-boat:#d81a1a; --route-hearth:#0047e0}
+@media (prefers-color-scheme: dark){
+  :root{--route-run:#2ee66b; --route-boat:#ff5252; --route-hearth:#6aa8ff}
+}
+/* thick routes with a pale casing underneath */
+.route-casing{fill:none; stroke:#fff6dc; stroke-width:13; stroke-linecap:round; stroke-linejoin:round; opacity:.92}
+@media (prefers-color-scheme: dark){ .route-casing{stroke:#140d04; opacity:.95} }
+.route{stroke-width:7.5; stroke-linecap:round; stroke-linejoin:round; filter:none}
+.route.run-route{stroke:var(--route-run); stroke-dasharray:none}
+.route.sea-route{stroke:var(--route-boat); stroke-dasharray:20 12}
+.route.hearth-route{stroke:var(--route-hearth); stroke-dasharray:.1 15; stroke-width:9}
+/* bigger, bolder pins + labels with a parchment halo */
+.pin text.num{font-size:25px; font-weight:700; dominant-baseline:central}
+.pin .halo{stroke-width:3}
+.zone-label{font-size:19px; paint-order:stroke; stroke:#f7eed6; stroke-width:4.5px; stroke-linejoin:round}
+.zone-sub{font-size:14.5px; paint-order:stroke; stroke:#f7eed6; stroke-width:3.5px; stroke-linejoin:round}
+.travel-tag{font-size:15px; font-weight:800; paint-order:stroke; stroke:#fff6dc; stroke-width:5px; stroke-linejoin:round}
+@media (prefers-color-scheme: dark){
+  .zone-label,.zone-sub{stroke:#241708}
+  .travel-tag{stroke:#140d04}
+}
+/* legend samples match the thick lines */
+.legend{font-size:15.5px; gap:10px 22px}
+.legend i{width:38px; border-top:8px solid var(--route-run); border-radius:4px}
+.legend i.run{border-top:8px solid var(--route-run)}
+.legend i.sea{border-top:8px dashed var(--route-boat)}
+.legend i.hearth{border-top:8px dotted var(--route-hearth)}
+/* travel-leg accents below the map use the same colours */
+.travel{border-left:5px solid var(--route-boat)}
+.travel::before{background:var(--route-boat)}
+.travel.hearth{border-left-color:var(--route-hearth)}
+.travel.hearth::before{background:var(--route-hearth)}
+.mode.boat{background:var(--route-boat)}
+.mode.run{background:var(--route-run)}
+.mode.hearth-m{background:var(--route-hearth)}
+
+/* enlarge button + hint above the inline map */
+.map-tools{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:6px 2px 12px}
+.enlarge-btn{
+  display:inline-flex; align-items:center; gap:9px; min-height:52px;
+  padding:11px 22px; border-radius:999px; border:2px solid #711c10;
+  background:radial-gradient(circle at 36% 30%, #e0684c, #b2321f 58%, #7e2113);
+  color:#fff3d9; font-family:"Cinzel Decorative",serif; font-weight:700; font-size:16.5px;
+  box-shadow:0 8px 18px rgba(74,30,8,.40), inset 0 0 0 2px rgba(255,220,180,.35);
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.enlarge-btn svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round}
+.enlarge-btn:active{transform:scale(.98)}
+.map-tools-hint{font-family:"IM Fell English",serif; font-style:italic; font-size:16.5px; color:var(--muted)}
+.map-scroll{cursor:zoom-in; -webkit-overflow-scrolling:touch}
+
+/* inline map much bigger/taller on phones: full-bleed card, pannable chart */
+@media (max-width:760px){
+  .map-card{margin-left:-16px; margin-right:-16px; padding-left:10px; padding-right:10px; border-radius:18px}
+  .map-scroll{overflow:auto; max-height:72vh}
+  svg.map{width:680px; max-width:none}
+  .legend,.map-note,.pin-nav{padding-left:6px; padding-right:6px}
+}
+
+/* ---------- full-screen zoom lightbox ---------- */
+.map-lightbox{
+  position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
+  background:
+    radial-gradient(700px 420px at 50% -80px, rgba(201,151,47,.35), transparent 70%),
+    #1c1206;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+.map-lightbox[hidden]{display:none}
+.lb-bar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+}
+.lb-title{font-family:"Pirata One",serif; font-size:22px; color:#f7e7bd; letter-spacing:.03em}
+.lb-controls{display:flex; align-items:center; gap:8px}
+.lb-controls button{
+  min-width:52px; min-height:52px; padding:8px 14px; border-radius:14px;
+  border:2px solid var(--gold-bright); background:#2c1e0e; color:#f7e7bd;
+  font-family:"Alegreya Sans",sans-serif; font-weight:800; font-size:22px; line-height:1;
+}
+.lb-controls button:active{background:#4a3416}
+.lb-controls .lb-reset{font-size:15.5px}
+.lb-controls .lb-close{
+  font-size:16.5px; border-color:#711c10; color:#fff3d9;
+  background:radial-gradient(circle at 36% 30%, #e0684c, #b2321f 58%, #7e2113);
+}
+.lb-pct{min-width:58px; text-align:center; color:#f7e7bd; font-family:"Alegreya Sans",sans-serif; font-weight:800; font-size:16px}
+.lb-stage{
+  flex:1; overflow:auto; -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y; cursor:grab; overscroll-behavior:contain;
+  margin:0 10px; border:2px solid var(--gold-bright); border-radius:16px;
+  background:var(--sea); box-shadow:inset 0 0 46px rgba(0,0,0,.35);
+}
+.lb-stage:active{cursor:grabbing}
+.lb-inner{margin:0 auto}
+.lb-inner svg.map{display:block; width:100%; height:auto}
+.lb-hint{
+  text-align:center; color:#e8d5a8; font-family:"IM Fell English",serif; font-style:italic;
+  font-size:16.5px; padding:10px 16px 12px;
+}
+@media (max-width:560px){
+  .lb-title{font-size:18px}
+  .lb-controls button{min-width:48px; min-height:50px; padding:8px 10px}
+  .lb-pct{min-width:50px}
+}
+</style>
+</head>
+<body>
+<!-- Hand-drawn WoW-style icon set (original inline SVG, no game art) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-sword" viewBox="0 0 64 64"><path d="M16 48 L44 20 L56 8 L52 22 L24 50 Z"/><path d="M13 37 L27 51"/><path d="M17 47 L11 53"/><circle cx="9" cy="55" r="3.4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 5 L53 11 V30 C53 45 44 54 32 59 C20 54 11 45 11 30 V11 Z"/><path d="M32 13 V50 M19 22 H45"/><path d="M32 26 l2.6 5.4 5.9.8 -4.3 4.1 1 5.8 -5.2-2.8 -5.2 2.8 1-5.8 -4.3-4.1 5.9-.8 Z"/></symbol>
+<symbol id="i-potion" viewBox="0 0 64 64"><path d="M26 7 h12 M28 7 v11 c-8 4-13 11-13 20 a17 17 0 0 0 34 0 c0-9-5-16-13-20 V7"/><path d="M19 40 c6-4 9 3 14 0 s8-3 12 0"/><circle cx="27" cy="47" r="2.2"/><circle cx="37" cy="50" r="1.7"/><circle cx="33" cy="43" r="1.4"/></symbol>
+<symbol id="i-boot" viewBox="0 0 64 64"><path d="M21 7 h19 v24 l15 8 v11 H21 Z"/><path d="M18 50 h40 M21 15 h19 M28 31 l7 4 M28 38 l8 4"/></symbol>
+<symbol id="i-ship" viewBox="0 0 64 64"><path d="M8 44 h48 l-7 13 H17 Z"/><path d="M32 44 V9"/><path d="M32 11 L50 33 H32 Z"/><path d="M32 17 L16 35 H32 Z"/><path d="M32 9 l10 3 -10 4"/><path d="M6 60 c5-4 9 3 14 0 s9 3 14 0 9 3 14 0 7 2 10 0"/></symbol>
+<symbol id="i-wing" viewBox="0 0 64 64"><path d="M7 52 C14 28 32 11 57 7 C53 24 44 36 30 42 C20 46 12 50 7 52 Z"/><path d="M14 44 C24 30 36 20 50 15 M20 47 C29 36 39 28 48 24 M28 45 C35 38 41 33 46 30"/></symbol>
+<symbol id="i-hearth" viewBox="0 0 64 64"><path d="M32 6 C46 6 55 17 55 32 C55 47 45 58 32 58 C19 58 9 47 9 32 C9 17 18 6 32 6 Z"/><path d="M32 20 a12 12 0 1 1 -12 12 a8.5 8.5 0 1 0 8.5-8.5 a5 5 0 1 1 -5 5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 64 64"><path d="M8 26 a9 9 0 0 1 9-9 h24 v30 H17 a9 9 0 0 1 -9-9 Z"/><circle cx="47" cy="32" r="13"/><circle cx="47" cy="32" r="6.5"/><path d="M15 26 h18 M15 38 h18"/></symbol>
+<symbol id="i-coin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="18.5"/><path d="M32 20 l3.4 7.2 7.9 1 -5.8 5.5 1.5 7.8 -7-3.9 -7 3.9 1.5-7.8 -5.8-5.5 7.9-1 Z"/></symbol>
+<symbol id="i-skull" viewBox="0 0 64 64"><path d="M32 6 C46 6 54 16 54 29 C54 38 49 43 45 46 v9 H19 v-9 C15 43 10 38 10 29 C10 16 18 6 32 6 Z"/><circle cx="22" cy="31" r="5"/><circle cx="42" cy="31" r="5"/><path d="M32 36 l-3.4 7 h6.8 Z M25 55 v-6 M32 55 v-6 M39 55 v-6"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 64 64"><circle cx="32" cy="11" r="6"/><path d="M32 17 v38 M17 27 h30"/><path d="M11 40 c1 11 10 18 21 18 s20-7 21-18"/><path d="M11 40 l-3-8 M11 40 l8-3 M53 40 l3-8 M53 40 l-8-3"/></symbol>
+<symbol id="i-key" viewBox="0 0 64 64"><circle cx="19" cy="19" r="11"/><circle cx="19" cy="19" r="4.5"/><path d="M27 27 L52 52 M43 43 l8-3 M49 49 l7-3"/></symbol>
+<symbol id="i-tent" viewBox="0 0 64 64"><path d="M32 10 L58 54 H6 Z"/><path d="M32 28 L44 54 H20 Z"/><path d="M32 10 V4 M32 4 l10 3 -10 3"/></symbol>
+<symbol id="i-fire" viewBox="0 0 64 64"><path d="M32 5 C37 15 46 20 46 33 a14 14 0 0 1 -28 0 C18 23 26 18 28 10 c3 4 5 5 7 5 C34 11 33 8 32 5 Z"/><path d="M14 56 L50 48 M14 48 L50 56"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 64 64"><path d="M14 12 h34 a6 6 0 0 1 0 12 H20 a6 6 0 0 0 -6 6 v22 h34 a6 6 0 0 0 0-12 H20"/><path d="M24 33 h20 M24 41 h13"/><path d="M42 38 l7 7 M49 38 l-7 7"/></symbol>
+<symbol id="i-compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="21"/><path d="M32 4 L37 27 L60 32 L37 37 L32 60 L27 37 L4 32 L27 27 Z"/><path d="M32 14 L35 29 L50 32 L35 35 L32 50 L29 35 L14 32 L29 29 Z"/><circle cx="32" cy="32" r="3.4"/></symbol>
+<symbol id="i-gem" viewBox="0 0 64 64"><path d="M18 10 h28 l10 16 L32 56 L8 26 Z"/><path d="M8 26 h48 M18 10 l8 16 6-16 6 16 8-16 M26 26 l6 30 6-30"/></symbol>
+<symbol id="i-mug" viewBox="0 0 64 64"><path d="M14 18 h32 v34 a6 6 0 0 1 -6 6 H20 a6 6 0 0 1 -6-6 Z"/><path d="M46 25 h5 a8 8 0 0 1 0 16 h-5"/><path d="M12 18 c2-7 9-8 13-4 c3-6 12-6 15 0 c5-3 10 0 10 4"/><path d="M23 30 v16 M32 30 v16 M41 30 v16"/></symbol>
+</defs>
+</svg>
+
+<!-- scattered background icons -->
+<div class="bg-decor" aria-hidden="true">
+  <svg class="c-red" style="left:-18px;top:4%;width:104px;transform:rotate(-14deg)"><use href="#i-sword"/></svg>
+  <svg class="c-gold" style="right:-14px;top:7%;width:96px;transform:rotate(10deg)"><use href="#i-shield"/></svg>
+  <svg class="c-blue" style="left:1%;top:24%;width:82px;transform:rotate(-8deg)"><use href="#i-ship"/></svg>
+  <svg class="c-purple" style="right:1%;top:27%;width:78px;transform:rotate(12deg)"><use href="#i-potion"/></svg>
+  <svg class="c-green" style="left:-10px;top:44%;width:88px;transform:rotate(9deg)"><use href="#i-boot"/></svg>
+  <svg class="c-gold" style="right:-16px;top:47%;width:110px;transform:rotate(-10deg)"><use href="#i-wing"/></svg>
+  <svg class="c-purple" style="left:1%;top:63%;width:80px;transform:rotate(-12deg)"><use href="#i-hearth"/></svg>
+  <svg class="c-red" style="right:1%;top:66%;width:92px;transform:rotate(7deg)"><use href="#i-bag"/></svg>
+  <svg class="c-gold" style="left:-14px;top:81%;width:86px;transform:rotate(14deg)"><use href="#i-coin"/></svg>
+  <svg class="c-ink" style="right:-8px;top:84%;width:84px;transform:rotate(-9deg)"><use href="#i-skull"/></svg>
+  <svg class="c-blue" style="left:3%;top:93%;width:76px;transform:rotate(8deg)"><use href="#i-anchor"/></svg>
+  <svg class="c-gold" style="right:3%;top:94%;width:72px;transform:rotate(-16deg)"><use href="#i-key"/></svg>
+  <svg class="c-green" style="left:44%;top:1%;width:70px;transform:rotate(6deg)"><use href="#i-tent"/></svg>
+  <svg class="c-red" style="left:6%;top:14%;width:64px;transform:rotate(11deg)"><use href="#i-fire"/></svg>
+  <svg class="c-gold" style="right:6%;top:16%;width:66px;transform:rotate(-7deg)"><use href="#i-scroll"/></svg>
+  <svg class="c-purple" style="left:5%;top:54%;width:62px;transform:rotate(-6deg)"><use href="#i-gem"/></svg>
+  <svg class="c-gold" style="right:5%;top:36%;width:64px;transform:rotate(9deg)"><use href="#i-mug"/></svg>
+  <svg class="c-blue" style="right:6%;top:76%;width:68px;transform:rotate(-11deg)"><use href="#i-compass"/></svg>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+    <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+    <div class="wax-seal" aria-hidden="true">X</div>
+    <p class="kicker">WoW Forever · Alliance · Level 19 · Starting in Westfall</p>
+    <h1>The Cozy Sleeping Bag <span class="thin">A step-by-step quest map across two continents</span></h1>
+    <p class="lede">No quest giver, no quest marker — just six clickable objects hidden in the world. You never have to fight anything. At level 19 the hard part is the <strong>travel</strong>: undiscovered zones, Horde guards, and two boat rides. This page walks every leg.</p>
+    <div class="rule" aria-hidden="true"><span>✦</span></div>
+    <div class="facts">
+      <div class="fact"><b>+3% XP</b><span>Rest in the bag 1 minute = +1%, up to +3% for 2 hours. Party members can share it.</span></div>
+      <div class="fact"><b>Level 14+</b><span>Chain opens at 14, so 19 works. Guides say 20–30 is easier — expect a few deaths at 19.</span></div>
+      <div class="fact"><b>~90 min–2 hrs</b><span>Almost all of it is running, boats and jumping. Zero required combat.</span></div>
+      <div class="fact"><b>6 stops</b><span>Westfall → Barrens → Stonetalon ×2 → Loch Modan → Thoradin's Wall.</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="before">
+    <div class="sec-head">
+      <p class="kicker">Before you leave Westfall</p>
+      <h2 id="before">Set up first — this saves an hour later</h2>
+    </div>
+    <div class="grid2">
+      <div class="check-card">
+        <h3>Do these five things</h3>
+        <ul class="ticks">
+          <li><b>Set your hearthstone to Stormwind</b> <span class="why">(or Ironforge). You will hearth back mid-chain — this is the plan, not an accident.</span></li>
+          <li><b>Free one quest-log slot + some bag space.</b> <span class="why">A full log/bags can block the next quest from appearing.</span></li>
+          <li><b>Turn on low-level quest tracking.</b> <span class="why">Later steps turn grey as you level; never abandon a step.</span></li>
+          <li><b>Bring food, water and a few potions.</b> <span class="why">You will take fall damage and guard hits.</span></li>
+          <li><b>Grab the Sentinel Hill flight path</b> <span class="why">in Westfall, and Stormwind's when you pass through.</span></li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="callout warn">
+          <div class="ico" aria-hidden="true">!</div>
+          <div>
+            <h3>Quests can't be shared</h3>
+            <p>Going with guildmates is safer and more fun — but <strong>every player must click every object themselves</strong>, in order. Nobody can share the quest to you.</p>
+          </div>
+        </div>
+        <div class="callout info">
+          <div class="ico" aria-hidden="true">?</div>
+          <div>
+            <h3>Undiscovered zones are fine</h3>
+            <p>Your map will be blank in the Barrens, Stonetalon and Arathi. That's normal at 19. Follow roads, use the <strong>/way</strong> coordinates below, and click every flight master you pass.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="map-h">
+    <div class="sec-head">
+      <p class="kicker">The diagram</p>
+      <h2 id="map-h">The whole journey on one map</h2>
+      <p><strong>Tap the map to enlarge it</strong> — then pinch or use the + / − buttons to zoom and drag to pan. Tap a numbered pin to jump to that step. <strong style="color:var(--route-run)">Thick green = run on foot</strong>, <strong style="color:var(--route-boat)">thick red dashes = boat</strong>, <strong style="color:var(--route-hearth)">thick blue dots = hearthstone</strong>.</p>
+    </div>
+    <div class="map-card">
+      <div class="map-ribbon" aria-hidden="true">✦ Chart of the Six Stops ✦</div>
+      <div class="map-tools">
+        <button class="enlarge-btn" id="openMapZoom" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21 M10.5 7.5 v6 M7.5 10.5 h6"/></svg>
+          Tap to enlarge &amp; zoom
+        </button>
+        <span class="map-tools-hint">Pinch, drag &amp; pan inside the big view</span>
+      </div>
+      <div class="map-scroll" id="mapScroll" title="Tap to enlarge the map">
+      <svg class="map" viewBox="0 0 980 620" role="img" aria-label="Schematic map: Kalimdor on the left, Eastern Kingdoms on the right, with six numbered quest stops and dashed boat, run and hearthstone routes between them.">
+        <defs>
+          <radialGradient id="waxGrad" cx="36%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#d95f43"/><stop offset="55%" stop-color="#a52f1d"/><stop offset="100%" stop-color="#711c10"/>
+          </radialGradient>
+          <radialGradient id="goldGrad" cx="36%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#f4c65e"/><stop offset="60%" stop-color="#c9972f"/><stop offset="100%" stop-color="#8a5a12"/>
+          </radialGradient>
+          <pattern id="inkHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="9" stroke="rgba(120,84,32,.28)" stroke-width="1.4"/>
+          </pattern>
+          <pattern id="wavePat" width="46" height="26" patternUnits="userSpaceOnUse">
+            <path d="M4 16 c6-7 12-7 18 0 s12 7 18 0" fill="none" stroke="rgba(51,88,78,.30)" stroke-width="2" stroke-linecap="round"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="980" height="620" fill="url(#wavePat)" opacity=".55"/>
+        <!-- Kalimdor landmass (schematic) -->
+        <path d="M120,70 L300,45 L385,95 L360,180 L395,255 L350,340 L375,445 L320,545 L190,570 L105,500 L80,390 L105,285 L70,185 Z"
+              fill="var(--land)" stroke="var(--line)" stroke-width="2.5"/>
+        <!-- Eastern Kingdoms landmass (schematic) -->
+        <path d="M640,55 L790,40 L875,105 L845,200 L895,285 L855,375 L885,470 L800,560 L665,545 L605,455 L630,350 L590,250 L615,150 Z"
+              fill="var(--land)" stroke="var(--line)" stroke-width="2.5"/>
+        <text class="continent" x="150" y="105">KALIMDOR</text>
+        <text class="continent" x="628" y="88">EASTERN KINGDOMS</text>
+        <text class="sea-label" x="452" y="310" transform="rotate(90 462 310)">The Great Sea</text>
+
+        <!-- ink hatching over the land, like a hand-drawn chart -->
+        <path d="M120,70 L300,45 L385,95 L360,180 L395,255 L350,340 L375,445 L320,545 L190,570 L105,500 L80,390 L105,285 L70,185 Z" fill="url(#inkHatch)" opacity=".5"/>
+        <path d="M640,55 L790,40 L875,105 L845,200 L895,285 L855,375 L885,470 L800,560 L665,545 L605,455 L630,350 L590,250 L615,150 Z" fill="url(#inkHatch)" opacity=".5"/>
+
+        <!-- hand-drawn chart decoration: mountains, pines, waves, sea serpent, ship, compass -->
+        <g class="map-decor land-ink" aria-hidden="true">
+          <!-- Stonetalon peaks -->
+          <path d="M92 300 L116 262 L132 286 L146 258 L172 300"/>
+          <path d="M108 276 l8-14 8 12 M139 272 l7-14 8 13"/>
+          <!-- northern peaks, Eastern Kingdoms -->
+          <path d="M796 128 L818 94 L832 116 L846 90 L870 128"/>
+          <path d="M811 107 l7-13 7 11 M840 104 l6-14 7 12"/>
+          <!-- pine forests -->
+          <path d="M206 196 l9-22 9 22 M210 182 h10 M196 210 l8-19 8 19 M232 212 l8-20 8 20"/>
+          <path d="M196 214 v8 M204 214 v8 M240 216 v8"/>
+          <path d="M806 214 l8-20 8 20 M826 220 l7-17 7 17 M814 218 v7 M833 224 v6"/>
+          <path d="M628 492 l8-19 8 19 M648 498 l7-16 7 16 M636 496 v7"/>
+          <!-- farm furrows near Westfall -->
+          <path d="M578 462 c16 5 30 5 44 0 M580 475 c15 5 28 5 42 0"/>
+        </g>
+        <g class="map-decor" aria-hidden="true">
+          <!-- open-sea waves -->
+          <path d="M428 92 c7-8 14-8 21 0 s14 8 21 0 M452 122 c7-8 14-8 21 0 s14 8 21 0"/>
+          <path d="M420 452 c7-8 14-8 21 0 s14 8 21 0 M448 484 c7-8 14-8 21 0 s14 8 21 0"/>
+          <path d="M36 120 c7-8 14-8 21 0 s14 8 21 0 M36 520 c7-8 14-8 21 0 s14 8 21 0"/>
+          <path d="M908 160 c7-8 14-8 21 0 s14 8 21 0 M902 430 c7-8 14-8 21 0 s14 8 21 0"/>
+          <!-- sea serpent in the Great Sea -->
+          <path d="M438 226 c10-16 26-16 34-2 c7 12 20 12 28 2"/>
+          <path d="M500 226 c8-4 10-14 6-24 l12 6 -14 4 c2 6 0 11-4 14"/>
+          <path d="M448 214 l4-10 5 9 M472 210 l4-10 5 9"/>
+          <path d="M430 238 c7-7 14-7 21 0 s14 7 21 0 s14 7 21 0"/>
+          <!-- little galleon riding the boat route -->
+          <g transform="translate(438,330) rotate(-6)">
+            <path d="M-26 18 h52 l-8 14 H-16 Z"/>
+            <path d="M0 18 V-26 M0-24 L20 8 H0 Z M0-16 L-18 10 H0 Z"/>
+            <path d="M0-26 l13 4 -13 5"/>
+            <path d="M-32 40 c6-5 11 3 17 0 s11 3 17 0 11 3 17 0 9 2 13 0"/>
+          </g>
+          <!-- compass rose, lower Great Sea -->
+          <g transform="translate(498,548)">
+            <circle r="40"/><circle r="31"/>
+            <path d="M0-46 L7-7 L46 0 L7 7 L0 46 L-7 7 L-46 0 L-7-7 Z"/>
+            <path d="M0-28 L5-5 L28 0 L5 5 L0 28 L-5 5 L-28 0 L-5-5 Z"/>
+            <circle r="4"/>
+            <text x="-6" y="-50" font-family="Pirata One,serif" font-size="19" fill="var(--sea-ink)" stroke="none">N</text>
+          </g>
+          <!-- skull &amp; crossbones warning off the Barrens coast -->
+          <g transform="translate(52,428)">
+            <circle cx="0" cy="-6" r="13"/>
+            <circle cx="-5" cy="-7" r="2.6" class="filled"/><circle cx="5" cy="-7" r="2.6" class="filled"/>
+            <path d="M-6 6 v6 M0 7 v6 M6 6 v6"/>
+            <path d="M-16 20 L16 32 M16 20 L-16 32"/>
+          </g>
+        </g>
+        <!-- the big red X: X marks the sleeping bag -->
+        <g class="map-x" aria-hidden="true">
+          <path d="M726 126 L778 178 M778 126 L726 178"/>
+        </g>
+
+        <!-- zone hints -->
+        <text class="zone-sub" x="104" y="140">Darkshore</text>
+        <text class="zone-sub" x="150" y="225">Ashenvale</text>
+        <text class="zone-sub" x="262" y="352">The Barrens</text>
+        <text class="zone-sub" x="96" y="352">Stonetalon Mts</text>
+        <text class="zone-sub" x="700" y="478">Elwynn / Westfall</text>
+
+        <!-- routes: pale casing first so every thick line pops off the parchment -->
+        <g aria-hidden="true">
+          <path class="route-casing" d="M672,438 L700,398"/>
+          <path class="route-casing" d="M700,398 C560,360 380,250 168,158"/>
+          <path class="route-casing" d="M168,158 C190,230 215,300 248,398"/>
+          <path class="route-casing" d="M248,398 C215,360 195,330 178,302"/>
+          <path class="route-casing" d="M172,282 C360,190 600,180 726,205"/>
+          <path class="route-casing" d="M726,205 L748,238"/>
+          <path class="route-casing" d="M748,238 C700,225 665,215 648,205"/>
+          <path class="route-casing" d="M648,205 C640,185 652,168 678,158"/>
+          <path class="route-casing" d="M678,158 C705,150 730,148 752,152"/>
+        </g>
+        <!-- 1 Westfall -> Stormwind -> boat -> Auberdine -> run down to 2 -->
+        <path class="route run-route" d="M672,438 L700,398"/>
+        <path class="route sea-route" d="M700,398 C560,360 380,250 168,158"/>
+        <path class="route run-route" d="M168,158 C190,230 215,300 248,398"/>
+        <!-- 2 -> 3/4 Stonetalon -->
+        <path class="route run-route" d="M248,398 C215,360 195,330 178,302"/>
+        <!-- 4 -> hearth -> Ironforge -> 5 -->
+        <path class="route hearth-route" d="M172,282 C360,190 600,180 726,205"/>
+        <path class="route run-route" d="M726,205 L748,238"/>
+        <!-- 5 -> Menethil boat -> Southshore -> 6 (and road alt) -->
+        <path class="route run-route" d="M748,238 C700,225 665,215 648,205"/>
+        <path class="route sea-route" d="M648,205 C640,185 652,168 678,158"/>
+        <path class="route run-route" d="M678,158 C705,150 730,148 752,152"/>
+
+        <!-- travel tags -->
+        <text class="travel-tag" fill="var(--route-boat)" x="400" y="262">⛵ BOAT: Stormwind Harbor → Auberdine</text>
+        <text class="travel-tag" fill="var(--route-run)" x="238" y="258">RUN south</text>
+        <text class="travel-tag" fill="var(--route-hearth)" x="348" y="152">HEARTHSTONE → Stormwind / Ironforge</text>
+        <text class="travel-tag" fill="var(--route-boat)" x="492" y="116">⛵ BOAT to Southshore</text>
+
+        <!-- helper dots -->
+        <g font-size="11.5" font-weight="800" fill="var(--ink)">
+          <circle cx="700" cy="398" r="7" fill="var(--paper2)" stroke="var(--route-boat)" stroke-width="3.5"/>
+          <text x="712" y="402">Stormwind Harbor</text>
+          <circle cx="168" cy="158" r="7" fill="var(--paper2)" stroke="var(--route-boat)" stroke-width="3.5"/>
+          <text x="180" y="150">Auberdine</text>
+          <circle cx="726" cy="205" r="7" fill="var(--paper2)" stroke="var(--route-hearth)" stroke-width="3.5"/>
+          <text x="738" y="198">Ironforge</text>
+          <circle cx="648" cy="205" r="7" fill="var(--paper2)" stroke="var(--route-boat)" stroke-width="3.5"/>
+          <text x="512" y="228">Menethil Harbor</text>
+          <circle cx="678" cy="158" r="7" fill="var(--paper2)" stroke="var(--route-boat)" stroke-width="3.5"/>
+          <text x="596" y="146">Southshore</text>
+        </g>
+
+        <!-- pins -->
+        <g class="pin" data-step="1" tabindex="0" role="button" aria-label="Step 1, Westfall">
+          <circle class="halo" cx="672" cy="438" r="31"/><circle class="core" cx="672" cy="438" r="21"/>
+          <text class="num" x="672" y="439">1</text>
+          <text class="zone-label" x="556" y="444">1 · Westfall</text>
+        </g>
+        <g class="pin" data-step="2" tabindex="0" role="button" aria-label="Step 2, The Barrens">
+          <circle class="halo" cx="248" cy="398" r="31"/><circle class="core" cx="248" cy="398" r="21"/>
+          <text class="num" x="248" y="399">2</text>
+          <text class="zone-label" x="270" y="404">2 · The Barrens</text>
+        </g>
+        <g class="pin" data-step="3" tabindex="0" role="button" aria-label="Step 3, Stonetalon camp">
+          <circle class="halo" cx="178" cy="302" r="31"/><circle class="core" cx="178" cy="302" r="21"/>
+          <text class="num" x="178" y="303">3</text>
+          <text class="zone-label" x="202" y="318">3 · Stonetalon camp</text>
+        </g>
+        <g class="pin" data-step="4" tabindex="0" role="button" aria-label="Step 4, Mound of Dirt">
+          <circle class="halo" cx="172" cy="282" r="31"/><circle class="core" cx="172" cy="282" r="21"/>
+          <text class="num" x="172" y="283">4</text>
+          <text class="zone-label" x="66" y="268">4 · Mound of Dirt</text>
+        </g>
+        <g class="pin" data-step="5" tabindex="0" role="button" aria-label="Step 5, Loch Modan dam">
+          <circle class="halo" cx="748" cy="238" r="31"/><circle class="core" cx="748" cy="238" r="21"/>
+          <text class="num" x="748" y="239">5</text>
+          <text class="zone-label" x="766" y="262">5 · Loch Modan dam</text>
+        </g>
+        <g class="pin" data-step="6" tabindex="0" role="button" aria-label="Step 6, Thoradin's Wall">
+          <circle class="halo" cx="752" cy="152" r="31"/><circle class="core" cx="752" cy="152" r="21"/>
+          <text class="num" x="752" y="153">6</text>
+          <text class="zone-label" x="768" y="146">6 · Thoradin's Wall</text>
+          <text class="zone-sub" x="768" y="163">the sleeping bag!</text>
+        </g>
+      </svg>
+      </div>
+      <div class="legend">
+        <span><i class="run"></i>Run on foot (green)</span>
+        <span><i class="sea"></i>Boat (red dashes)</span>
+        <span><i class="hearth"></i>Hearthstone (blue dots)</span>
+        <span>○ Town / dock / flight path to grab</span>
+      </div>
+      <p class="small map-note">Schematic only — shapes and distances are not to scale. Use the /way coordinates in each step for the real spots (community-reported, checked against guides from Dec 2026).</p>
+      <div class="pin-nav" id="pinNav" aria-label="Jump to a step"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="glance-h">
+    <div class="sec-head">
+      <p class="kicker">Route at a glance</p>
+      <h2 id="glance-h">Six clicks, in this exact order</h2>
+      <p>Order matters — an object only works after you accepted the previous quest. If nothing is clickable, you skipped a step.</p>
+    </div>
+    <ol class="glance">
+      <li><span class="n">1</span><span><b>Burned-Out Remains</b><span class="where">Westfall · Alexston Farmstead burnt cart · 37.1, 50.1</span></span><span class="quest">Accept “…and that note you found”</span></li>
+      <li><span class="n">2</span><span><b>Nailed Plank</b><span class="where">The Barrens · burnt watchtower south of Camp Taurajo · 46.1, 74.3</span></span><span class="quest">Turn in → accept “Stepping Stones”</span></li>
+      <li><span class="n">3</span><span><b>Pocket Litter</b><span class="where">Stonetalon Mountains · hidden camp above Sun Rock Retreat · ~40.6, 52.4</span></span><span class="quest">Turn in → accept “Scramble”</span></li>
+      <li><span class="n">4</span><span><b>Mound of Dirt</b><span class="where">Stonetalon Mountains · ledge north of the camp · 39.6, 49.9</span></span><span class="quest">Turn in → accept “Wet Job”</span></li>
+      <li><span class="n">5</span><span><b>Carved Figurine</b><span class="where">Loch Modan · Stonewrought Dam ledge · 49.5, 12.9</span></span><span class="quest">Turn in → accept “Eagle's Fist”</span></li>
+      <li><span class="n">6</span><span><b>Messenger Bag, then the Satchel</b><span class="where">Thoradin's Wall · climb in from the Hillsbrad-side cart · 87.4, 49.6</span></span><span class="quest">Finish → Cozy Sleeping Bag</span></li>
+    </ol>
+    <div class="copyall" style="margin-top:14px">
+      <pre id="allWays">/way Westfall 37.1 50.1
+/way The Barrens 46.1 74.3
+/way Stonetalon Mountains 50.9 52.3
+/way Stonetalon Mountains 40.6 52.4
+/way Stonetalon Mountains 39.6 49.9
+/way Loch Modan 49.5 12.9
+/way Hillsbrad Foothills 87.4 49.6</pre>
+      <button class="big-btn" type="button" data-copy-target="allWays">Copy all /way lines</button>
+    </div>
+    <p class="small" style="margin-top:8px">Paste into a waypoint add-on (TomTom-style). The Stonetalon 50.9, 52.3 line is the path entrance, not the camp itself.</p>
+  </section>
+
+  <section aria-labelledby="steps-h">
+    <div class="sec-head">
+      <p class="kicker">Step by step</p>
+      <h2 id="steps-h">Follow this top to bottom</h2>
+      <p>Between the numbered steps are the travel legs — exactly which boat, which flight path, and where to run at level 19 with blank maps.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <article class="step" id="step-1">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-scroll"/></svg>
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <div>
+          <p class="zone">Westfall · Alexston Farmstead</p>
+          <h3>Click the Burned-Out Remains in the burnt cart</h3>
+          <p class="quest-name">Accept: “…and that note you found”</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>From Sentinel Hill, head west to Alexston Farmstead. In the field is a wrecked, burnt cart. The clickable <strong>Burned-Out Remains</strong> are in the rubble of the cart. Click them and accept the quest. That's it — no fighting.</p>
+        <div class="way"><code class="coord">/way Westfall 37.1 50.1</code><button class="copy-btn" type="button" data-copy="/way Westfall 37.1 50.1">Copy</button></div>
+        <p class="tip"><b>Before you leave:</b> make sure your hearthstone is set to Stormwind (or Ironforge) and you have the Sentinel Hill flight path.</p>
+      </div>
+    </article>
+
+    <!-- TRAVEL A -->
+    <div class="travel">
+      <h3>Travel A — Westfall to The Barrens <span class="mode boat">BOAT</span><span class="mode run">THEN RUN</span></h3>
+      <p style="margin-top:8px">This is the safest level-19 route, using WoW Forever's <strong>new Stormwind Harbor boat</strong>. It avoids Stranglethorn completely.</p>
+      <ol>
+        <li><b>Run/fly to Stormwind.</b> From Westfall go north through Elwynn Forest, or fly Sentinel Hill → Stormwind if you have both flight paths.</li>
+        <li><b>Go to Stormwind Harbor</b> (west side of the city, left-hand pier — look for the Night Elf ballistas). Board the boat to <strong>Auberdine</strong>. This is the only boat in Stormwind Harbor, so you can't take the wrong one.</li>
+        <li><b>Land in Auberdine (Darkshore).</b> First thing: click the <strong>flight master</strong> and grab the Auberdine flight path. You'll want it later.</li>
+        <li><b>Run south through Darkshore</b> on the road, into <strong>Ashenvale</strong>. If you pass Astranaar, grab its flight path too.</li>
+        <li><b>Continue south into The Barrens.</b> Now you're in Horde territory — stay off the main road near towns.</li>
+        <li><b>Avoid Crossroads</b> (the Horde town in the middle of the Barrens — guards will kill a level 19). Hug the western/southern side as you head south.</li>
+        <li><b>Find the road south of Camp Taurajo</b> (also Horde — don't go into the camp). The burnt watchtower is beside that road.</li>
+      </ol>
+      <div class="avoid">
+        <p><b>Don't take these routes at 19:</b></p>
+        <p style="margin-top:6px">• <strong>Booty Bay → Ratchet boat</strong> (the route some guides list): the run through Duskwood and Stranglethorn Vale has level 30–45 mobs. Expect many deaths.<br>
+        • <strong>Menethil Harbor → Theramore boat:</strong> Dustwallow Marsh is level 35+ and dangerous, and it's a long run west afterwards.</p>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <article class="step" id="step-2">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-boot"/></svg>
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <div>
+          <p class="zone">The Barrens · South of Camp Taurajo</p>
+          <h3>Click the Nailed Plank at the burnt watchtower</h3>
+          <p class="quest-name">Turn in the note → accept “Stepping Stones”</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>At the foot of the burnt tower, click the remains / <strong>Nailed Plank</strong> to hand in “…and that note you found”, then accept <strong>Stepping Stones</strong> right there. Don't walk away before accepting the next quest.</p>
+        <div class="way"><code class="coord">/way The Barrens 46.1 74.3</code><button class="copy-btn" type="button" data-copy="/way The Barrens 46.1 74.3">Copy</button></div>
+        <div class="reward"><span class="tag">Reward</span><span class="chip">Swiftness Potion</span><span class="chip">Lesser Troll's Blood</span></div>
+        <p class="tip"><b>Save the Swiftness Potion!</b> You'll want the speed boost for running past the Horde guards in Stonetalon, next leg.</p>
+        <p class="danger"><b>Danger:</b> Camp Taurajo guards are far above level 19. Stay south of the camp, click fast, and if a guard chases you, just keep running — don't fight, don't stun/root a guard (that flags you for PvP for 5 minutes).</p>
+      </div>
+    </article>
+
+    <!-- TRAVEL B -->
+    <div class="travel">
+      <h3>Travel B — The Barrens to Stonetalon Mountains <span class="mode run">RUN</span></h3>
+      <ol>
+        <li><b>Run northwest</b> across the Barrens, again staying west of Crossroads.</li>
+        <li><b>Enter Stonetalon Mountains</b> from the Barrens road. There is a <strong>Horde guard post</strong> on this road — run straight past, don't stop.</li>
+        <li><b>Pass Sun Rock Retreat</b> (Horde town) hugging the <strong>right side of the road</strong>. Its guards are far above 19. This is a good moment for that Swiftness Potion if guards aggro.</li>
+        <li><b>Watch for harpies and fire elementals</b> off-road — stay on the path where you can.</li>
+        <li><b>Find the mountain path</b> that climbs into the hills <strong>northeast of Sun Rock Retreat</strong> (path start below). Follow it up and west to the hidden abandoned camp.</li>
+      </ol>
+      <div class="way" style="margin-top:12px"><code class="coord">/way Stonetalon Mountains 50.9 52.3</code><button class="copy-btn" type="button" data-copy="/way Stonetalon Mountains 50.9 52.3">Copy path start</button></div>
+      <p class="danger" style="margin-top:12px"><b>If you die here:</b> release and corpse-run. The graveyard run is part of the level-19 experience on this chain — don't give up, and don't resurrect at the Spirit Healer far from your body unless you're truly stuck.</p>
+    </div>
+
+    <!-- STEP 3 -->
+    <article class="step" id="step-3">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-tent"/></svg>
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <div>
+          <p class="zone">Stonetalon Mountains · Hidden camp</p>
+          <h3>Click the Pocket Litter on the crate</h3>
+          <p class="quest-name">Turn in “Stepping Stones” → accept “Scramble” (+ optional “Rekindle”)</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>The camp has a tent, crates and a campfire. The <strong>Pocket Litter</strong> sits on top of a crate/box. Click it, turn in, and accept <strong>Scramble</strong>. The campfire also offers the optional quest <strong>Rekindle</strong> (uses the wood + flint you just received) — nice, but not required for the bag.</p>
+        <div class="way"><code class="coord">/way Stonetalon Mountains 40.6 52.4</code><button class="copy-btn" type="button" data-copy="/way Stonetalon Mountains 40.6 52.4">Copy</button></div>
+        <p class="small">Guides disagree slightly on this spot (some list the camp/path area around 54.6, 52.4). If the pin looks wrong, trust the terrain: up the hill path NE of Sun Rock Retreat, follow it west to the tent and crates.</p>
+        <div class="reward"><span class="tag">Reward</span><span class="chip">Old Toolbox — 12-slot bag</span><span class="chip">Flint and Tinder</span><span class="chip">3× Simple Wood</span><span class="chip">Mining Pick or Farmer's Shovel</span></div>
+        <p class="tip"><b>Equip that 12-slot bag now</b> — at level 19 it's a big upgrade all by itself.</p>
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="step" id="step-4">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-key"/></svg>
+      <div class="step-head">
+        <div class="step-num">4</div>
+        <div>
+          <p class="zone">Stonetalon Mountains · Ledge north of camp</p>
+          <h3>Jump to the Mound of Dirt</h3>
+          <p class="quest-name">Turn in “Scramble” → accept “Wet Job”</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>From the camp, climb the hill <strong>straight north</strong> (“a hundred paces due north”). At the edge, look down/across: the <strong>Mound of Dirt</strong> is on a ledge. Line up, then jump across to it and click it.</p>
+        <div class="way"><code class="coord">/way Stonetalon Mountains 39.6 49.9</code><button class="copy-btn" type="button" data-copy="/way Stonetalon Mountains 39.6 49.9">Copy</button></div>
+        <div class="reward"><span class="tag">Reward</span><span class="chip">3× Student Fodder</span><span class="chip">Ammo</span><span class="chip">Ranged weapon choice</span></div>
+        <p class="danger"><b>Missed jump = long walk back</b> up the hill. Take your time lining it up, and turn <strong>off</strong> any speed buffs before jumping — overshooting is the classic mistake.</p>
+        <p class="tip"><b>Optional detour:</b> after this, Stonetalon Peak flight path (36.5, 7.2) is far north — only grab it if you enjoy the run. It's not needed for the chain, because next you hearth home.</p>
+      </div>
+    </article>
+
+    <!-- TRAVEL C -->
+    <div class="travel hearth">
+      <h3>Travel C — Stonetalon to Loch Modan <span class="mode hearth-m">HEARTHSTONE</span><span class="mode fly">FLY / TRAM</span><span class="mode run">RUN</span></h3>
+      <ol>
+        <li><b>Use your hearthstone</b> to Stormwind (or Ironforge, if that's where you set it). Kalimdor is done!</li>
+        <li><b>If you're in Stormwind:</b> take the <strong>Deeprun Tram</strong> (Dwarven District) to Ironforge — or fly Stormwind → Ironforge if you have both flight paths.</li>
+        <li><b>From Ironforge, run east</b> through Dun Morogh into <strong>Loch Modan</strong>. This is Alliance territory and level-appropriate — relax, you're safe here.</li>
+        <li><b>Grab Thelsamar flight path</b> in Loch Modan before going to the dam.</li>
+        <li><b>Head north to the Stonewrought Dam</b> at the top of Loch Modan.</li>
+      </ol>
+    </div>
+
+    <!-- STEP 5 -->
+    <article class="step" id="step-5">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-gem"/></svg>
+      <div class="step-head">
+        <div class="step-num">5</div>
+        <div>
+          <p class="zone">Loch Modan · Stonewrought Dam</p>
+          <h3>Drop onto the dam ledge, click the Carved Figurine</h3>
+          <p class="quest-name">Turn in “Wet Job” → accept “Eagle's Fist”</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Walk out onto the dam. The <strong>Carved Figurine</strong> is on a ledge on the <strong>Wetlands (waterfall) side</strong>, by the easternmost carved dwarf head. Carefully drop down onto the carved heads / ledge and edge across to click it.</p>
+        <div class="way"><code class="coord">/way Loch Modan 49.5 12.9</code><button class="copy-btn" type="button" data-copy="/way Loch Modan 49.5 12.9">Copy</button></div>
+        <div class="reward"><span class="tag">Reward</span><span class="chip">Hickory Pipe</span><span class="chip">Rumsey Rum Light</span></div>
+        <p class="danger"><b>One-way drop:</b> there is no climb back up onto the dam. If you miss the ledge you fall into the Wetlands below — survivable if you aim for water, but then it's a long run back around. Move slowly, no speed buffs.</p>
+      </div>
+    </article>
+
+    <!-- TRAVEL D -->
+    <div class="travel">
+      <h3>Travel D — Loch Modan to Thoradin's Wall <span class="mode boat">BOAT (SAFEST)</span><span class="mode run">OR RUN</span></h3>
+      <p style="margin-top:8px"><strong>Option 1 — Boat to Southshore (recommended at 19, if you can reach Menethil):</strong></p>
+      <ol>
+        <li>From Loch Modan, go northwest through the tunnels into the <strong>Wetlands</strong> and west to <strong>Menethil Harbor</strong>. Grab the Menethil flight path.</li>
+        <li>At Menethil, board the Alliance boat. In WoW Forever it sails a one-way loop: <strong>Auberdine → Menethil Harbor → Southshore → Auberdine</strong>. So from Menethil, <strong>Southshore is the very next stop</strong> — stay on board and get off there. (If you miss it, stay on: the boat loops around again.)</li>
+        <li>Grab the <strong>Southshore flight path</strong> in Hillsbrad Foothills.</li>
+        <li><b>Walk east through Hillsbrad</b> toward Thoradin's Wall. Hillsbrad mobs are above 19 in places — stick to roads and run past trouble.</li>
+      </ol>
+      <p style="margin-top:14px"><strong>Option 2 — Road run through Arathi (no boat):</strong></p>
+      <ol>
+        <li>From the Wetlands, run <strong>north into Arathi Highlands</strong> (a level 30–40 zone — stay on the road, expect deaths).</li>
+        <li>Grab the <strong>Refuge Pointe</strong> flight path if you pass it — future you will thank you.</li>
+        <li>Head <strong>west to the gap in Thoradin's Wall</strong>, then approach the cart from the Hillsbrad side.</li>
+      </ol>
+      <div class="avoid"><b>Which to pick?</b> If you already know the Menethil Harbor flight path (or don't mind the Wetlands run), the boat is much safer. The Arathi road is shorter on the map but the mobs hit a level 19 very hard.</div>
+    </div>
+
+    <!-- STEP 6 -->
+    <article class="step" id="step-6">
+      <svg class="step-icon" aria-hidden="true"><use href="#i-bag"/></svg>
+      <div class="step-head">
+        <div class="step-num">6</div>
+        <div>
+          <p class="zone">Thoradin's Wall · Hillsbrad side</p>
+          <h3>Climb the wall: Messenger Bag, then the Satchel</h3>
+          <p class="quest-name">Turn in “Eagle's Fist” → accept &amp; finish “This Must Be The Place”</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Find the <strong>broken cart against the wall</strong> on the Hillsbrad side. Jump <strong>barrel → plank → cart → top of the wall</strong>. Follow the wall top south, make the small rock jumps, and go through the corridor/room inside the wall. Look outside to the <strong>right</strong>: the <strong>Messenger Bag</strong> hangs there.</p>
+        <div class="way"><code class="coord">/way Hillsbrad Foothills 87.4 49.6</code><button class="copy-btn" type="button" data-copy="/way Hillsbrad Foothills 87.4 49.6">Copy cart</button></div>
+        <div class="click-line">Click <b>Messenger Bag</b> → turn in “Eagle's Fist”, accept “This Must Be The Place”.<br>Then click the <b>Hastily Rolled-Up Satchel</b> right below it → <b>Cozy Sleeping Bag</b> + 5× Student Fodder.</div>
+        <p class="danger"><b>Turn speed buffs OFF for these jumps.</b> The barrel/plank/cart climb is fiddly; falling just means climbing again, but Arathi-side mobs below are level 30+. Take it slow.</p>
+        <p class="tip"><b>Don't leave after the Messenger Bag!</b> The actual sleeping bag is in the satchel underneath it — this is the step people forget.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="fp-h">
+    <div class="sec-head">
+      <p class="kicker">Flight paths</p>
+      <h2 id="fp-h">Grab every flight master you pass</h2>
+      <p>At level 19 with blank maps, these turn future trips from 20-minute runs into 2-minute flights. Click the flight master once to learn each one.</p>
+    </div>
+    <div class="fp-grid">
+      <div class="check-card">
+        <h3>Kalimdor (first half)</h3>
+        <ul class="ticks">
+          <li><b>Auberdine</b> <span class="why">— Darkshore, right where the Stormwind boat lands. Essential.</span></li>
+          <li><b>Astranaar</b> <span class="why">— Ashenvale, if your run south passes it.</span></li>
+          <li><b>Stonetalon Peak</b> <span class="why">— optional, far north (36.5, 7.2). Skip if tired.</span></li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <h3>Eastern Kingdoms (second half)</h3>
+        <ul class="ticks">
+          <li><b>Sentinel Hill</b> <span class="why">— Westfall, before you start.</span></li>
+          <li><b>Stormwind</b> and <b>Ironforge</b> <span class="why">— your two hubs.</span></li>
+          <li><b>Thelsamar</b> <span class="why">— Loch Modan, before the dam.</span></li>
+          <li><b>Menethil Harbor</b> <span class="why">— Wetlands, before the Southshore boat.</span></li>
+          <li><b>Southshore</b> <span class="why">— Hillsbrad, right off the boat.</span></li>
+          <li><b>Refuge Pointe</b> <span class="why">— Arathi Highlands, optional but very useful later.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="die-h">
+    <div class="sec-head">
+      <p class="kicker">Level-19 survival</p>
+      <h2 id="die-h">If you die (you probably will — it's fine)</h2>
+    </div>
+    <div class="grid2">
+      <div class="check-card">
+        <ul class="ticks">
+          <li><b>Corpse-run, don't panic.</b> Release, run back as a ghost, resurrect past the guards/mobs that killed you. Each death still moves you forward.</li>
+          <li><b>Don't release far from your body</b> and don't use the Spirit Healer unless truly stuck — resurrection sickness at 19 makes the next run worse.</li>
+          <li><b>Never fight.</b> No step needs combat. If something aggros, run. If a guard aggros, run farther.</li>
+          <li><b>Don't stun/root Horde guards</b> — it flags you for PvP for 5 minutes.</li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <ul class="ticks">
+          <li><b>Speed buffs:</b> ON for guard runs (Swiftness Potion in Stonetalon), OFF for every jump (Mound of Dirt, dam ledge, Thoradin's Wall).</li>
+          <li><b>Object not clickable?</b> You missed accepting the previous quest, your quest log/bags are full, or you're at the wrong faction's first spot. Check your quest log.</li>
+          <li><b>Lost the bag later?</b> Buy a replacement from <b>Rix Xizzix in Booty Bay</b> (28.4, 75.8) for 17g 17s 17c.</li>
+          <li><b>Too hard today?</b> Waiting until level 20–30 makes every leg easier, and the chain never expires. The bag is worth more the earlier you get it, but not at the cost of hating the game.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reward-h">
+    <div class="sec-head">
+      <p class="kicker">The payoff</p>
+      <h2 id="reward-h">What you get, and how to use the bag</h2>
+    </div>
+    <div class="reward-grid">
+      <div class="reward-card">
+        <div class="big">+3% XP</div>
+        <h3>Cozy Sleeping Bag</h3>
+        <p>Unroll it anywhere outdoors, rest inside: +1% XP per minute, up to +3%, buff lasts 2 hours and survives death. 1-hour cooldown. Dismount first — you can't sleep mounted. Party members can rest in your bag too, and logging out in it counts as rested, like an inn.</p>
+      </div>
+      <div class="reward-card">
+        <div class="big">12 slots</div>
+        <h3>Old Toolbox + gear</h3>
+        <p>A 12-slot bag at step 3, a ranged weapon choice at step 4, potions, a pipe, rum, and 8 Student Fodder (health/mana snack) across the chain.</p>
+      </div>
+      <div class="reward-card">
+        <div class="big">~11k XP</div>
+        <h3>Quest XP &amp; gold</h3>
+        <p>About 10,945 XP and roughly 1.5 gold total across the six quests — a real chunk of a level at 19, on top of the permanent +3%.</p>
+      </div>
+    </div>
+    <div class="callout good" style="margin-top:14px">
+      <div class="ico" aria-hidden="true">✓</div>
+      <div>
+        <h3>Daily habit once you have it</h3>
+        <p>Before a questing session: unroll the bag, rest the full 3 minutes for all three stacks, then go. One rest covers 2 hours — longer than the bag's own cooldown.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="kicker">Sources</p>
+    <p class="small" style="margin-top:6px">Researched from WoW Forever community guides and guild write-ups checked in December 2026 (including Method.gg, Warcraft Tavern / Fextralife / Icy Veins reporting via the guides below). Coordinates are community-reported and can differ slightly between guides; terrain descriptions are the backup. Blizzard has not published the chain officially.</p>
+    <ul>
+      <li><a href="https://theforeverguides.com/quests/sleeping-bag-quest-alliance/" target="_blank" rel="noopener">The Forever Guides — Sleeping Bag Quest, Alliance walkthrough</a></li>
+      <li><a href="https://www.gamesteed.org/guide/world-of-warcraft-forever-cozy-sleeping-bag" target="_blank" rel="noopener">GameSteed — How to get the Cozy Sleeping Bag</a></li>
+      <li><a href="https://dailyrespawn.com/article/how-to-get-the-cozy-sleeping-bag-in-wow-forever-full-scavenger-hunt-for-alliance" target="_blank" rel="noopener">Daily Respawn — Cozy Sleeping Bag scavenger hunt</a></li>
+      <li><a href="https://classicwowforever.com/guides/wow-forever-cozy-sleeping-bag/" target="_blank" rel="noopener">Classic WoW Forever — Cozy Sleeping Bag quest</a></li>
+      <li><a href="https://forever.wowfun.fyi/en/quests/cozy-sleeping-bag/" target="_blank" rel="noopener">ForeverDB / wowfun — Cozy Sleeping Bag quest locations</a></li>
+      <li><a href="https://space4games.com/en/games-en/wow-forever-beginner-tips/" target="_blank" rel="noopener">SPACE4GAMES — WoW Forever beginner tips (sleeping bag &amp; camps)</a></li>
+      <li><a href="https://wowforeveratlas.com/boat-routes-guide" target="_blank" rel="noopener">Forever Atlas — Boat routes: Stormwind Harbor, Auberdine, Menethil, Southshore</a></li>
+    </ul>
+    <p class="small" style="margin-top:14px">Good luck, and happy napping. The bag is worth the run. ✦</p>
+  </footer>
+</div>
+
+<div class="map-lightbox" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Enlarged quest map" hidden>
+  <div class="lb-bar">
+    <span class="lb-title">✦ Chart of the Six Stops ✦</span>
+    <div class="lb-controls">
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <span class="lb-pct" id="zoomPct" aria-live="polite">100%</span>
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomReset" class="lb-reset">Reset</button>
+      <button type="button" id="zoomClose" class="lb-close" aria-label="Close enlarged map">✕ Close</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <div class="lb-inner" id="lbInner"></div>
+  </div>
+  <p class="lb-hint">Pinch or tap + to zoom · drag / swipe to pan · tap a numbered pin to jump to that step</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function copyText(text, label){
+    function done(){ showToast(label || 'Copied — paste it in game'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('Copy failed — long-press the text to copy it'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyText(btn.getAttribute('data-copy')); });
+  });
+  document.querySelectorAll('[data-copy-target]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (el) copyText(el.textContent.trim(), 'All /way lines copied');
+    });
+  });
+
+  var labels = ['Westfall','The Barrens','Stonetalon camp','Mound of Dirt','Loch Modan dam',"Thoradin's Wall"];
+  var nav = document.getElementById('pinNav');
+  var pins = document.querySelectorAll('.pin');
+  function goToStep(n){
+    var target = document.getElementById('step-' + n);
+    if (!target) return;
+    pins.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-step') === String(n)); });
+    nav.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-step') === String(n)); });
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+    target.classList.add('flash');
+    setTimeout(function(){ target.classList.remove('flash'); }, 1800);
+  }
+  labels.forEach(function(label, i){
+    var n = i + 1;
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-step', n);
+    b.innerHTML = '<span class="n">' + n + '</span>' + label;
+    b.addEventListener('click', function(){ goToStep(n); });
+    nav.appendChild(b);
+  });
+  /* ---------- enlarged map lightbox: pinch / buttons / pan ---------- */
+  var lightbox = document.getElementById('mapLightbox');
+  var lbStage = document.getElementById('lbStage');
+  var lbInner = document.getElementById('lbInner');
+  var zoomPct = document.getElementById('zoomPct');
+  var openBtn = document.getElementById('openMapZoom');
+  var mapScroll = document.getElementById('mapScroll');
+  var scale = 1, MIN_SCALE = 0.7, MAX_SCALE = 5;
+  function applyScale(keepCenter){
+    var oldW = lbInner.offsetWidth || lbStage.clientWidth;
+    var cx = keepCenter && oldW ? (lbStage.scrollLeft + lbStage.clientWidth/2) / oldW : null;
+    var cy = keepCenter && lbInner.offsetHeight ? (lbStage.scrollTop + lbStage.clientHeight/2) / lbInner.offsetHeight : null;
+    lbInner.style.width = Math.round(lbStage.clientWidth * scale) + 'px';
+    zoomPct.textContent = Math.round(scale * 100) + '%';
+    if (cx !== null) {
+      lbStage.scrollLeft = cx * lbInner.offsetWidth - lbStage.clientWidth/2;
+      lbStage.scrollTop = cy * lbInner.offsetHeight - lbStage.clientHeight/2;
+    }
+  }
+  function setScale(next, keepCenter){
+    scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, next));
+    applyScale(keepCenter !== false);
+  }
+  function openLightbox(){
+    var src = document.querySelector('svg.map');
+    lbInner.innerHTML = '';
+    var clone = src.cloneNode(true);
+    clone.removeAttribute('id');
+    lbInner.appendChild(clone);
+    clone.querySelectorAll('.pin').forEach(function(pin){
+      pin.addEventListener('click', function(e){
+        e.stopPropagation();
+        var n = pin.getAttribute('data-step');
+        closeLightbox();
+        goToStep(n);
+      });
+    });
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    scale = window.innerWidth < 700 ? 2 : 1;
+    applyScale(false);
+    lbStage.scrollLeft = (lbInner.offsetWidth - lbStage.clientWidth) / 2;
+    lbStage.scrollTop = Math.max(0, (lbInner.offsetHeight - lbStage.clientHeight) / 2);
+    document.getElementById('zoomClose').focus();
+  }
+  function closeLightbox(){
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener('click', openLightbox);
+  var downX = 0, downY = 0;
+  if (mapScroll) {
+    mapScroll.addEventListener('pointerdown', function(e){ downX = e.clientX; downY = e.clientY; });
+    mapScroll.addEventListener('click', function(e){
+      if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) return; /* was a pan */
+      openLightbox();
+    });
+  }
+  document.getElementById('zoomIn').addEventListener('click', function(){ setScale(scale + 0.4); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ setScale(scale - 0.4); });
+  document.getElementById('zoomReset').addEventListener('click', function(){ setScale(window.innerWidth < 700 ? 2 : 1); });
+  document.getElementById('zoomClose').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function(e){
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === '+' || e.key === '=') setScale(scale + 0.4);
+    if (e.key === '-') setScale(scale - 0.4);
+  });
+  /* pinch to zoom (two fingers), one finger pans via native scroll */
+  var pinchDist = 0, pinchScale = 1;
+  lbStage.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2) {
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                             e.touches[0].clientY - e.touches[1].clientY);
+      pinchScale = scale;
+    }
+  }, {passive:true});
+  lbStage.addEventListener('touchmove', function(e){
+    if (e.touches.length === 2 && pinchDist > 0) {
+      e.preventDefault();
+      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX,
+                         e.touches[0].clientY - e.touches[1].clientY);
+      setScale(pinchScale * (d / pinchDist));
+    }
+  }, {passive:false});
+  lbStage.addEventListener('touchend', function(){ pinchDist = 0; });
+  /* double-tap / double-click toggles zoom */
+  var lastTap = 0;
+  lbStage.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('.pin')) return;
+    var now = Date.now();
+    if (now - lastTap < 350) setScale(scale > 1.4 ? 1 : 2.4);
+    lastTap = now;
+  });
+  /* mouse drag to pan + ctrl-wheel zoom */
+  var dragging = false, dragX = 0, dragY = 0, dragL = 0, dragT = 0;
+  lbStage.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse') return;
+    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    dragL = lbStage.scrollLeft; dragT = lbStage.scrollTop;
+  });
+  lbStage.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    lbStage.scrollLeft = dragL - (e.clientX - dragX);
+    lbStage.scrollTop = dragT - (e.clientY - dragY);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    lbStage.addEventListener(ev, function(){ dragging = false; });
+  });
+  lbStage.addEventListener('wheel', function(e){
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+  }, {passive:false});
+  window.addEventListener('resize', function(){ if (!lightbox.hidden) applyScale(true); });
+
+  pins.forEach(function(pin){
+    var n = pin.getAttribute('data-step');
+    pin.addEventListener('click', function(e){ e.stopPropagation(); goToStep(n); });
+    pin.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToStep(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
