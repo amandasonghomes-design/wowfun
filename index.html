@@ -817,6 +817,29 @@ pre.macro-code{
 .macro-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:4px}
 #mo-h,#make-h,#now-h,#later-h{scroll-margin-top:16px}
 @media(max-width:520px){ .macro-card{padding:15px 14px 13px} pre.macro-code{font-size:13.5px} }
+
+/* ---------- compact spell list (bottom of mage macros page) ---------- */
+.spell-list{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px;
+  padding:6px 18px; border:1px solid var(--line);
+  border-radius:18px 24px 16px 26px / 24px 18px 26px 16px;
+  background:
+    radial-gradient(300px 180px at 92% 0%, rgba(146,102,38,.14), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(120,84,32,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, var(--paper2), var(--paper) 58%);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+}
+.spell-row{min-width:0; padding:10px 0 9px; border-bottom:1px dotted var(--line)}
+.spell-row h3{font-family:"Cinzel",serif; font-weight:800; font-size:19px; line-height:1.2; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.spell-lv{font-family:"Alegreya Sans",sans-serif; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff3d9; background:var(--red); border-radius:999px; padding:2px 9px}
+.spell-meta{font-family:"Alegreya Sans",sans-serif; font-weight:700; font-size:13.5px; color:var(--gold); margin-top:2px}
+.spell-desc{font-size:15.5px; line-height:1.4; margin-top:3px}
+.spell-ranks{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:1px; font-size:14.5px; line-height:1.35; color:var(--muted)}
+.spell-ranks b{font-family:"Alegreya Sans",sans-serif; font-weight:800; color:var(--ink); margin-right:4px}
+#spells-h,#mage-spells{scroll-margin-top:16px}
+@media(max-width:760px){
+  .spell-list{grid-template-columns:minmax(0,1fr); padding:4px 14px}
+}
 </style>
 </head>
 <body>
@@ -1001,6 +1024,39 @@ pre.macro-code{
         <p>That usually means the spell isn't trained yet, or a name has a typo. Check your spellbook spelling, or visit the mage trainer in Stormwind.</p>
       </div>
     </div>
+  </section>
+
+  <section aria-labelledby="spells-h" id="mage-spells">
+    <div class="sec-head">
+      <p class="kicker">Spellbook · Levels 1 to 20</p>
+      <h2 id="spells-h">Every mage spell through level 20</h2>
+      <p>Listed in the order you learn them, with each rank's damage and cast time on one line.</p>
+    </div>
+    <div class="spell-list">
+      <article class="spell-row"><h3>Fireball <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Fire · 35 yd</p><p class="spell-desc">Hurls a fiery ball that causes Fire damage, plus a little more Fire damage over a few seconds.</p><ul class="spell-ranks"><li><b>R1 · Lv 1</b> 14–22 damage, +2 over 4 sec · 1.5 sec cast</li><li><b>R2 · Lv 6</b> 26–38, +3 over 6 sec · 2 sec cast</li><li><b>R3 · Lv 12</b> 43–59, +6 over 6 sec · 2.5 sec cast</li><li><b>R4 · Lv 18</b> 65–89, +12 over 8 sec · 3 sec cast</li></ul></article>
+      <article class="spell-row"><h3>Frost Armor <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Frost · Instant · Self</p><p class="spell-desc">Increases your Armor. Enemies who hit you in melee may be slowed by 30%. Lasts 30 min.</p><ul class="spell-ranks"><li><b>R1 · Lv 1</b> +30 Armor</li><li><b>R2 · Lv 10</b> +110 Armor</li><li><b>R3 · Lv 20</b> +200 Armor</li></ul></article>
+      <article class="spell-row"><h3>Arcane Intellect <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Arcane · Instant · 30 yd</p><p class="spell-desc">Increases the target&#x27;s Intellect. Lasts 1 hour.</p><ul class="spell-ranks"><li><b>R1 · Lv 1</b> +2 Intellect</li><li><b>R2 · Lv 14</b> +7 Intellect</li></ul></article>
+      <article class="spell-row"><h3>Frostbolt <span class="spell-lv">Lv 4</span></h3><p class="spell-meta">Frost · 30 yd</p><p class="spell-desc">Launches a bolt of frost at the enemy, causing Frost damage and slowing its movement by 40%.</p><ul class="spell-ranks"><li><b>R1 · Lv 4</b> 18–20 damage, slow 5 sec · 1.5 sec cast</li><li><b>R2 · Lv 8</b> 31–35, slow 6 sec · 1.8 sec cast</li><li><b>R3 · Lv 14</b> 51–57, slow 6 sec · 2.2 sec cast</li><li><b>R4 · Lv 20</b> 74–82, slow 7 sec · 2.6 sec cast</li></ul></article>
+      <article class="spell-row"><h3>Conjure Water <span class="spell-lv">Lv 4</span></h3><p class="spell-meta">Arcane · 3 sec cast</p><p class="spell-desc">Conjures water you can drink to get mana back.</p><ul class="spell-ranks"><li><b>R1 · Lv 4</b> Conjured Water</li><li><b>R2 · Lv 10</b> Conjured Fresh Water</li><li><b>R3 · Lv 20</b> Conjured Purified Water</li></ul></article>
+      <article class="spell-row"><h3>Fire Blast <span class="spell-lv">Lv 6</span></h3><p class="spell-meta">Fire · Instant · 20 yd · 8 sec cooldown</p><p class="spell-desc">Blasts the enemy for Fire damage.</p><ul class="spell-ranks"><li><b>R1 · Lv 6</b> about 24–32 damage</li><li><b>R2 · Lv 14</b> 52–64 damage</li></ul></article>
+      <article class="spell-row"><h3>Conjure Food <span class="spell-lv">Lv 6</span></h3><p class="spell-meta">Arcane · 3 sec cast</p><p class="spell-desc">Conjures food you can eat to get health back.</p><ul class="spell-ranks"><li><b>R1 · Lv 6</b> Conjured Muffin</li><li><b>R2 · Lv 12</b> Conjured Bread</li></ul></article>
+      <article class="spell-row"><h3>Arcane Missiles <span class="spell-lv">Lv 8</span></h3><p class="spell-meta">Arcane · Channeled · 30 yd</p><p class="spell-desc">Launches Arcane Missiles at the enemy, causing Arcane damage each second while you channel.</p><ul class="spell-ranks"><li><b>R1 · Lv 8</b> 24 damage a second for 3 sec</li><li><b>R2 · Lv 16</b> 34 damage a second for 4 sec</li></ul></article>
+      <article class="spell-row"><h3>Polymorph <span class="spell-lv">Lv 8</span></h3><p class="spell-meta">Arcane · 1.5 sec cast · 30 yd</p><p class="spell-desc">Turns the enemy into a sheep that wanders around. It can&#x27;t attack or cast, but heals quickly, and any damage breaks it. Beasts, Humanoids and Critters only; one target at a time.</p><ul class="spell-ranks"><li><b>R1 · Lv 8</b> up to 20 sec</li><li><b>R2 · Lv 20</b> up to 30 sec</li></ul></article>
+      <article class="spell-row"><h3>Frost Nova <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Frost · Instant · around you · 25 sec cooldown</p><p class="spell-desc">Blasts enemies near you for Frost damage and freezes them in place for up to 8 sec. Damage may break the freeze.</p><ul class="spell-ranks"><li><b>R1 · Lv 10</b> 19–21 damage</li></ul></article>
+      <article class="spell-row"><h3>Dampen Magic <span class="spell-lv">Lv 12</span></h3><p class="spell-meta">Arcane · Instant · 30 yd</p><p class="spell-desc">Lowers the damage a party member takes from spells, and the healing they get. Lasts 10 min.</p><ul class="spell-ranks"><li><b>R1 · Lv 12</b> spell damage −15, healing −30</li></ul></article>
+      <article class="spell-row"><h3>Slow Fall <span class="spell-lv">Lv 12</span></h3><p class="spell-meta">Arcane · Instant · Self</p><p class="spell-desc">Slows your falling speed for 30 sec. Needs a Light Feather.</p></article>
+      <article class="spell-row"><h3>Arcane Explosion <span class="spell-lv">Lv 14</span></h3><p class="spell-meta">Arcane · Instant · 10 yd around you</p><p class="spell-desc">An explosion of arcane magic around you hits every enemy within 10 yards.</p><ul class="spell-ranks"><li><b>R1 · Lv 14</b> 30–34 damage to each enemy</li></ul></article>
+      <article class="spell-row"><h3>Flamestrike <span class="spell-lv">Lv 16</span></h3><p class="spell-meta">Fire · 3 sec cast · 30 yd</p><p class="spell-desc">Calls down a pillar of fire that burns every enemy in the area, then keeps burning. Only one Flamestrike per mage at a time.</p><ul class="spell-ranks"><li><b>R1 · Lv 16</b> 52–68 damage, +44 over 8 sec</li></ul></article>
+      <article class="spell-row"><h3>Amplify Magic <span class="spell-lv">Lv 18</span></h3><p class="spell-meta">Arcane · Instant · 30 yd</p><p class="spell-desc">Raises the damage a party member takes from spells, and the healing they get. Lasts 10 min.</p><ul class="spell-ranks"><li><b>R1 · Lv 18</b> spell damage +23, healing +45</li></ul></article>
+      <article class="spell-row"><h3>Remove Lesser Curse <span class="spell-lv">Lv 18</span></h3><p class="spell-meta">Arcane · Instant · 30 yd</p><p class="spell-desc">Removes 1 Curse or Bane from a friendly target.</p></article>
+      <article class="spell-row"><h3>Blink <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Arcane · Instant · 15 sec cooldown</p><p class="spell-desc">Teleports you 20 yards forward, unless something is in the way. Also frees you from stuns and roots.</p></article>
+      <article class="spell-row"><h3>Blizzard <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Frost · Channeled 8 sec · 30 yd</p><p class="spell-desc">Ice shards pelt the target area, hitting every enemy inside.</p><ul class="spell-ranks"><li><b>R1 · Lv 20</b> 192 damage over 8 sec</li></ul></article>
+      <article class="spell-row"><h3>Evocation <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Arcane · Channeled 8 sec · 8 min cooldown</p><p class="spell-desc">While you channel, your mana comes back 1500% faster.</p></article>
+      <article class="spell-row"><h3>Fire Ward <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Fire · Instant · 30 sec cooldown</p><p class="spell-desc">Absorbs Fire damage for 30 sec.</p><ul class="spell-ranks"><li><b>R1 · Lv 20</b> absorbs 162 Fire damage</li></ul></article>
+      <article class="spell-row"><h3>Mana Shield <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Arcane · Instant · Self</p><p class="spell-desc">Absorbs physical damage, using 2 mana for each point absorbed. Lasts 1 min.</p><ul class="spell-ranks"><li><b>R1 · Lv 20</b> absorbs 120 damage</li></ul></article>
+      <article class="spell-row"><h3>Teleport: Stormwind &amp; Ironforge <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Arcane · 10 sec cast</p><p class="spell-desc">Teleports you to Stormwind or Ironforge. Each cast uses a Rune of Teleportation.</p></article>
+    </div>
+    <p class="small" style="margin-top:10px">Talent spells such as Pyroblast only appear if you take that talent. WoW Forever also adds two utility spells, Comprehend Scroll and Study. Numbers use WoW Forever's values where they differ from Classic; Frostbolt and the first ranks of Fire Blast and Arcane Missiles use Classic values. Your gear can add a little, so the in-game tooltip has the final word.</p>
   </section>
 
     <nav class="page-nav" aria-label="More pages">
