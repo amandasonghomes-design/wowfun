@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>WoW Forever Quest Atlas — Sleeping Bag &amp; Library Books</title>
-<meta name="description" content="WoW Forever quest atlas for Alliance from Westfall: the Cozy Sleeping Bag treasure map and the Alliance library book gathering guide, low level to high.">
+<title>WoW Forever Quest Atlas — Mage Macros, Sleeping Bag &amp; Library Books</title>
+<meta name="description" content="WoW Forever quest atlas for Alliance from Westfall: copy-ready mage macros, the Cozy Sleeping Bag treasure map and the Alliance library book gathering guide, low level to high.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -786,6 +786,37 @@ code.coord{max-width:100%}
   .book-progress{padding:12px 14px}
   .found-btn{margin-left:0}
 }
+
+/* ---------- mage macros page (landing) ---------- */
+.macro-group{display:grid; gap:30px}
+.macro-band-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:12px}
+.macro-band-head h3{font-size:clamp(20px,3.4vw,25px)}
+.macro-band-head span{font-family:"IM Fell English",serif; font-style:italic; color:var(--muted); font-size:16.5px}
+.macro-card{
+  position:relative; display:flex; flex-direction:column; gap:8px; min-width:0;
+  padding:17px 18px 15px; overflow-wrap:break-word;
+  border:1px solid var(--line-soft); border-radius:18px 24px 16px 26px / 24px 18px 26px 16px;
+  background:
+    radial-gradient(260px 160px at 95% 0%, rgba(146,102,38,.15), transparent 70%),
+    linear-gradient(160deg,var(--paper2),var(--paper) 58%);
+  box-shadow:var(--shadow), inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line-soft);
+}
+.macro-card.later{border-style:dashed; border-color:var(--line)}
+.macro-top{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
+.macro-top>*{min-width:0}
+.macro-school{font-family:"Alegreya Sans",sans-serif; font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:12px; color:var(--gold)}
+.macro-card h4{font-family:"Cinzel",serif; font-size:18.5px; line-height:1.25; margin:0}
+.macro-what{font-size:15.5px; color:var(--muted)}
+pre.macro-code{
+  margin:2px 0 0; padding:12px 14px; border-radius:11px; max-width:100%; overflow-x:auto;
+  font-family:"IBM Plex Mono",monospace; font-size:14.5px; font-weight:500; line-height:1.6;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+  background:#2c1e0e; color:#f7e7bd; box-shadow:inset 0 0 0 1px var(--gold-bright);
+}
+@media (prefers-color-scheme: dark){ pre.macro-code{background:#120c05} }
+.macro-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:4px}
+#mo-h,#make-h,#now-h,#later-h{scroll-margin-top:16px}
+@media(max-width:520px){ .macro-card{padding:15px 14px 13px} pre.macro-code{font-size:13.5px} }
 </style>
 </head>
 <body>
@@ -846,9 +877,14 @@ code.coord{max-width:100%}
     </button>
     <nav class="site-menu" id="siteMenu" aria-label="Guide menu" hidden>
       <p class="site-menu-title">Choose your adventure ✦</p>
+      <a href="#mage-macros" data-page="macros">
+        <span class="menu-ico" aria-hidden="true">🔮</span>
+        <span><b>Mage Macros</b><small>Home — copy-ready spellbook macros</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
       <a href="#featured" data-page="featured">
         <span class="menu-ico" aria-hidden="true">⭐</span>
-        <span><b>Featured</b><small>Home — pick your quest</small></span>
+        <span><b>Featured Quests</b><small>Pick your quest chart</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#sleeping-bag" data-page="sleeping">
@@ -874,8 +910,107 @@ code.coord{max-width:100%}
     </nav>
   </div>
 
-  <!-- ================= PAGE 1 · FEATURED / LANDING ================= -->
-  <div class="page" id="page-featured">
+  <!-- ================= PAGE 0 · MAGE MACROS (LANDING) ================= -->
+  <div class="page" id="page-macros">
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">❄</div>
+      <p class="kicker">WoW Forever · Human Mage · Level 19 · Frost &amp; Arcane</p>
+      <h1>The Mage's Spellbook <span class="thin">Copy-ready macros, inscribed for the frost-touched</span></h1>
+      <p class="lede">Every incantation below is ready to transcribe straight into the game. Tap <strong>Copy macro</strong>, open <strong>/macro</strong>, paste, and drag the new icon onto your action bar. The ☰ button on the banner still leads to every quest chart.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>14</b><span>macros you can use at level 19</span></div>
+        <div class="fact"><b>5</b><span>more, ready for levels 20 and 24</span></div>
+        <div class="fact"><b>255</b><span>letters is the most a macro can hold</span></div>
+        <div class="fact"><b>1 tap</b><span>copies any macro to paste in game</span></div>
+      </div>
+    </header>
+
+  <section aria-labelledby="mo-h">
+    <div class="sec-head">
+      <p class="kicker">Start here</p>
+      <h2 id="mo-h">Your mouseover macro, explained</h2>
+      <p>The example you found uses Smite, a priest spell. Swap in a mage spell and it works the same way.</p>
+    </div>
+    <div class="grid2">
+      <div class="check-card">
+        <h3>What each part does</h3>
+        <ul class="ticks">
+          <li><b>#showtooltip</b> <span class="why">shows the spell's icon and tooltip on your button.</span></li>
+          <li><b>/cast</b> <span class="why">casts the spell.</span></li>
+          <li><b>[@mouseover,harm,nodead]</b> <span class="why">casts on the enemy under your mouse, without clicking it first, and skips dead ones.</span></li>
+          <li><b>[ ]</b> <span class="why">the empty brackets fall back to your normal target when your mouse isn't on anything.</span></li>
+        </ul>
+      </div>
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Crowd control</span><span class="danger-tag safe">Ready now</span></div>
+        <h4>Mouseover Polymorph</h4>
+        <p class="macro-what">Turns the mob under your mouse into a sheep, or your target if nothing is under the mouse.</p>
+        <pre class="macro-code">#showtooltip Polymorph
+/cast [@mouseover,harm,nodead][] Polymorph</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Change "Polymorph" to any spell, such as Fire Blast or Frostbolt.</p>
+      </article>
+    </div>
+    <div class="callout info" style="margin-top:12px">
+      <span class="ico" aria-hidden="true">i</span>
+      <div>
+        <h3>Built-in mouseover casting</h3>
+        <p>WoW Forever also offers mouseover casting in its modern settings. With that turned on, plain spell buttons work on mouseover too, and you may not need this macro at all.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="make-h">
+    <div class="sec-head">
+      <p class="kicker">Thirty seconds</p>
+      <h2 id="make-h">How to make a macro</h2>
+    </div>
+    <ol class="glance">
+      <li><span class="n">1</span><span><b>Open the macro window</b><span class="where">Type /macro in chat and press Enter, or pick Macros from the game menu.</span></span></li>
+      <li><span class="n">2</span><span><b>Choose your mage's own tab</b><span class="where">Pick the character-specific tab so these stay on your mage, then press New.</span></span></li>
+      <li><span class="n">3</span><span><b>Name it and pick the red question mark</b><span class="where">With #showtooltip, the question mark turns into the real spell icon.</span></span></li>
+      <li><span class="n">4</span><span><b>Paste and save</b><span class="where">Tap Copy macro on this page, paste into the big box, then press Save.</span></span></li>
+      <li><span class="n">5</span><span><b>Drag it to your bar</b><span class="where">Drag the macro's icon from the window onto your action bar. Done.</span></span></li>
+    </ol>
+    <p class="small" style="margin-top:10px">Macros are saved with your account, so they should follow you onto GeForce NOW even when add-ons don't.</p>
+  </section>
+
+  <section aria-labelledby="now-h">
+    <div class="sec-head">
+      <p class="kicker">Level 19</p>
+      <h2 id="now-h">Macros you can use right now</h2>
+      <p>Each one uses only spells a level 19 mage already knows.</p>
+    </div>
+    <div class="macro-group" id="macroNow"></div>
+  </section>
+
+  <section aria-labelledby="later-h">
+    <div class="sec-head">
+      <p class="kicker">Levels 20 &amp; 24</p>
+      <h2 id="later-h">Ready for your next trainer visit</h2>
+      <p>Save these now. They work the moment you train Blink, Evocation and Blizzard at 20, and Counterspell at 24.</p>
+    </div>
+    <div class="book-grid" id="macroLater"></div>
+    <div class="callout good" style="margin-top:14px">
+      <span class="ico" aria-hidden="true">✓</span>
+      <div>
+        <h3>If a macro shows a red question mark</h3>
+        <p>That usually means the spell isn't trained yet, or a name has a typo. Check your spellbook spelling, or visit the mage trainer in Stormwind.</p>
+      </div>
+    </div>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#featured" data-page-link="featured">⭐ Featured Quests</a>
+      <a class="primary" href="#sleeping-bag" data-page-link="sleeping">🛏️ The Cozy Sleeping Bag Quest →</a>
+    </nav>
+  </div>
+
+  <!-- ================= PAGE 1 · FEATURED QUESTS ================= -->
+  <div class="page" id="page-featured" hidden>
     <header class="hero">
       <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
       <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
@@ -925,6 +1060,18 @@ code.coord{max-width:100%}
         <span class="open-cta">See travel &amp; flight paths →</span>
       </a>
     </div>
+
+    <a class="quest-card" href="#mage-macros" data-page-link="macros" style="margin-top:14px">
+      <span class="quest-ico" aria-hidden="true">🔮</span>
+      <p class="kicker">Spellbook · Human mage</p>
+      <h3>The Mage's Spellbook</h3>
+      <p>Fourteen copy-ready macros for a level 19 Frost and Arcane mage, from mouseover Polymorph to one-press eating and drinking, plus five more saved for levels 20 and 24.</p>
+      <span class="quest-meta">
+        <span class="chip">19 macros</span>
+        <span class="chip">One-tap copy</span>
+      </span>
+      <span class="open-cta">Open the spellbook →</span>
+    </a>
 
     <a class="quest-card" href="#more-quests" data-page-link="more" style="margin-top:14px">
       <span class="quest-ico" aria-hidden="true">🗺️</span>
@@ -2093,6 +2240,8 @@ code.coord{max-width:100%}
       <li><a href="https://space4games.com/en/games-en/wow-forever-beginner-tips/" target="_blank" rel="noopener">SPACE4GAMES — WoW Forever beginner tips (sleeping bag &amp; camps)</a></li>
       <li><a href="https://wowforeveratlas.com/boat-routes-guide" target="_blank" rel="noopener">Forever Atlas — Boat routes: Stormwind Harbor, Auberdine, Menethil, Southshore</a></li>
       <li><a href="https://wowforever.be/guides/library-books/" target="_blank" rel="noopener">WoW Forever (wowforever.be) — Library books: all 39 locations, rewards and hand-ins</a></li>
+      <li><a href="https://www.warcrafttavern.com/forever/guides/mage-addons-macros/" target="_blank" rel="noopener">Warcraft Tavern — Mage add-ons and macros (WoW Forever)</a></li>
+      <li><a href="https://warcraft.wiki.gg/wiki/Mage_abilities_(Forever)" target="_blank" rel="noopener">Warcraft Wiki — Mage abilities and training levels (Forever)</a></li>
       <li><a href="https://thewowdb.com/wow-forever/guides/library-books/" target="_blank" rel="noopener">TheWoWDB — WoW Forever library books: all locations and rewards (updated 22 Dec 2026)</a></li>
     </ul>
     <p class="small" style="margin-top:14px">Good luck, and happy napping. The bag is worth the run. ✦</p>
@@ -2152,6 +2301,64 @@ code.coord{max-width:100%}
     });
   });
 
+
+  /* ---------- mage macros page: cards + copy ---------- */
+  var macroNow = [
+    {band:'Crowd control & focus', note:'Keep one mob asleep while you fight another', items:[
+      ['Crowd control','Mouseover Polymorph','Turns the mob under your mouse into a sheep, or your target if nothing is under the mouse.','#showtooltip Polymorph\n/cast [@mouseover,harm,nodead][] Polymorph'],
+      ['Crowd control','Set focus','Press it with your mouse on a mob to mark that mob as your focus.','/focus [@mouseover,exists][]'],
+      ['Crowd control','Polymorph your focus','Sheeps your focus mob while you keep fighting your main target.','#showtooltip Polymorph\n/cast [@focus,harm,nodead][] Polymorph']
+    ]},
+    {band:'Damage & area spells', note:'Frost, Fire and Arcane, made quicker to cast', items:[
+      ['Frost','Emergency Frost Nova','Stops whatever you are casting and freezes nearby mobs at once.','#showtooltip Frost Nova\n/stopcasting\n/cast Frost Nova'],
+      ['Fire','Mouseover Fire Blast','An instant hit on the mob under your mouse. Lovely for mobs that run away.','#showtooltip Fire Blast\n/cast [@mouseover,harm,nodead][] Fire Blast'],
+      ['Frost','Frostbolt, cheap pull on Shift','A normal press casts your best Frostbolt. Hold Shift for Rank 1, which costs little mana and still slows the mob.','#showtooltip Frostbolt\n/cast [nomod] Frostbolt\n/cast [mod:shift] Frostbolt(Rank 1)'],
+      ['Arcane','Arcane Missiles, no clipping','Won\u2019t restart Arcane Missiles if you press again while it is still going.','#showtooltip Arcane Missiles\n/cast [nochanneling] Arcane Missiles'],
+      ['Fire','Flamestrike at your cursor','Drops Flamestrike wherever your mouse points, with no extra click.','#showtooltip Flamestrike\n/cast [@cursor] Flamestrike'],
+      ['Wand','Wand that won\u2019t switch off','Starts shooting your wand. Pressing it again won\u2019t stop it by mistake.','#showtooltip Shoot\n/cast !Shoot']
+    ]},
+    {band:'Mana, food & buffs', note:'Spend less time resting between pulls', items:[
+      ['Rest','Eat and drink in one press','Eats and drinks together, out of combat. Change the names to the ones in your bags.','#showtooltip\n/use [nocombat] Conjured Fresh Water\n/use [nocombat] Conjured Bread'],
+      ['Conjure','Conjure both','Press twice: the first press makes water, the second makes food.','#showtooltip\n/castsequence reset=10 Conjure Water, Conjure Food'],
+      ['Buff','Buff up','Press twice: Frost Armor first, then Arcane Intellect on yourself.','#showtooltip\n/castsequence reset=30 Frost Armor, Arcane Intellect'],
+      ['Buff','Arcane Intellect for friends','Buffs the friend under your mouse, or yourself if nobody is there.','#showtooltip Arcane Intellect\n/cast [@mouseover,help,nodead][@player] Arcane Intellect'],
+      ['Cleanse','Remove curse on mouseover','Lifts a curse from the friend under your mouse, or from yourself.','#showtooltip Remove Lesser Curse\n/cast [@mouseover,help,nodead][@player] Remove Lesser Curse']
+    ]}
+  ];
+  var macroLater = [
+    ['Level 20','Blizzard at your cursor','Your finest area spell. Drops Blizzard wherever your mouse points.','#showtooltip Blizzard\n/cast [@cursor] Blizzard'],
+    ['Level 20','Blink right now','Stops your cast and Blinks forward at once.','#showtooltip Blink\n/stopcasting\n/cast Blink'],
+    ['Level 20','Nova, then Blink away','Press twice: freeze them, then Blink out of reach.','#showtooltip\n/castsequence reset=8 Frost Nova, Blink'],
+    ['Level 20','Safe Evocation','Stops casting and starts Evocation to refill your mana. Use it when nothing is hitting you.','#showtooltip Evocation\n/stopcasting\n/cast Evocation'],
+    ['Level 24','Mouseover Counterspell','Interrupts the caster under your mouse, or your target.','#showtooltip Counterspell\n/stopcasting\n/cast [@mouseover,harm,nodead][] Counterspell']
+  ];
+  function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function macroCard(m, later){
+    return '<article class="macro-card' + (later ? ' later' : '') + '">' +
+      '<div class="macro-top"><span class="macro-school">' + escHtml(later ? 'Coming soon' : m[0]) + '</span>' +
+      '<span class="danger-tag ' + (later ? 'careful' : 'safe') + '">' + escHtml(later ? m[0] : 'Ready now') + '</span></div>' +
+      '<h4>' + escHtml(m[1]) + '</h4>' +
+      '<p class="macro-what">' + escHtml(m[2]) + '</p>' +
+      '<pre class="macro-code">' + escHtml(m[3]) + '</pre>' +
+      '<div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>' +
+      '</article>';
+  }
+  var macroNowEl = document.getElementById('macroNow');
+  if (macroNowEl) {
+    macroNowEl.innerHTML = macroNow.map(function(g){
+      return '<div class="macro-band"><div class="macro-band-head"><h3>' + escHtml(g.band) + '</h3><span>' + escHtml(g.note) + '</span></div>' +
+        '<div class="book-grid">' + g.items.map(function(m){ return macroCard(m, false); }).join('') + '</div></div>';
+    }).join('');
+  }
+  var macroLaterEl = document.getElementById('macroLater');
+  if (macroLaterEl) macroLaterEl.innerHTML = macroLater.map(function(m){ return macroCard(m, true); }).join('');
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-copy-macro]');
+    if (!btn) return;
+    var pre = btn.closest('.macro-card').querySelector('pre.macro-code');
+    if (pre) copyText(pre.textContent, 'Macro copied — paste it in game');
+  });
+
   /* ---------- hamburger menu on the banner ---------- */
   var menuBtn = document.getElementById('menuBtn');
   var siteMenu = document.getElementById('siteMenu');
@@ -2163,20 +2370,22 @@ code.coord{max-width:100%}
   }
   /* ---------- separate pages under the shared banner ---------- */
   var pageViews = {
+    macros: document.getElementById('page-macros'),
     featured: document.getElementById('page-featured'),
     sleeping: document.getElementById('page-sleeping'),
     books: document.getElementById('page-books'),
     more: document.getElementById('page-more')
   };
   var pageTitles = {
+    macros: 'Mage Macros — WoW Forever Quest Atlas',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
     sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
-    if (!pageViews[name]) name = 'featured';
+    if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
       if (pageViews[key]) pageViews[key].hidden = key !== name;
     });
@@ -2212,7 +2421,8 @@ code.coord{max-width:100%}
   });
   function routeFromHash(){
     var hash = (window.location.hash || '').replace('#', '');
-    if (!hash || hash === 'top' || hash === 'featured') { showPage('featured'); return; }
+    if (!hash || hash === 'top' || hash === 'mage-macros') { showPage('macros'); return; }
+    if (hash === 'featured') { showPage('featured'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
     if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
     if (hash === 'more-quests' || hash === 'more-h') { showPage('more'); return; }
@@ -2221,7 +2431,8 @@ code.coord{max-width:100%}
     if (el && pageViews.sleeping && pageViews.sleeping.contains(el)) { showPage('sleeping', hash); return; }
     if (el && pageViews.books && pageViews.books.contains(el)) { showPage('books', hash); return; }
     if (el && pageViews.more && pageViews.more.contains(el)) { showPage('more', hash); return; }
-    showPage('featured');
+    if (el && pageViews.macros && pageViews.macros.contains(el)) { showPage('macros', hash); return; }
+    showPage('macros');
   }
   window.addEventListener('hashchange', routeFromHash);
   routeFromHash();
