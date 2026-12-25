@@ -815,7 +815,7 @@ pre.macro-code{
 }
 @media (prefers-color-scheme: dark){ pre.macro-code{background:#120c05} }
 .macro-actions{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:4px}
-#mo-h,#make-h,#now-h,#later-h{scroll-margin-top:16px}
+#assist-h,#mo-h,#make-h,#now-h,#later-h{scroll-margin-top:16px}
 @media(max-width:520px){ .macro-card{padding:15px 14px 13px} pre.macro-code{font-size:13.5px} }
 
 /* ---------- compact spell list (bottom of mage macros page) ---------- */
@@ -949,12 +949,40 @@ pre.macro-code{
       <p class="lede">Every incantation below is ready to transcribe straight into the game. Tap <strong>Copy macro</strong>, open <strong>/macro</strong>, paste, and drag the new icon onto your action bar. The ☰ button on the banner still leads to every quest chart.</p>
       <div class="rule" aria-hidden="true"><span>✦</span></div>
       <div class="facts">
-        <div class="fact"><b>14</b><span>macros you can use at level 19</span></div>
+        <div class="fact"><b>15</b><span>macros you can use at level 19</span></div>
         <div class="fact"><b>5</b><span>more, ready for levels 20 and 24</span></div>
         <div class="fact"><b>255</b><span>letters is the most a macro can hold</span></div>
         <div class="fact"><b>1 tap</b><span>copies any macro to paste in game</span></div>
       </div>
     </header>
+
+  <section aria-labelledby="assist-h">
+    <div class="sec-head">
+      <p class="kicker">Group play</p>
+      <h2 id="assist-h">Assist macro: hit what your friend is hitting</h2>
+      <p>Hover your mouse over a party member, or their name in the party frame, and press the key. You take their target and cast Frostbolt at it. It works with anyone in your group, not only the tank.</p>
+    </div>
+    <div class="grid2">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Group · Assist</span><span class="danger-tag safe">Ready now</span></div>
+        <h4>Mouseover assist + Frostbolt</h4>
+        <p class="macro-what">Takes the target of the friend under your mouse, then casts Frostbolt. With no friend under the mouse, it simply casts Frostbolt at your own target.</p>
+        <pre class="macro-code">#showtooltip Frostbolt
+/assist [@mouseover,help,nodead]
+/cast Frostbolt</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Swap "Frostbolt" for Fireball or Arcane Missiles if you like.</p>
+      </article>
+      <div class="check-card">
+        <h3>Set it up and other ways to assist</h3>
+        <ul class="ticks">
+          <li><b>Make it:</b> <span class="why">type /macro, press New, name it Assist, pick the question mark icon, paste, Save, then drag it to your action bar.</span></li>
+          <li><b>/assist</b> <span class="why">on its own takes the target of the player you have clicked on.</span></li>
+          <li><b>/assist Name</b> <span class="why">always follows one player, for example your tank's name.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section aria-labelledby="mo-h">
     <div class="sec-head">
@@ -1226,9 +1254,9 @@ pre.macro-code{
       <span class="quest-ico" aria-hidden="true">🔮</span>
       <p class="kicker">Spellbook · Human mage</p>
       <h3>The Mage's Spellbook</h3>
-      <p>Fourteen copy-ready macros for a level 19 Frost and Arcane mage, from mouseover Polymorph to one-press eating and drinking, plus five more saved for levels 20 and 24.</p>
+      <p>Fifteen copy-ready macros for a level 19 Frost and Arcane mage, from mouseover Polymorph to one-press eating and drinking, plus five more saved for levels 20 and 24.</p>
       <span class="quest-meta">
-        <span class="chip">19 macros</span>
+        <span class="chip">20 macros</span>
         <span class="chip">One-tap copy</span>
       </span>
       <span class="open-cta">Open the spellbook →</span>
