@@ -831,6 +831,7 @@ pre.macro-code{
 }
 .spell-row{min-width:0; padding:10px 0 9px; border-bottom:1px dotted var(--line)}
 .spell-row h3{font-family:"Cinzel",serif; font-weight:800; font-size:19px; line-height:1.2; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+.hunt-ico{width:36px; height:36px; border-radius:6px; border:2px solid #6b4a1f; box-shadow:0 1px 3px rgba(0,0,0,.35); align-self:center; flex:none}
 .spell-lv{font-family:"Alegreya Sans",sans-serif; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff3d9; background:var(--red); border-radius:999px; padding:2px 9px}
 .spell-meta{font-family:"Alegreya Sans",sans-serif; font-weight:700; font-size:13.5px; color:var(--gold); margin-top:2px}
 .spell-desc{font-size:15.5px; line-height:1.4; margin-top:3px}
@@ -933,6 +934,11 @@ pre.macro-code{
       <a href="#pally-talent" data-page="pally">
         <span class="menu-ico" aria-hidden="true">🛡️</span>
         <span><b>Pally Talent</b><small>Retribution path to Seal of Command</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="#hunter-spells" data-page="hunter">
+        <span class="menu-ico" aria-hidden="true">🏹</span>
+        <span><b>Hunter Spells</b><small>Every trainer skill, levels 1 to 20</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#westfall-info" data-page="westfall">
@@ -1457,6 +1463,70 @@ pre.macro-code{
 
     <nav class="page-nav" aria-label="More pages">
       <a href="#mage-talent" data-page-link="talents">❄️ Mage Talent</a>
+      <a class="primary" href="#shortcut-keys" data-page-link="keys">⌨️ Shortcut Keys →</a>
+    </nav>
+  </div>
+
+  <!-- ================= PAGE · HUNTER SPELLS ================= -->
+  <div class="page" id="page-hunter" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">🏹</div>
+      <p class="kicker">WoW Forever · Hunter · Levels 1 to 20</p>
+      <h1>Hunter Spells <span class="thin">Every trainer skill from your first shot to level 20</span></h1>
+      <p class="lede">Listed in the order you learn them, with what each one does, what the trainer charges, and when a stronger rank arrives. Level 10 is the big day: your pet unlocks.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>30</b><span>skills by level 20</span></div>
+        <div class="fact"><b>10</b><span>level for your first pet</span></div>
+        <div class="fact"><b>20</b><span>Aimed Shot, no talent needed</span></div>
+      </div>
+    </header>
+
+  <section aria-labelledby="hunt-list-h">
+    <div class="sec-head">
+      <p class="kicker">Spellbook · Levels 1 to 20</p>
+      <h2 id="hunt-list-h">Every hunter skill through level 20</h2>
+      <p>Prices are what the trainer asks for the first rank; later ranks show their level and price in brackets.</p>
+    </div>
+    <div class="spell-list">
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_whirlwind.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Auto Shot <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Marksmanship · learned at level 1</p><p class="spell-desc">Fires your bow or gun at the target again and again until you stop. Most of your damage comes from this.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_meleedamage.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Raptor Strike <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Survival · learned at level 1</p><p class="spell-desc">A strong melee swing: your weapon damage plus a little bonus. Handy when something reaches you before level 10.</p><ul class="spell-ranks"><li>R1 · Lv 1 · weapon damage +5 &nbsp;|&nbsp; R2 · Lv 8 (2s) &nbsp;|&nbsp; R3 · Lv 16 (15s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_tracking.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Track Beasts <span class="spell-lv">Lv 1</span></h3><p class="spell-meta">Survival · trainer 10c</p><p class="spell-desc">Shows nearby beasts on your minimap, perfect for finding a pet or a skinning target.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_aspectofthemonkey.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Aspect of the Monkey <span class="spell-lv">Lv 4</span></h3><p class="spell-meta">Beast Mastery · trainer 1s</p><p class="spell-desc">Raises your chance to dodge by 8% until you cancel it. Your aspect before level 10.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_quickshot.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Serpent Sting <span class="spell-lv">Lv 4</span></h3><p class="spell-meta">Marksmanship · trainer 1s</p><p class="spell-desc">Stings the target with Nature damage over 15 sec. Use it on enemies that will live long enough to feel it.</p><ul class="spell-ranks"><li>R1 · Lv 4 · 15 damage over 15 sec &nbsp;|&nbsp; R2 · Lv 10 (4s) &nbsp;|&nbsp; R3 · Lv 18 (16s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_impalingbolt.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Arcane Shot <span class="spell-lv">Lv 6</span></h3><p class="spell-meta">Marksmanship · trainer 1s</p><p class="spell-desc">An instant shot of Arcane damage. Fire it whenever it is ready.</p><ul class="spell-ranks"><li>R1 · Lv 6 · 25 Arcane damage &nbsp;|&nbsp; R2 · Lv 12 (6s) &nbsp;|&nbsp; R3 · Lv 20 (21s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_snipershot.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Hunter&#x27;s Mark <span class="spell-lv">Lv 6</span></h3><p class="spell-meta">Marksmanship · trainer 1s</p><p class="spell-desc">Marks an enemy for 2 min so every ranged attack against it hits harder. Mark first, then shoot.</p><ul class="spell-ranks"><li>R1 · Lv 6 · +26 ranged attack power against the target</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_frost_stun.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Concussive Shot <span class="spell-lv">Lv 8</span></h3><p class="spell-meta">Marksmanship · trainer 2s</p><p class="spell-desc">Slows the target&#x27;s movement by 50% for 4 sec, giving you room to back away and keep shooting.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_nature_ravenform.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Aspect of the Hawk <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · trainer 4s</p><p class="spell-desc">Adds ranged attack power until you cancel it. Your main aspect once you have a pet.</p><ul class="spell-ranks"><li>R1 · Lv 10 · +20 ranged attack power &nbsp;|&nbsp; R2 · Lv 18 (16s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_beasttaming.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Tame Beast <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · from the class quest</p><p class="spell-desc">Begins taming a beast at or below your level over 20 sec. Your armor drops while you tame, so start at full health.</p><ul class="spell-ranks"><li>From the hunter class quest at level 10</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_beastcall.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Call Pet <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · from the class quest</p><p class="spell-desc">Summons your tamed pet to your side.</p><ul class="spell-ranks"><li>Comes with taming</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_nature_spiritwolf.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Dismiss Pet <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · from the class quest</p><p class="spell-desc">Sends your pet away for now. It costs some happiness, so call it back soon.</p><ul class="spell-ranks"><li>Comes with taming</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_beasttraining.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Feed Pet <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · from the class quest</p><p class="spell-desc">Feeds your pet food it likes, which keeps it happy and fighting well.</p><ul class="spell-ranks"><li>Comes with taming</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_beastsoothe.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Revive Pet <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Mastery · from the class quest</p><p class="spell-desc">Brings a fallen pet back to life with a little health.</p><ul class="spell-ranks"><li>Comes with taming</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_beastcall02.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Beast Training <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Beast Training · from the class quest</p><p class="spell-desc">Lets you teach your pet new abilities, such as Bite, Claw or Growl ranks.</p><ul class="spell-ranks"><li>From the hunter class quest at level 10</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_holy_prayerofhealing.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Track Humanoids <span class="spell-lv">Lv 10</span></h3><p class="spell-meta">Survival · trainer 4s</p><p class="spell-desc">Shows nearby humanoids on your minimap.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_arcane_blink.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Distracting Shot <span class="spell-lv">Lv 12</span></h3><p class="spell-meta">Marksmanship · trainer 6s</p><p class="spell-desc">Pulls an enemy&#x27;s attention onto you, useful to rescue your pet or a friend.</p><ul class="spell-ranks"><li>R1 · Lv 12 &nbsp;|&nbsp; R2 · Lv 20 (21s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_mendpet.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Mend Pet <span class="spell-lv">Lv 12</span></h3><p class="spell-meta">Beast Mastery · trainer 6s</p><p class="spell-desc">Heals your pet every second for 5 sec while you channel.</p><ul class="spell-ranks"><li>R1 · Lv 12 · 20 health a second &nbsp;|&nbsp; R2 · Lv 20 (21s)</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_rogue_trip.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Wing Clip <span class="spell-lv">Lv 12</span></h3><p class="spell-meta">Survival · trainer 6s</p><p class="spell-desc">A melee strike that slows the enemy by 50% for 10 sec, so you can step back into shooting range.</p><ul class="spell-ranks"><li>R1 · Lv 12 · 5 damage and a 50% slow</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_eagleeye.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Eagle Eye <span class="spell-lv">Lv 14</span></h3><p class="spell-meta">Beast Mastery · trainer 12s</p><p class="spell-desc">Zooms your view far ahead for up to 1 min. Outdoors only; great for scouting.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_eyeoftheowl.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Eyes of the Beast <span class="spell-lv">Lv 14</span></h3><p class="spell-meta">Beast Mastery · trainer 12s</p><p class="spell-desc">Lets you steer your pet and see through its eyes for a while.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_druid_cower.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Scare Beast <span class="spell-lv">Lv 14</span></h3><p class="spell-meta">Beast Mastery · trainer 12s</p><p class="spell-desc">Frightens a beast so it runs away for up to 10 sec. Any damage may break it.</p><ul class="spell-ranks"><li>R1 · Lv 14 · up to 10 sec</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_fire_flameshock.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Immolation Trap <span class="spell-lv">Lv 16</span></h3><p class="spell-meta">Survival · trainer 15s</p><p class="spell-desc">Sets a fire trap. The first enemy to step on it burns for Fire damage over 15 sec.</p><ul class="spell-ranks"><li>R1 · Lv 16 · 105 Fire damage over 15 sec</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_hunter_swiftstrike.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Mongoose Bite <span class="spell-lv">Lv 16</span></h3><p class="spell-meta">Survival · trainer 15s</p><p class="spell-desc">After you dodge an attack, strike back for your weapon damage plus a bonus.</p><ul class="spell-ranks"><li>R1 · Lv 16 · weapon damage +15</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_upgrademoonglaive.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Multi-Shot <span class="spell-lv">Lv 18</span></h3><p class="spell-meta">Marksmanship · trainer 16s</p><p class="spell-desc">Fires at up to 3 targets at once. Shares its cooldown with Aimed Shot.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_shadow_darksummoning.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Track Undead <span class="spell-lv">Lv 18</span></h3><p class="spell-meta">Survival · trainer 16s</p><p class="spell-desc">Shows nearby undead on your minimap.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/inv_spear_07.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Aimed Shot <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Marksmanship · trainer 21s</p><p class="spell-desc">A careful shot that adds bonus damage. In WoW Forever every hunter learns it from the trainer, no talent needed.</p><ul class="spell-ranks"><li>R1 · Lv 20 · +40 ranged damage</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_mount_jungletiger.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Aspect of the Cheetah <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Beast Mastery · trainer 21s</p><p class="spell-desc">Run 30% faster until you cancel it. You get dazed if something hits you, so switch back before a fight.</p><ul class="spell-ranks"><li>Single rank</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/ability_rogue_feint.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Disengage <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Survival · trainer 21s</p><p class="spell-desc">Lowers the threat you have on an enemy and stops your auto attack, so your pet keeps its attention.</p><ul class="spell-ranks"><li>R1 · Lv 20</li></ul></article>
+      <article class="spell-row"><h3><img class="hunt-ico" src="https://wow.zamimg.com/images/wow/icons/medium/spell_frost_chainsofice.jpg" width="36" height="36" alt="" loading="lazy" onerror="this.remove()">Freezing Trap <span class="spell-lv">Lv 20</span></h3><p class="spell-meta">Survival · trainer 21s</p><p class="spell-desc">Sets an ice trap that freezes the first enemy to touch it for up to 10 sec. Any damage breaks the ice.</p><ul class="spell-ranks"><li>R1 · Lv 20 · up to 10 sec</li></ul></article>
+    </div>
+    <p class="small" style="margin-top:10px">Checked against the WoW Forever hunter lists on <a href="https://www.method.gg/wow-forever/all-class-spells/hunter" target="_blank" rel="noopener">Method</a>, <a href="https://allthings.how/wow-forever-hunter-abilities/" target="_blank" rel="noopener">All Things How</a> and <a href="https://warcraft.wiki.gg/wiki/Hunter_abilities_(Forever)" target="_blank" rel="noopener">Warcraft Wiki</a>, December 2026. Icons from Wowhead. Your gear changes the numbers a little, so the in-game tooltip is the final word.</p>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#pally-talent" data-page-link="pally">🛡️ Pally Talent</a>
       <a class="primary" href="#shortcut-keys" data-page-link="keys">⌨️ Shortcut Keys →</a>
     </nav>
   </div>
@@ -2974,6 +3044,7 @@ pre.macro-code{
     talents: document.getElementById('page-talents'),
     keys: document.getElementById('page-keys'),
     pally: document.getElementById('page-pally'),
+    hunter: document.getElementById('page-hunter'),
     westfall: document.getElementById('page-westfall'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
@@ -2986,6 +3057,7 @@ pre.macro-code{
     talents: 'Mage Talent — Frost & Arcane Build for Level 20',
     keys: 'Shortcut Keys — Action Bars, Keybinds, Interact & Bags',
     pally: 'Pally Talent — Retribution Path to Seal of Command',
+    hunter: 'Hunter Spells — Every Trainer Skill, Levels 1 to 20',
     westfall: 'Westfall Info — Coordinates, Forges & Anvils, Westfall Stew',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
@@ -2993,7 +3065,7 @@ pre.macro-code{
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', westfall: 'westfall-info', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', hunter: 'hunter-spells', westfall: 'westfall-info', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -3036,6 +3108,7 @@ pre.macro-code{
     if (hash === 'mage-talent') { showPage('talents'); return; }
     if (hash === 'shortcut-keys') { showPage('keys'); return; }
     if (hash === 'pally-talent') { showPage('pally'); return; }
+    if (hash === 'hunter-spells') { showPage('hunter'); return; }
     if (hash === 'westfall-info') { showPage('westfall'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
