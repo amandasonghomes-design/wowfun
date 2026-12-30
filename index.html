@@ -941,11 +941,6 @@ pre.macro-code{
         <span><b>Hunter Spells</b><small>Every trainer skill, levels 1 to 20</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
-      <a href="#fishing-fun" data-page="fishing">
-        <span class="menu-ico" aria-hidden="true">🎣</span>
-        <span><b>Fishing Fun</b><small>Study project: chip, servo &amp; phone page</small></span>
-        <span class="menu-arrow" aria-hidden="true">›</span>
-      </a>
       <a href="#westfall-info" data-page="westfall">
         <span class="menu-ico" aria-hidden="true">⚒️</span>
         <span><b>Westfall Info</b><small>Coordinates, forges &amp; anvils, Westfall Stew</small></span>
@@ -1532,73 +1527,6 @@ pre.macro-code{
 
     <nav class="page-nav" aria-label="More pages">
       <a href="#pally-talent" data-page-link="pally">🛡️ Pally Talent</a>
-      <a class="primary" href="#shortcut-keys" data-page-link="keys">⌨️ Shortcut Keys →</a>
-    </nav>
-  </div>
-
-  <!-- ================= PAGE · FISHING FUN ================= -->
-  <div class="page" id="page-fishing" hidden>
-    <header class="hero">
-      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
-      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
-      <div class="wax-seal" aria-hidden="true">🎣</div>
-      <p class="kicker">Study project · Arduino · Web code</p>
-      <h1>Fishing Fun <span class="thin">How Captain Amanda's Map talks to a tiny chip</span></h1>
-      <p class="lede">A learning project: a XIAO ESP32S3 listens for the bobber's splash, a little servo presses a key, and a phone page at <strong>fishy.local</strong> shows a glowing Cast button. Here is how the pieces speak to one another.</p>
-      <div class="rule" aria-hidden="true"><span>✦</span></div>
-      <div class="facts">
-        <div class="fact"><b>250 ms</b><span>between each "anything new?"</span></div>
-        <div class="fact"><b>HTTP</b><span>plain web requests over Wi-Fi</span></div>
-        <div class="fact"><b>1</b><span>counter, seq, that announces news</span></div>
-      </div>
-    </header>
-
-  <section aria-labelledby="fish-flow-h">
-    <div class="sec-head">
-      <p class="kicker">Flowchart</p>
-      <h2 id="fish-flow-h">The life of one Cast button</h2>
-      <p>Teal is the phone, red is the chip. The chip never reaches out to the phone; it simply changes its own variables, and the phone keeps asking. This is state-driven design (状态驱动).</p>
-    </div>
-    <figure class="shot" style="margin:0"><svg viewBox="0 0 680 956" width="100%" role="img" aria-labelledby="fishFlowT"><title id="fishFlowT">How the Cast pop-up works: the chip hears a splash and posts the news; the phone keeps asking, shows the glowing Cast card, and hides it after you cast.</title><defs><marker id="fishArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b4423" stroke-width="1.6"/></marker></defs><rect x="10" y="10" width="660" height="936" rx="6" fill="#f1dfb4" stroke="#6b4423" stroke-width="3"/><rect x="20" y="20" width="640" height="916" rx="4" fill="none" stroke="#6b4423" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 4"/><text x="175" y="60" text-anchor="middle" dominant-baseline="central" style="font-size:21px;font-style:italic;font-weight:700;fill:#2f6f73;font-family:Georgia,serif">Your phone</text><text x="505" y="60" text-anchor="middle" dominant-baseline="central" style="font-size:21px;font-style:italic;font-weight:700;fill:#a8321f;font-family:Georgia,serif">XIAO chip</text><rect x="355" y="100" width="300" height="78" rx="4" fill="#f7ead0" stroke="#a8321f" stroke-width="2"/><text x="505" y="127" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Hears the splash</text><text x="505" y="154" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">pattern match 0.68 or more</text><line x1="505" y1="178" x2="505" y2="201" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="355" y="204" width="300" height="78" rx="4" fill="#f7ead0" stroke="#a8321f" stroke-width="2"/><text x="505" y="231" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Reels in the fish</text><text x="505" y="258" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">pressKey(); catches++</text><line x1="505" y1="282" x2="505" y2="305" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="355" y="308" width="300" height="78" rx="4" fill="#f7ead0" stroke="#a8321f" stroke-width="2"/><text x="505" y="335" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Posts the news</text><text x="505" y="362" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">note(&quot;caught&quot;), seq + 1, wait</text><line x1="465" y1="386" x2="215" y2="409" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="25" y="412" width="300" height="78" rx="4" fill="#f7ead0" stroke="#2f6f73" stroke-width="2"/><text x="175" y="439" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Asks &quot;anything new?&quot;</text><text x="175" y="466" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">GET /status every 250 ms</text><line x1="175" y1="490" x2="175" y2="513" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="25" y="516" width="300" height="78" rx="4" fill="#f7ead0" stroke="#2f6f73" stroke-width="2"/><text x="175" y="543" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Card pops up, phone buzzes</text><text x="175" y="570" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">add &quot;show&quot;, so display:block</text><line x1="175" y1="594" x2="175" y2="617" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="25" y="620" width="300" height="78" rx="4" fill="#f7ead0" stroke="#2f6f73" stroke-width="2"/><text x="175" y="647" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">You tap Cast</text><text x="175" y="674" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">sends GET /cast</text><line x1="215" y1="698" x2="465" y2="721" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="355" y="724" width="300" height="78" rx="4" fill="#f7ead0" stroke="#a8321f" stroke-width="2"/><text x="505" y="751" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Casts the line</text><text x="505" y="778" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">state leaves &quot;wait&quot;</text><line x1="465" y1="802" x2="215" y2="825" stroke="#6b4423" stroke-width="1.6" marker-end="url(#fishArrow)"/><rect x="25" y="828" width="300" height="78" rx="4" fill="#f7ead0" stroke="#2f6f73" stroke-width="2"/><text x="175" y="855" text-anchor="middle" dominant-baseline="central" style="font-size:23px;font-weight:700;fill:#3b2412;font-family:Georgia,serif">Card hides again</text><text x="175" y="882" text-anchor="middle" dominant-baseline="central" style="font-size:19px;fill:#6b4423;font-family:Georgia,serif">remove &quot;show&quot;, so display:none</text><text x="505" y="867" text-anchor="middle" dominant-baseline="central" style="font-size:19px;font-style:italic;fill:#a8321f;font-family:Georgia,serif">↻ next splash starts it all again</text></svg></figure>
-  </section>
-
-  <section aria-labelledby="fish-code-h">
-    <div class="sec-head">
-      <p class="kicker">The code behind it</p>
-      <h2 id="fish-code-h">Five snippets worth studying</h2>
-      <p>Lifted straight from fish_helper.ino and the page it serves.</p>
-    </div>
-    <ol class="glance">
-      <li><span class="n">1</span><span><b>Posting news on the chip</b><span class="where">A tiny helper records the event's name and nudges a counter. The counter changing is what tells the phone something happened.</span></span></li>
-    </ol>
-    <pre class="macro-code">void note(const char* e) { event = e; seq++; }</pre>
-    <ol class="glance" start="2">
-      <li><span class="n">2</span><span><b>The moment it reels in</b><span class="where">Press the key, count the catch, post "splash". In Semi-auto it also switches to waiting and posts "caught"; in Auto it waits for the bag, then casts by itself.</span></span></li>
-    </ol>
-    <pre class="macro-code">pressKey(); catches++; note(&quot;splash&quot;);
-if (mode == SEMI) { astate = A_WAIT_USER; waitWhy = &quot;caught&quot;; note(&quot;caught&quot;); }
-else { astate = A_WAIT_BAG; aUntil = millis() + reelWaitMs; }</pre>
-    <ol class="glance" start="3">
-      <li><span class="n">3</span><span><b>The hidden card (CSS)</b><span class="where">The card is always in the page but starts with display:none. The extra class "show" switches it to display:block and adds a pulsing glow.</span></span></li>
-    </ol>
-    <pre class="macro-code">.castcard{display:none}
-.castcard.show{display:block; animation:glow 1.4s infinite}
-@keyframes glow{50%{box-shadow:0 0 0 7px #a8321f55}}</pre>
-    <ol class="glance" start="4">
-      <li><span class="n">4</span><span><b>Showing or hiding it (JavaScript)</b><span class="where">After every reply, the page copies the chip's state: waiting adds "show", not waiting removes it. Tapping Cast never hides the card directly.</span></span></li>
-    </ol>
-    <pre class="macro-code">const waiting = d.mode===&quot;semi&quot; &amp;&amp; d.auto===&quot;wait&quot;;
-$(&quot;castcard&quot;+k).classList.toggle(&quot;show&quot;, waiting);</pre>
-    <ol class="glance" start="5">
-      <li><span class="n">5</span><span><b>Spotting news and buzzing</b><span class="where">The page remembers the last counter it saw. A new number means a new event; "caught" makes the phone vibrate.</span></span></li>
-    </ol>
-    <pre class="macro-code">if (d.seq !== lastSeq) { onEvent(d.event); lastSeq = d.seq; }
-// &quot;caught&quot; → navigator.vibrate([200,100,200])</pre>
-    <p class="small" style="margin-top:10px">Under the hood the chip runs FreeRTOS, a tiny operating system that juggles Wi-Fi, the web server and the listening loop at once. The name fishy.local works through mDNS. A study and tinkering project for learning code; Blizzard's rules treat automated fishing as botting, so it is best kept to experiments.</p>
-  </section>
-
-    <nav class="page-nav" aria-label="More pages">
-      <a href="#hunter-spells" data-page-link="hunter">🏹 Hunter Spells</a>
       <a class="primary" href="#shortcut-keys" data-page-link="keys">⌨️ Shortcut Keys →</a>
     </nav>
   </div>
@@ -3117,7 +3045,6 @@ $(&quot;castcard&quot;+k).classList.toggle(&quot;show&quot;, waiting);</pre>
     keys: document.getElementById('page-keys'),
     pally: document.getElementById('page-pally'),
     hunter: document.getElementById('page-hunter'),
-    fishing: document.getElementById('page-fishing'),
     westfall: document.getElementById('page-westfall'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
@@ -3131,7 +3058,6 @@ $(&quot;castcard&quot;+k).classList.toggle(&quot;show&quot;, waiting);</pre>
     keys: 'Shortcut Keys — Action Bars, Keybinds, Interact & Bags',
     pally: 'Pally Talent — Retribution Path to Seal of Command',
     hunter: 'Hunter Spells — Every Trainer Skill, Levels 1 to 20',
-    fishing: 'Fishing Fun — How the Fishing Chip Talks to the Phone',
     westfall: 'Westfall Info — Coordinates, Forges & Anvils, Westfall Stew',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
@@ -3139,7 +3065,7 @@ $(&quot;castcard&quot;+k).classList.toggle(&quot;show&quot;, waiting);</pre>
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', hunter: 'hunter-spells', fishing: 'fishing-fun', westfall: 'westfall-info', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', hunter: 'hunter-spells', westfall: 'westfall-info', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -3183,7 +3109,6 @@ $(&quot;castcard&quot;+k).classList.toggle(&quot;show&quot;, waiting);</pre>
     if (hash === 'shortcut-keys') { showPage('keys'); return; }
     if (hash === 'pally-talent') { showPage('pally'); return; }
     if (hash === 'hunter-spells') { showPage('hunter'); return; }
-    if (hash === 'fishing-fun') { showPage('fishing'); return; }
     if (hash === 'westfall-info') { showPage('westfall'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
