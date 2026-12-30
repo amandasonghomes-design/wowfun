@@ -958,7 +958,7 @@ pre.macro-code{
       </a>
       <a href="#shortcut-keys" data-page="keys">
         <span class="menu-ico" aria-hidden="true">⌨️</span>
-        <span><b>Shortcut Keys</b><small>Bars, keybinds, Interact &amp; bags</small></span>
+        <span><b>Shortcut Keys</b><small>UI scale, bars, keybinds &amp; bags</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#featured" data-page="featured">
@@ -1258,7 +1258,7 @@ pre.macro-code{
       <div class="wax-seal" aria-hidden="true">⌨</div>
       <p class="kicker">WoW Forever · Settings &amp; keybinds</p>
       <h1>Shortcut Keys <span class="thin">Every setting from today, written down so it stays remembered</span></h1>
-      <p class="lede">Vertical action bars, twenty easy keybinds, a one-key Interact, one-key mining, combined bags on or off, add-ons that accept quests from the keyboard, and playing on the TV, each in a few clear steps.</p>
+      <p class="lede">UI scale, vertical action bars, twenty easy keybinds, a one-key Interact, one-key mining, combined bags on or off, add-ons that accept quests from the keyboard, and playing on the TV, each in a few clear steps.</p>
       <div class="rule" aria-hidden="true"><span>✦</span></div>
     </header>
 
@@ -1275,6 +1275,40 @@ pre.macro-code{
       <article class="spell-row"><h3>B</h3><p class="spell-desc">Opens your bags</p></article>
       <article class="spell-row"><h3>Esc</h3><p class="spell-desc">Game menu: Options and Edit Mode live here</p></article>
     </div>
+  </section>
+
+  <section aria-labelledby="keys-scale-h">
+    <div class="sec-head">
+      <p class="kicker">Display</p>
+      <h2 id="keys-scale-h">Make everything bigger: UI Scale</h2>
+      <p>One slider enlarges or shrinks the whole interface: bars, bags, text and windows. It lives under Graphics, not Controls.</p>
+    </div>
+    <ol class="glance">
+      <li><span class="n">1</span><span><b>Open Options</b><span class="where">Press Esc and choose Options.</span></span></li>
+      <li><span class="n">2</span><span><b>Go to Graphics</b><span class="where">Find Graphics in the list on the left.</span></span></li>
+      <li><span class="n">3</span><span><b>Tick Use UI Scale</b><span class="where">The slider only takes effect once this box is ticked.</span></span></li>
+      <li><span class="n">4</span><span><b>Move the slider</b><span class="where">Right makes everything bigger, left makes it smaller.</span></span></li>
+    </ol>
+    <p>Adjusting it often? Put these two macros on your action bar and switch with one press. Change the last number to suit your eyes: higher is bigger, and 0.64 is the smallest that works on most large screens.</p>
+    <div class="macro-group">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Display · UI Scale</span></div>
+        <h4>Bigger interface</h4>
+        <p class="macro-what">Large text and buttons, good for the TV or tired eyes.</p>
+        <pre class="macro-code">/console useUiScale 1
+/console uiScale 1.0</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+      </article>
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Display · UI Scale</span></div>
+        <h4>Smaller interface</h4>
+        <p class="macro-what">More room to see the world around you.</p>
+        <pre class="macro-code">/console useUiScale 1
+/console uiScale 0.8</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+      </article>
+    </div>
+    <p class="small">These are standard WoW commands, not yet tested in WoW Forever. If a macro does nothing, use the slider above.</p>
   </section>
 
   <section aria-labelledby="keys-vert-h">
