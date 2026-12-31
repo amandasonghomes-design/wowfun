@@ -1018,6 +1018,11 @@ pre.macro-code{
         <span><b>Elwynn Quests</b><small>Every quest, English &amp; 中文, chains in order</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
+      <a href="#goblin-moneybags" data-page="gold">
+        <span class="menu-ico" aria-hidden="true">💰</span>
+        <span><b>Goblin Moneybags</b><small>My brag board of gold-making deals</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
       <a href="#alchemist-guide" data-page="alchemy">
         <span class="menu-ico" aria-hidden="true">⚗️</span>
         <span><b>Alchemist Guide</b><small>Early potions that make money</small></span>
@@ -2905,6 +2910,53 @@ pre.macro-code{
     </nav>
   </div>
 
+  <!-- ================= PAGE · GOBLIN MONEYBAGS ================= -->
+  <div class="page" id="page-gold" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">💰</div>
+      <p class="kicker">WoW Forever · Auction House · Brag Board</p>
+      <h1>Goblin Moneybags <span class="thin">Captain Amanda's hoard of shiny deals</span></h1>
+      <p class="lede">Every goblin keeps a ledger of their cleverest sales. This is mine: what sold, what it fetched, and how much jingled into my purse after the auction house took its bite.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>1</b><span>deal on the board so far</span></div>
+        <div class="fact"><b>17s 79c</b><span>clinking in the purse</span></div>
+        <div class="fact"><b>5%</b><span>the auction house's cut</span></div>
+      </div>
+    </header>
+
+  <section aria-labelledby="gold-deal1-h">
+    <div class="sec-head">
+      <p class="kicker">Deal #1 · December 31, 2026</p>
+      <h2 id="gold-deal1-h">Recipe: Slitherskin Mackerel, sold!</h2>
+      <p>A humble fish recipe found its buyer at the Alliance Auction House. Not bad for a scrap of paper.</p>
+    </div>
+    <div class="grid2">
+      <figure class="shot">
+        <img src="images/sale-slitherskin-mackerel.jpg" width="793" height="900" loading="lazy" alt="WoW mail from the Alliance Auction House: Auction successful, Recipe: Slitherskin Mackerel. Sale price 18 silver 66 copper, deposit plus 6 copper, auction house cut minus 93 copper, amount received 17 silver 79 copper.">
+        <figcaption>The happy letter from the Alliance Auction House.</figcaption>
+      </figure>
+      <div class="check-card">
+        <h3>The ledger</h3>
+        <ul class="ticks">
+          <li><b>Sale price</b> <span class="why">18 silver 66 copper</span></li>
+          <li><b>Deposit back</b> <span class="why">+ 6 copper (you get it back when it sells)</span></li>
+          <li><b>Auction house cut</b> <span class="why">− 93 copper, about 5% of the price</span></li>
+          <li><b>Into my purse</b> <span class="why"><b style="color:var(--green)">17 silver 79 copper</b></span></li>
+        </ul>
+        <div class="tip" style="margin-top:12px"><b>Goblin tip:</b> cheap vendor recipes are often worth more on the auction house, because new cooks don't want to walk to the vendor. Check prices before you sell to a shop.</div>
+      </div>
+    </div>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#elwynn-quests" data-page-link="elwynn">📜 Elwynn Quests</a>
+      <a class="primary" href="#alchemist-guide" data-page-link="alchemy">⚗️ Alchemist Guide →</a>
+    </nav>
+  </div>
+
   <!-- ================= PAGE 1 · FEATURED QUESTS ================= -->
   <div class="page" id="page-featured" hidden>
     <header class="hero">
@@ -4274,6 +4326,7 @@ pre.macro-code{
     hunter: document.getElementById('page-hunter'),
     westfall: document.getElementById('page-westfall'),
     elwynn: document.getElementById('page-elwynn'),
+    gold: document.getElementById('page-gold'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
     sleeping: document.getElementById('page-sleeping'),
@@ -4289,13 +4342,14 @@ pre.macro-code{
     hunter: 'Hunter Spells — Every Trainer Skill, Levels 1 to 20',
     westfall: 'Westfall Info — Coordinates, Forges & Anvils, Westfall Stew',
     elwynn: 'Elwynn Quests — Every Quest in English and Chinese',
+    gold: 'Goblin Moneybags — My Gold-Making Brag Board',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
     sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', gold: 'goblin-moneybags', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -4342,6 +4396,7 @@ pre.macro-code{
     if (hash === 'hunter-spells') { showPage('hunter'); return; }
     if (hash === 'westfall-info') { showPage('westfall'); return; }
     if (hash === 'elwynn-quests') { showPage('elwynn'); return; }
+    if (hash === 'goblin-moneybags') { showPage('gold'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
     if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
