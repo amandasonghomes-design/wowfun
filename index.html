@@ -895,6 +895,25 @@ pre.macro-code{
 .qchain-row h3{font-family:"Cinzel",serif;font-size:17px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .qchain-row ol{margin:0;padding-left:22px;display:grid;gap:2px;font-size:15.5px}
 .qarea[hidden],.qcard[hidden]{display:none}
+.qread{margin-top:8px;min-height:40px;border:1.5px solid var(--gold);background:linear-gradient(160deg,#f6e2a8,#e7c477);color:#3b2412;border-radius:8px;padding:6px 14px;font-family:"Cinzel",serif;font-weight:700;font-size:14.5px;cursor:pointer}
+.qdlg{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%}
+.qdlg::backdrop{background:rgba(20,12,4,.62)}
+.qdlg-frame{background:linear-gradient(180deg,#f8ecd0,#ecd7a8);color:#3b2412;border:3px solid #6b4423;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 6px #f8ecd0,inset 0 0 0 8px #b98d4a;padding:24px 22px 18px;max-height:86vh;overflow:auto}
+.qdlg-kicker{margin:0;font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a5a1c}
+.qdlg h2{font-family:"Cinzel",serif;font-weight:800;font-size:clamp(22px,4.4vw,28px);color:#5a1d12;margin:4px 0 12px;line-height:1.15}
+.qdlg-story p{font-family:"IM Fell English",Georgia,serif;font-size:18.5px;line-height:1.6;margin:0 0 10px;color:#2e1d0e}
+.qdlg-story:not(.zh) p:first-child::first-letter{font-family:"Cinzel Decorative",serif;font-size:1.6em;line-height:1;color:#8e2f22}
+.qdlg-story.zh p{font-family:inherit;font-size:17.5px}
+.qdlg-sec{font-family:"Cinzel",serif;font-weight:800;font-size:15px;color:#5a1d12;margin:14px 0 2px;border-bottom:1px solid #b98d4a;padding-bottom:2px}
+.qdlg-frame > p{margin:4px 0 0;font-size:16.5px}
+.qdlg-rew{color:#33603a;font-weight:600}
+.qdlg-note{font-size:13px !important;color:#7a5a32;font-style:italic;margin-top:12px !important}
+.qdlg-btns{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.qdlg-btns button{min-height:44px;min-width:110px;border-radius:6px;font-family:"Cinzel",serif;font-weight:800;font-size:15px;cursor:pointer;border:2px solid #5a1d12}
+.qdlg-lang{background:#8e2f22;color:#fff3d9}
+.qdlg-close{background:#f8ecd0;color:#5a1d12}
+.qdlg-btns button:focus-visible,.qread:focus-visible{outline:3px solid #c9972f;outline-offset:2px}
+
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -1849,7 +1868,7 @@ pre.macro-code{
       <div class="wax-seal" aria-hidden="true">📜</div>
       <p class="kicker">WoW Forever · Elwynn Forest · Alliance · Levels 1 to 11</p>
       <h1>Elwynn Quests <span class="thin">Every quest page, in English or 中文</span></h1>
-      <p class="lede">Each quest gets its own page from the quest log: who gives it, where to go, what to do and what you earn. Tap <b>中文</b> on any quest to read it in Chinese, or switch the whole page at once.</p>
+      <p class="lede">Each quest gets its own page from the quest log: who gives it, where to go, what to do and what you earn. Tap <b>中文</b> on any quest to read it in Chinese, or switch the whole page at once. Quests marked <b>📖 Read the story</b> open the giver's tale in a quest window, told anew in olde words.</p>
       <div class="rule" aria-hidden="true"><span>✦</span></div>
       <div class="facts">
         <div class="fact"><b>67</b><span>quests on this page</span></div>
@@ -1896,9 +1915,10 @@ pre.macro-code{
   <section class="qarea" data-area-sec="north" aria-labelledby="qa-north">
     <div class="sec-head"><h2 id="qa-north"><span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span></h2></div>
     <div class="qlist">
-      <article class="qcard" id="q-threat" data-area="north" data-new="0" data-s="a threat within 内部的威胁 deputy willem 威廉姆副官 walk into the abbey and speak with marshal mcbride.">
+      <article class="qcard" id="q-threat" data-has-story="1" data-area="north" data-new="0" data-s="a threat within 内部的威胁 deputy willem 威廉姆副官 walk into the abbey and speak with marshal mcbride.">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 1</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">A Threat Within</span><span class="zh" lang="zh">内部的威胁</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="threat">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
         <div class="way"><code class="coord">/way 48.2 42.9 A Threat Within</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 A Threat Within">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -1907,9 +1927,10 @@ pre.macro-code{
         <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
         <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 5</span><span class="zh" lang="zh">任务链 · 第 1 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-cleanup" class="qjump" data-q="cleanup"><span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span> →</a></div></div>
       </article>
-      <article class="qcard" id="q-cleanup" data-area="north" data-new="0" data-s="kobold camp cleanup 清理狗头人营地 marshal mcbride 麦克布莱德元帅 kill kobold vermin in the camps just north of the abbey.">
+      <article class="qcard" id="q-cleanup" data-has-story="1" data-area="north" data-new="0" data-s="kobold camp cleanup 清理狗头人营地 marshal mcbride 麦克布莱德元帅 kill kobold vermin in the camps just north of the abbey.">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 2</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="cleanup">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
         <div class="way"><code class="coord">/way 48.9 41.6 Kobold Camp Cleanup</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Kobold Camp Cleanup">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -2187,9 +2208,10 @@ pre.macro-code{
         <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
         
       </article>
-      <article class="qcard" id="q-necklace" data-area="gold" data-new="0" data-s="lost necklace 丢失的项链 &quot;auntie&quot; bernice stonefield &quot;婶婶&quot;伯妮丝·石田 bernice lost her necklace. ask billy maclure at the maclure vineyards about it.">
+      <article class="qcard" id="q-necklace" data-has-story="1" data-area="gold" data-new="0" data-s="lost necklace 丢失的项链 &quot;auntie&quot; bernice stonefield &quot;婶婶&quot;伯妮丝·石田 bernice lost her necklace. ask billy maclure at the maclure vineyards about it.">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Lost Necklace</span><span class="zh" lang="zh">丢失的项链</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="necklace">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">&quot;Auntie&quot; Bernice Stonefield</span><span class="zh" lang="zh">&quot;婶婶&quot;伯妮丝·石田</span></p>
         <div class="way"><code class="coord">/way 34.5 84.3 Lost Necklace</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Lost Necklace">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -2231,9 +2253,10 @@ pre.macro-code{
         <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
         <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span></b><div class="qnav"><a href="#q-backbilly" class="qjump" data-q="backbilly">← <span class="en">Back to Billy</span><span class="zh" lang="zh">回到比利那里</span></a></div></div>
       </article>
-      <article class="qcard" id="q-lovers" data-area="gold" data-new="0" data-s="young lovers 年轻的恋人 maybell maclure 梅贝尔·麦克劳 carry maybell&#x27;s secret letter to tommy joe stonefield (about 29.8, 86.0).">
+      <article class="qcard" id="q-lovers" data-has-story="1" data-area="gold" data-new="0" data-s="young lovers 年轻的恋人 maybell maclure 梅贝尔·麦克劳 carry maybell&#x27;s secret letter to tommy joe stonefield (about 29.8, 86.0).">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Young Lovers</span><span class="zh" lang="zh">年轻的恋人</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="lovers">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Maybell Maclure</span><span class="zh" lang="zh">梅贝尔·麦克劳</span></p>
         <div class="way"><code class="coord">/way 43.2 89.6 Young Lovers</code><button type="button" class="copy-btn" data-copy="/way 43.2 89.6 Young Lovers">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -2363,9 +2386,10 @@ pre.macro-code{
         <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
         
       </article>
-      <article class="qcard" id="q-princess" data-area="gold" data-new="0" data-s="princess must die! 公主必须死！ ma stonefield 石田大妈 kill princess, the prize pig of the brackwell pumpkin patch (about 69.7, 79.2), and bring back her brass collar. clear the farm first; her guard pigs join in.">
+      <article class="qcard" id="q-princess" data-has-story="1" data-area="gold" data-new="0" data-s="princess must die! 公主必须死！ ma stonefield 石田大妈 kill princess, the prize pig of the brackwell pumpkin patch (about 69.7, 79.2), and bring back her brass collar. clear the farm first; her guard pigs join in.">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Princess Must Die!</span><span class="zh" lang="zh">公主必须死！</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="princess">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Ma Stonefield</span><span class="zh" lang="zh">石田大妈</span></p>
         <div class="way"><code class="coord">/way 34.5 84.3 Princess Must Die!</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Princess Must Die!">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -2615,9 +2639,10 @@ pre.macro-code{
         <p class="qrew"><span class="en">Stormwind Chain Gloves or Elastic Wristguards</span><span class="zh" lang="zh">暴风城链甲手套或弹性护腕</span></p>
         <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span></b><div class="qnav"><a href="#q-collector" class="qjump" data-q="collector">← <span class="en">The Collector</span><span class="zh" lang="zh">收集者</span></a></div></div>
       </article>
-      <article class="qcard" id="q-hogger" data-area="west" data-new="0" data-s="wanted: hogger 通缉：霍格 wanted poster 通缉告示 hogger is a level 11 elite gnoll (about 25.0, 92.9). bring a friend, then take his claw back to marshal dughan.">
+      <article class="qcard" id="q-hogger" data-has-story="1" data-area="west" data-new="0" data-s="wanted: hogger 通缉：霍格 wanted poster 通缉告示 hogger is a level 11 elite gnoll (about 25.0, 92.9). bring a friend, then take his claw back to marshal dughan.">
         <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 11</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Wanted: Hogger</span><span class="zh" lang="zh">通缉：霍格</span></h3></div>
         <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <button type="button" class="qread" data-story="hogger">📖 <span class="en">Read the story</span><span class="zh">阅读故事</span></button>
         <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Wanted poster</span><span class="zh" lang="zh">通缉告示</span></p>
         <div class="way"><code class="coord">/way 24.6 74.7 Wanted: Hogger</code><button type="button" class="copy-btn" data-copy="/way 24.6 74.7 Wanted: Hogger">Copy</button></div>
         <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
@@ -2655,6 +2680,22 @@ pre.macro-code{
     <p class="small"><span class="en">Quest names, givers, places and rewards gathered from Warcraft Wiki&#x27;s Elwynn Forest quest lists and the games.gg WoW Forever Elwynn guide, December 2026. Objectives are short summaries, not the in-game text; counts can change in Forever, so your quest log is the final word. The Chinese is our own translation, so names may differ slightly from the Chinese game client. Class quests are left out.</span><span class="zh" lang="zh">任务名、发布者、地点和奖励整理自 Warcraft Wiki 的艾尔文森林任务列表和 games.gg 的 WoW Forever 艾尔文森林攻略（2026 年 12 月）。任务目标是简短概括，不是游戏原文；Forever 里数量可能有变化，以游戏任务日志为准。中文是我们自己的翻译，名字可能和中文客户端略有不同。职业任务未列入。</span></p>
   </section>
 
+  <dialog class="qdlg" id="qDlg" aria-labelledby="qDlgTitle">
+    <div class="qdlg-frame">
+      <p class="qdlg-kicker" id="qDlgKicker"></p>
+      <h2 id="qDlgTitle"></h2>
+      <div class="qdlg-story" id="qDlgStory"></div>
+      <h3 class="qdlg-sec" id="qDlgObjH"></h3>
+      <p id="qDlgObj"></p>
+      <h3 class="qdlg-sec" id="qDlgRewH"></h3>
+      <p class="qdlg-rew" id="qDlgRew"></p>
+      <p class="qdlg-note" id="qDlgNote"></p>
+      <div class="qdlg-btns">
+        <button type="button" class="qdlg-lang" id="qDlgLang">中文</button>
+        <button type="button" class="qdlg-close" id="qDlgClose">Close</button>
+      </div>
+    </div>
+  </dialog>
     <nav class="page-nav" aria-label="More pages">
       <a href="#westfall-info" data-page-link="westfall">⚒ Westfall Info</a>
       <a class="primary" href="#rogue-talent" data-page-link="rogue">🗡️ Rogue Talent →</a>
@@ -4376,6 +4417,39 @@ pre.macro-code{
   apply();
 })();
 </script>
+
+<script>
+(function(){
+  var S = {"threat": {"en": ["Hail, traveller, and well met beneath these quiet boughs.", "Mark me well: the peace of Northshire is but a thin veil. Of late the shadows grow long about the abbey walls, and the brothers whisper of thieves in the vineyards, and of stranger things besides.", "Marshal McBride keepeth watch within the abbey hall. Go thou to him and lend him thine arm, for he hath need of every stout heart the Light can spare."], "zh": ["旅人，幸会于这静谧的林荫之下。", "且听我一言：北郡的安宁，不过是一层薄纱。近来修道院墙外阴影渐长，修士们窃窃私语，说葡萄园里有盗贼出没，更有别的怪事。", "麦克布莱德元帅正在修道院大厅中守望。去吧，助他一臂之力——圣光需要每一颗勇敢的心。"]}, "cleanup": {"en": ["So Willem hath sent thee. Good; I had hoped for fresh blood.", "Hearken. North of these walls the kobolds have dug their filthy warrens, and by night their vermin creep forth to gnaw at our stores and fright our novices half to death.", "Thin their numbers, friend, and return when the camps lie quiet. Prove thy mettle in small things, and greater deeds shall surely find thee."], "zh": ["原来是威廉姆派你来的。很好，我正盼着来个新人。", "听着。城墙以北，狗头人挖了它们肮脏的巢穴；一到夜里，那些苦工便爬出来，啃咬我们的存粮，把见习修士吓得半死。", "去削减它们的数量，朋友，等营地安静下来再回来见我。在小事上证明你的胆识，更大的功业自会找上门来。"]}, "necklace": {"en": ["Oh, bless thee for stopping, dearie. Mine heart is fair broken.", "My mother's necklace, gold with a garnet set in it, that I have worn since I was but a slip of a girl, is gone. Gone! I fear I let it fall whilst walking by the vineyards yonder.", "Young Billy Maclure doth play among those rows from dawn till dusk. If any soul hath spied it glinting in the grass, 'tis he. Wouldst thou ask him for me? These old knees would never carry me so far."], "zh": ["哎呀，真谢谢你肯停下脚步，孩子。我的心都碎了。", "我母亲留下的那条项链，金链上镶着一颗石榴石，我从小姑娘时就一直戴着，竟然丢了。丢了！怕是我在那边葡萄园散步时掉的。", "麦克劳家的小比利从早到晚都在那几行葡萄藤间玩耍。若有谁看见它在草丛里闪光，一定是他。你能替我去问问他吗？我这双老腿可走不了那么远。"]}, "lovers": {"en": ["Hush, I prithee, lest my father hear!", "Thou seemest a kindly soul, so I shall trust thee with my secret. Across the fields dwelleth Tommy Joe of the Stonefields, and he hath my heart entire. Alas, our two houses have quarrelled since before either of us was born, and Father would sooner see me wed a swine than a Stonefield.", "Bear him this letter, sealed with mine own hand, and breathe not a word of it to anyone. Love, they say, findeth a way. Yet sometimes it needeth a messenger."], "zh": ["嘘，求你小声些，别让我父亲听见！", "你看起来是个好心人，我便把秘密托付给你。田野那头住着石田家的汤米·乔，我的心全在他身上。可惜我们两家早在我们出生之前就结了仇，父亲宁愿我嫁给一头猪，也不愿我嫁给石田家的人。", "请把这封我亲手封好的信带给他，对谁都别提起。人们说，爱情总会找到出路。只是有时，它也需要一位信使。"]}, "princess": {"en": ["Thou'lt think me a hard old woman, but hear me out ere thou judgest.", "That great sow they call Princess, yonder at the Brackwell patch, hath grown fat as a feast day upon MY cabbages. Night upon night she leadeth her snorting court through my garden, and what she leaveth, her guards trample flat.", "I have had a bellyful, stranger. Put an end to her greedy reign, bring me her brass collar for proof, and thou shalt not find me ungrateful."], "zh": ["你会觉得我是个刻薄的老太婆，可在你下结论之前，先听我说完。", "布拉克威尔南瓜田那头叫“公主”的大母猪，吃我的卷心菜，吃得像过节一样肥。夜复一夜，她领着一群哼哼唧唧的随从闯进我的菜园；她吃剩的，她的护卫再踩个稀烂。", "我受够了，陌生人。去结束她贪婪的统治，把她的黄铜项圈带回来作证，我绝不会亏待你。"]}, "hogger": {"en": ["WANTED, by order of the Stormwind Guard: the gnoll known as HOGGER.", "Be it known to all that this beast of Forest's Edge hath slain good soldiers of the realm and terrorised the honest folk of western Elwynn. Larger, fiercer and more cunning than his kin, he is not to be faced alone.", "A handsome bounty awaiteth the brave soul who bringeth proof of his demise unto Marshal Dughan of Goldshire."], "zh": ["通缉令——奉暴风城卫兵之命：名为“霍格”的豺狼人。", "兹告知诸位：此兽盘踞于森林边缘，杀害王国忠勇的士兵，恐吓艾尔文西部的良善百姓。它比同类更高大、更凶猛、更狡诈，切勿独自应战。", "凡能将其伏诛之证据呈交闪金镇杜汉元帅者，必有丰厚赏金。"]}};
+  var dlg = document.getElementById('qDlg'); if (!dlg) return;
+  var cur = null, zh = false;
+  var L = {en:{k:'Quest', o:'Quest Objectives', r:'Rewards', n:'Retold in our own words. The original quest text is Blizzard\u2019s and lives in the game.', b:'中文', c:'Close'},
+           zh:{k:'任务', o:'任务目标', r:'奖励', n:'这是我们重新讲述的故事。原始任务文字属于暴雪，请在游戏中阅读。', b:'English', c:'关闭'}};
+  function txt(card, sel, lang){ var el = card.querySelector(sel + ' .' + lang); return el ? el.textContent : ''; }
+  function fill(){
+    var card = document.getElementById('q-' + cur), lg = zh ? 'zh' : 'en', l = L[lg];
+    document.getElementById('qDlgKicker').textContent = l.k + ' · ' + txt(card, '.qmeta', lg);
+    document.getElementById('qDlgTitle').textContent = txt(card, 'h3', lg);
+    var box = document.getElementById('qDlgStory'); box.innerHTML = ''; box.classList.toggle('zh', zh);
+    S[cur][lg].forEach(function(t){ var p = document.createElement('p'); p.textContent = t; if (zh) p.lang = 'zh'; box.appendChild(p); });
+    document.getElementById('qDlgObjH').textContent = l.o;
+    document.getElementById('qDlgObj').textContent = txt(card, '.qobj', lg);
+    document.getElementById('qDlgRewH').textContent = l.r;
+    document.getElementById('qDlgRew').textContent = txt(card, '.qrew', lg);
+    document.getElementById('qDlgNote').textContent = l.n;
+    document.getElementById('qDlgLang').textContent = l.b;
+    document.getElementById('qDlgClose').textContent = l.c;
+  }
+  document.querySelectorAll('.qread').forEach(function(b){ b.addEventListener('click', function(){
+    cur = b.dataset.story; zh = document.getElementById('q-' + cur).classList.contains('zh-on'); fill();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }); });
+  document.getElementById('qDlgLang').addEventListener('click', function(){ zh = !zh; fill(); });
+  document.getElementById('qDlgClose').addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
 
 </body>
 </html>
