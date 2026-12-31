@@ -861,6 +861,41 @@ pre.macro-code{
 .cm-best{fill:var(--gold-bright)}
 .cm-pt{font-family:"Alegreya Sans",sans-serif; font-weight:800; font-size:11.5px; fill:var(--ink); paint-order:stroke; stroke:var(--paper2); stroke-width:3px}
 .spell-row .way{margin-top:6px}
+/* ---------- Elwynn quest log ---------- */
+#page-elwynn .zh{display:none}
+#page-elwynn.zh-all .zh{display:inline} #page-elwynn.zh-all .en{display:none}
+#page-elwynn .qcard .zh{display:none} #page-elwynn .qcard .en{display:inline}
+#page-elwynn .qcard.zh-on .zh{display:inline} #page-elwynn .qcard.zh-on .en{display:none}
+.qtools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px dotted var(--line);margin-bottom:10px}
+.qfilters{display:flex;flex-wrap:wrap;gap:6px}
+.qf,.qall,.qlang{min-height:40px;border:1.5px solid var(--gold);background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 14px;font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:14.5px;cursor:pointer}
+.qf.on,.qall[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff3d9}
+.qlang{flex:none;border-color:var(--red);color:var(--red);font-size:16px}
+.qlang[aria-pressed=true]{background:var(--red);color:#fff3d9}
+.qsearch input{min-height:42px;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper2);color:var(--ink);width:min(280px,100%)}
+.qcount{font-size:14px;color:var(--muted);margin:0}
+.qlist{display:grid;gap:16px}
+.qcard{background:linear-gradient(180deg,var(--paper2),var(--paper));border:2px solid var(--line);border-radius:6px;box-shadow:var(--shadow),inset 0 0 0 5px var(--paper2),inset 0 0 0 6px var(--line-soft);padding:18px 18px 16px;scroll-margin-top:90px}
+.qcard.flash{outline:3px solid var(--gold-bright);outline-offset:3px}
+.qhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.qcard h3{font-family:"Cinzel",serif;font-weight:800;font-size:clamp(20px,3.4vw,25px);color:var(--red);margin:4px 0 2px;line-height:1.15}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:13.5px;color:var(--muted)}
+.qnew{font-family:"Alegreya Sans",sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff3d9;background:var(--green);border-radius:999px;padding:2px 9px}
+.qsec{font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:12px 0 2px;border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+.qgiver{margin:8px 0 0;font-size:16.5px}
+.qlbl{font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:13px;color:var(--gold);margin-right:4px}
+.qobj,.qrew{margin:4px 0 0;font-size:17px;max-width:70ch}
+.qrew{color:var(--green);font-weight:500}
+.qchain{margin-top:12px;background:var(--paper2);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:15.5px}
+.qc-step{font-family:"Alegreya Sans",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.qnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:6px}
+.qjump{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.qchains{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.qchain-row{background:var(--paper);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px}
+.qchain-row h3{font-family:"Cinzel",serif;font-size:17px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qchain-row ol{margin:0;padding-left:22px;display:grid;gap:2px;font-size:15.5px}
+.qarea[hidden],.qcard[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -949,6 +984,11 @@ pre.macro-code{
       <a href="#westfall-info" data-page="westfall">
         <span class="menu-ico" aria-hidden="true">⚒️</span>
         <span><b>Westfall Info</b><small>Coordinates, forges &amp; anvils, Westfall Stew</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="#elwynn-quests" data-page="elwynn">
+        <span class="menu-ico" aria-hidden="true">📜</span>
+        <span><b>Elwynn Quests</b><small>Every quest, English &amp; 中文, chains in order</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#alchemist-guide" data-page="alchemy">
@@ -1798,6 +1838,826 @@ pre.macro-code{
     <nav class="page-nav" aria-label="More pages">
       <a href="#shortcut-keys" data-page-link="keys">⌨️ Shortcut Keys</a>
       <a class="primary" href="#mage-macros" data-page-link="macros">🔮 Mage Macros →</a>
+    </nav>
+  </div>
+
+  <!-- ================= PAGE · ELWYNN QUESTS ================= -->
+  <div class="page" id="page-elwynn" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">📜</div>
+      <p class="kicker">WoW Forever · Elwynn Forest · Alliance · Levels 1 to 11</p>
+      <h1>Elwynn Quests <span class="thin">Every quest page, in English or 中文</span></h1>
+      <p class="lede">Each quest gets its own page from the quest log: who gives it, where to go, what to do and what you earn. Tap <b>中文</b> on any quest to read it in Chinese, or switch the whole page at once.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>67</b><span>quests on this page</span></div>
+        <div class="fact"><b>14</b><span>quest chains in order</span></div>
+        <div class="fact"><b>22</b><span>new in WoW Forever</span></div>
+      </div>
+    </header>
+
+  <div class="qtools" role="group" aria-label="Filter quests">
+    <button type="button" class="qall" id="qAllLang" aria-pressed="false"><span class="en">全部中文</span><span class="zh">All English</span></button>
+    <div class="qfilters">
+      <button type="button" class="qf on" data-f="all"><span class="en">All</span><span class="zh" lang="zh">全部</span></button>
+      <button type="button" class="qf" data-f="north"><span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span></button><button type="button" class="qf" data-f="gold"><span class="en">Goldshire</span><span class="zh" lang="zh">闪金镇</span></button><button type="button" class="qf" data-f="east"><span class="en">Eastvale</span><span class="zh" lang="zh">东谷伐木场</span></button><button type="button" class="qf" data-f="west"><span class="en">Westbrook</span><span class="zh" lang="zh">西泉要塞</span></button>
+      <button type="button" class="qf" data-f="new"><span class="en">New</span><span class="zh" lang="zh">新任务</span></button>
+    </div>
+    <label class="qsearch"><span class="sr-only">Search quests</span><input id="qSearch" type="search" placeholder="Search quests / 搜索任务" autocomplete="off"></label>
+    <p class="qcount" id="qCount" aria-live="polite"></p>
+  </div>
+
+  <section aria-labelledby="q-chains-h">
+    <div class="sec-head">
+      <p class="kicker"><span class="en">Follow the story</span><span class="zh" lang="zh">跟着故事走</span></p>
+      <h2 id="q-chains-h"><span class="en">Quest chains in order</span><span class="zh" lang="zh">按顺序的任务链</span></h2>
+      <p><span class="en">Tap any step to jump to its quest page.</span><span class="zh" lang="zh">点任意一步，直接跳到那个任务。</span></p>
+    </div>
+    <div class="qchains">
+      <div class="qchain-row"><h3><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span> <span class="spell-lv">Lv 1–5</span></h3><ol><li><a href="#q-threat" class="qjump" data-q="threat"><span class="en">A Threat Within</span><span class="zh" lang="zh">内部的威胁</span></a></li><li><a href="#q-cleanup" class="qjump" data-q="cleanup"><span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span></a></li><li><a href="#q-echo1" class="qjump" data-q="echo1"><span class="en">Investigate Echo Ridge</span><span class="zh" lang="zh">调查回音山</span></a></li><li><a href="#q-echo2" class="qjump" data-q="echo2"><span class="en">Skirmish at Echo Ridge</span><span class="zh" lang="zh">回音山之战</span></a></li><li><a href="#q-report" class="qjump" data-q="report"><span class="en">Report to Goldshire</span><span class="zh" lang="zh">向闪金镇报到</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Paxton&#x27;s missing books</span><span class="zh" lang="zh">帕克斯顿丢失的书</span> <span class="spell-lv">Lv 3</span> <span class="qnew"><span class="en">New</span><span class="zh" lang="zh">新</span></span></h3><ol><li><a href="#q-rodents" class="qjump" data-q="rodents"><span class="en">Rascally Rodents</span><span class="zh" lang="zh">捣蛋的小老鼠</span></a></li><li><a href="#q-inventory" class="qjump" data-q="inventory"><span class="en">Book Inventory</span><span class="zh" lang="zh">书籍清点</span></a></li><li><a href="#q-nibbled" class="qjump" data-q="nibbled"><span class="en">Nibbled-On Book</span><span class="zh" lang="zh">被啃过的书</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">The kobold mystery</span><span class="zh" lang="zh">狗头人之谜</span> <span class="spell-lv">Lv 5</span> <span class="qnew"><span class="en">New</span><span class="zh" lang="zh">新</span></span></h3><ol><li><a href="#q-consult" class="qjump" data-q="consult"><span class="en">Mining Consultant</span><span class="zh" lang="zh">采矿顾问</span></a></li><li><a href="#q-picture" class="qjump" data-q="picture"><span class="en">The Big Picture</span><span class="zh" lang="zh">全局观</span></a></li><li><a href="#q-follow" class="qjump" data-q="follow"><span class="en">Follow That Kobold!</span><span class="zh" lang="zh">跟上那个狗头人！</span></a></li><li><a href="#q-shhh" class="qjump" data-q="shhh"><span class="en">Shhh! We&#x27;re Hunting Kobolds</span><span class="zh" lang="zh">嘘！我们在猎狗头人</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Wolf meat for Eagan</span><span class="zh" lang="zh">给伊根的狼肉</span> <span class="spell-lv">Lv 2–3</span></h3><ol><li><a href="#q-eagan" class="qjump" data-q="eagan"><span class="en">Eagan Peltskinner</span><span class="zh" lang="zh">伊根·皮匠</span></a></li><li><a href="#q-wolves" class="qjump" data-q="wolves"><span class="en">Wolves Across the Border</span><span class="zh" lang="zh">越界的狼</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Thieves in Northshire</span><span class="zh" lang="zh">北郡的盗贼</span> <span class="spell-lv">Lv 4–5</span></h3><ol><li><a href="#q-thieves" class="qjump" data-q="thieves"><span class="en">Brotherhood of Thieves</span><span class="zh" lang="zh">盗贼兄弟会</span></a></li><li><a href="#q-garrick" class="qjump" data-q="garrick"><span class="en">Bounty on Garrick Padfoot</span><span class="zh" lang="zh">悬赏加里克·帕德弗特</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Milly&#x27;s vineyard</span><span class="zh" lang="zh">米莉的葡萄园</span> <span class="spell-lv">Lv 4</span></h3><ol><li><a href="#q-milly" class="qjump" data-q="milly"><span class="en">Milly Osworth</span><span class="zh" lang="zh">米莉·奥斯沃斯</span></a></li><li><a href="#q-harvest" class="qjump" data-q="harvest"><span class="en">Milly&#x27;s Harvest</span><span class="zh" lang="zh">米莉的收成</span></a></li><li><a href="#q-manifest" class="qjump" data-q="manifest"><span class="en">Grape Manifest</span><span class="zh" lang="zh">葡萄清单</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Dughan&#x27;s mines</span><span class="zh" lang="zh">杜汉的矿洞</span> <span class="spell-lv">Lv 7–10</span></h3><ol><li><a href="#q-fargo" class="qjump" data-q="fargo"><span class="en">The Fargodeep Mine</span><span class="zh" lang="zh">法戈第矿洞</span></a></li><li><a href="#q-jasper" class="qjump" data-q="jasper"><span class="en">The Jasperlode Mine</span><span class="zh" lang="zh">碧玉矿洞</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span> <span class="spell-lv">Lv 6–7</span></h3><ol><li><a href="#q-necklace" class="qjump" data-q="necklace"><span class="en">Lost Necklace</span><span class="zh" lang="zh">丢失的项链</span></a></li><li><a href="#q-pie" class="qjump" data-q="pie"><span class="en">Pie for Billy</span><span class="zh" lang="zh">给比利的馅饼</span></a></li><li><a href="#q-backbilly" class="qjump" data-q="backbilly"><span class="en">Back to Billy</span><span class="zh" lang="zh">回到比利那里</span></a></li><li><a href="#q-goldtooth" class="qjump" data-q="goldtooth"><span class="en">Goldtooth</span><span class="zh" lang="zh">金牙</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span> <span class="spell-lv">Lv 6–9</span></h3><ol><li><a href="#q-lovers" class="qjump" data-q="lovers"><span class="en">Young Lovers</span><span class="zh" lang="zh">年轻的恋人</span></a></li><li><a href="#q-gramma" class="qjump" data-q="gramma"><span class="en">Speak with Gramma</span><span class="zh" lang="zh">和奶奶谈谈</span></a></li><li><a href="#q-notewill" class="qjump" data-q="notewill"><span class="en">Note to William</span><span class="zh" lang="zh">给威廉的便条</span></a></li><li><a href="#q-kelp" class="qjump" data-q="kelp"><span class="en">Collecting Kelp</span><span class="zh" lang="zh">收集海藻</span></a></li><li><a href="#q-escape" class="qjump" data-q="escape"><span class="en">The Escape</span><span class="zh" lang="zh">逃离</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Pestle&#x27;s candles</span><span class="zh" lang="zh">匹斯特的蜡烛</span> <span class="spell-lv">Lv 7</span></h3><ol><li><a href="#q-candles" class="qjump" data-q="candles"><span class="en">Kobold Candles</span><span class="zh" lang="zh">狗头人的蜡烛</span></a></li><li><a href="#q-shipment" class="qjump" data-q="shipment"><span class="en">Shipment to Stormwind</span><span class="zh" lang="zh">运往暴风城的货物</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span> <span class="spell-lv">Lv 7–8</span> <span class="qnew"><span class="en">New</span><span class="zh" lang="zh">新</span></span></h3><ol><li><a href="#q-netdis" class="qjump" data-q="netdis"><span class="en">A Net Disaster</span><span class="zh" lang="zh">渔网灾难</span></a></li><li><a href="#q-slimy" class="qjump" data-q="slimy"><span class="en">Slimy Menace</span><span class="zh" lang="zh">黏糊糊的威胁</span></a></li><li><a href="#q-manmurloc" class="qjump" data-q="manmurloc"><span class="en">A Man About a Murloc</span><span class="zh" lang="zh">鱼人的事</span></a></li><li><a href="#q-enticing" class="qjump" data-q="enticing"><span class="en">An Enticing Offer</span><span class="zh" lang="zh">诱人的提议</span></a></li><li><a href="#q-baited" class="qjump" data-q="baited"><span class="en">Baited for Success</span><span class="zh" lang="zh">诱饵制胜</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span> <span class="spell-lv">Lv 10</span></h3><ol><li><a href="#q-fishy" class="qjump" data-q="fishy"><span class="en">A Fishy Peril</span><span class="zh" lang="zh">鱼人的威胁</span></a></li><li><a href="#q-further" class="qjump" data-q="further"><span class="en">Further Concerns</span><span class="zh" lang="zh">更多的担忧</span></a></li><li><a href="#q-lostguards" class="qjump" data-q="lostguards"><span class="en">Find the Lost Guards</span><span class="zh" lang="zh">寻找失踪的卫兵</span></a></li><li><a href="#q-rolf" class="qjump" data-q="rolf"><span class="en">Discover Rolf&#x27;s Fate</span><span class="zh" lang="zh">发现罗尔夫的命运</span></a></li><li><a href="#q-tothomas" class="qjump" data-q="tothomas"><span class="en">Report to Thomas</span><span class="zh" lang="zh">向托马斯报告</span></a></li><li><a href="#q-thomasrep" class="qjump" data-q="thomasrep"><span class="en">Deliver Thomas&#x27; Report</span><span class="zh" lang="zh">递交托马斯的报告</span></a></li><li><a href="#q-armor" class="qjump" data-q="armor"><span class="en">Cloth and Leather Armor</span><span class="zh" lang="zh">布甲和皮甲</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Tower of Azora enchanters</span><span class="zh" lang="zh">阿祖拉之塔的附魔师</span> <span class="spell-lv">Lv 9–10</span> <span class="qnew"><span class="en">New</span><span class="zh" lang="zh">新</span></span></h3><ol><li><a href="#q-enchant" class="qjump" data-q="enchant"><span class="en">An Enchanting Lesson</span><span class="zh" lang="zh">附魔课</span></a></li><li><a href="#q-delicate1" class="qjump" data-q="delicate1"><span class="en">Delicate Instruments</span><span class="zh" lang="zh">精密仪器</span></a></li><li><a href="#q-delicate2" class="qjump" data-q="delicate2"><span class="en">Delicate Instruments (part 2)</span><span class="zh" lang="zh">精密仪器（第二部分）</span></a></li><li><a href="#q-supplies" class="qjump" data-q="supplies"><span class="en">Stolen Enchanting Supplies</span><span class="zh" lang="zh">被偷的附魔材料</span></a></li></ol></div>
+      <div class="qchain-row"><h3><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span> <span class="spell-lv">Lv 10</span></h3><ol><li><a href="#q-garrison" class="qjump" data-q="garrison"><span class="en">Westbrook Garrison Needs Help!</span><span class="zh" lang="zh">西泉要塞需要帮助！</span></a></li><li><a href="#q-armbands" class="qjump" data-q="armbands"><span class="en">Riverpaw Gnoll Bounty</span><span class="zh" lang="zh">河爪豺狼人赏金</span></a></li><li><a href="#q-collector" class="qjump" data-q="collector"><span class="en">The Collector</span><span class="zh" lang="zh">收集者</span></a></li><li><a href="#q-manhunt" class="qjump" data-q="manhunt"><span class="en">Manhunt</span><span class="zh" lang="zh">追捕</span></a></li></ol></div>
+    </div>
+  </section>
+
+  <section class="qarea" data-area-sec="north" aria-labelledby="qa-north">
+    <div class="sec-head"><h2 id="qa-north"><span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span></h2></div>
+    <div class="qlist">
+      <article class="qcard" id="q-threat" data-area="north" data-new="0" data-s="a threat within 内部的威胁 deputy willem 威廉姆副官 walk into the abbey and speak with marshal mcbride.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 1</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">A Threat Within</span><span class="zh" lang="zh">内部的威胁</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
+        <div class="way"><code class="coord">/way 48.2 42.9 A Threat Within</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 A Threat Within">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Walk into the abbey and speak with Marshal McBride.</span><span class="zh" lang="zh">走进修道院，和麦克布莱德元帅对话。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 5</span><span class="zh" lang="zh">任务链 · 第 1 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-cleanup" class="qjump" data-q="cleanup"><span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-cleanup" data-area="north" data-new="0" data-s="kobold camp cleanup 清理狗头人营地 marshal mcbride 麦克布莱德元帅 kill kobold vermin in the camps just north of the abbey.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 2</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
+        <div class="way"><code class="coord">/way 48.9 41.6 Kobold Camp Cleanup</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Kobold Camp Cleanup">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kill Kobold Vermin in the camps just north of the abbey.</span><span class="zh" lang="zh">在修道院北边的营地里消灭狗头人苦工。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Unlocks your class letter</span><span class="zh" lang="zh">解锁你的职业信件</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 5</span><span class="zh" lang="zh">任务链 · 第 2 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-threat" class="qjump" data-q="threat">← <span class="en">A Threat Within</span><span class="zh" lang="zh">内部的威胁</span></a><a href="#q-echo1" class="qjump" data-q="echo1"><span class="en">Investigate Echo Ridge</span><span class="zh" lang="zh">调查回音山</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-echo1" data-area="north" data-new="0" data-s="investigate echo ridge 调查回音山 marshal mcbride 麦克布莱德元帅 go to echo ridge mine (about 49, 37) and kill the kobold workers outside it.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 4</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Investigate Echo Ridge</span><span class="zh" lang="zh">调查回音山</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
+        <div class="way"><code class="coord">/way 48.9 41.6 Investigate Echo Ridge</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Investigate Echo Ridge">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Go to Echo Ridge Mine (about 49, 37) and kill the Kobold Workers outside it.</span><span class="zh" lang="zh">前往回音山矿洞（约 49, 37），消灭洞外的狗头人工人。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 5</span><span class="zh" lang="zh">任务链 · 第 3 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-cleanup" class="qjump" data-q="cleanup">← <span class="en">Kobold Camp Cleanup</span><span class="zh" lang="zh">清理狗头人营地</span></a><a href="#q-echo2" class="qjump" data-q="echo2"><span class="en">Skirmish at Echo Ridge</span><span class="zh" lang="zh">回音山之战</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-echo2" data-area="north" data-new="0" data-s="skirmish at echo ridge 回音山之战 marshal mcbride 麦克布莱德元帅 go inside echo ridge mine and kill kobold laborers.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Skirmish at Echo Ridge</span><span class="zh" lang="zh">回音山之战</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
+        <div class="way"><code class="coord">/way 48.9 41.6 Skirmish at Echo Ridge</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Skirmish at Echo Ridge">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Go inside Echo Ridge Mine and kill Kobold Laborers.</span><span class="zh" lang="zh">进入回音山矿洞，消灭狗头人劳工。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Outfitter Boots, Belt or Gloves</span><span class="zh" lang="zh">装备商的靴子、腰带或手套（三选一）</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 5</span><span class="zh" lang="zh">任务链 · 第 4 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-echo1" class="qjump" data-q="echo1">← <span class="en">Investigate Echo Ridge</span><span class="zh" lang="zh">调查回音山</span></a><a href="#q-report" class="qjump" data-q="report"><span class="en">Report to Goldshire</span><span class="zh" lang="zh">向闪金镇报到</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-report" data-area="north" data-new="0" data-s="report to goldshire 向闪金镇报到 marshal mcbride 麦克布莱德元帅 follow the road south and report to marshal dughan in goldshire.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Report to Goldshire</span><span class="zh" lang="zh">向闪金镇报到</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
+        <div class="way"><code class="coord">/way 48.9 41.6 Report to Goldshire</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Report to Goldshire">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Follow the road south and report to Marshal Dughan in Goldshire.</span><span class="zh" lang="zh">沿着大路往南走，到闪金镇向杜汉元帅报到。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Pikeman Shield</span><span class="zh" lang="zh">长枪兵盾牌</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 5 of 5</span><span class="zh" lang="zh">任务链 · 第 5 步，共 5 步</span></span> <b><span class="en">Northshire troubles</span><span class="zh" lang="zh">北郡的麻烦</span></b><div class="qnav"><a href="#q-echo2" class="qjump" data-q="echo2">← <span class="en">Skirmish at Echo Ridge</span><span class="zh" lang="zh">回音山之战</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-eagan" data-area="north" data-new="0" data-s="eagan peltskinner 伊根·皮匠 deputy willem 威廉姆副官 find eagan peltskinner behind the abbey.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 2</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Eagan Peltskinner</span><span class="zh" lang="zh">伊根·皮匠</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
+        <div class="way"><code class="coord">/way 48.2 42.9 Eagan Peltskinner</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 Eagan Peltskinner">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Find Eagan Peltskinner behind the abbey.</span><span class="zh" lang="zh">到修道院后面找到伊根·皮匠。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 2</span><span class="zh" lang="zh">任务链 · 第 1 步，共 2 步</span></span> <b><span class="en">Wolf meat for Eagan</span><span class="zh" lang="zh">给伊根的狼肉</span></b><div class="qnav"><a href="#q-wolves" class="qjump" data-q="wolves"><span class="en">Wolves Across the Border</span><span class="zh" lang="zh">越界的狼</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-wolves" data-area="north" data-new="0" data-s="wolves across the border 越界的狼 eagan peltskinner 伊根·皮匠 hunt the wolves around northshire for tough wolf meat and bring it back.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 3</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Wolves Across the Border</span><span class="zh" lang="zh">越界的狼</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Eagan Peltskinner</span><span class="zh" lang="zh">伊根·皮匠</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Hunt the wolves around Northshire for Tough Wolf Meat and bring it back.</span><span class="zh" lang="zh">猎杀北郡周围的狼，收集坚韧的狼肉带回来。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Soft Fur-lined Shoes or Wolfskin Bracers</span><span class="zh" lang="zh">软毛衬里鞋或狼皮护腕</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 2</span><span class="zh" lang="zh">任务链 · 第 2 步，共 2 步</span></span> <b><span class="en">Wolf meat for Eagan</span><span class="zh" lang="zh">给伊根的狼肉</span></b><div class="qnav"><a href="#q-eagan" class="qjump" data-q="eagan">← <span class="en">Eagan Peltskinner</span><span class="zh" lang="zh">伊根·皮匠</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-thieves" data-area="north" data-new="0" data-s="brotherhood of thieves 盗贼兄弟会 deputy willem 威廉姆副官 defeat defias thugs east of the abbey and collect their red burlap bandanas.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 4</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Brotherhood of Thieves</span><span class="zh" lang="zh">盗贼兄弟会</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
+        <div class="way"><code class="coord">/way 48.2 42.9 Brotherhood of Thieves</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 Brotherhood of Thieves">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Defeat Defias Thugs east of the abbey and collect their Red Burlap Bandanas.</span><span class="zh" lang="zh">击败修道院东边的迪菲亚暴徒，收集他们的红色粗麻头巾。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">A Militia weapon of your choice</span><span class="zh" lang="zh">一把民兵武器（可选）</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 2</span><span class="zh" lang="zh">任务链 · 第 1 步，共 2 步</span></span> <b><span class="en">Thieves in Northshire</span><span class="zh" lang="zh">北郡的盗贼</span></b><div class="qnav"><a href="#q-garrick" class="qjump" data-q="garrick"><span class="en">Bounty on Garrick Padfoot</span><span class="zh" lang="zh">悬赏加里克·帕德弗特</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-garrick" data-area="north" data-new="0" data-s="bounty on garrick padfoot 悬赏加里克·帕德弗特 deputy willem 威廉姆副官 garrick and a friend hide in a shack on the hillside (about 57, 48). bring back his head.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Bounty on Garrick Padfoot</span><span class="zh" lang="zh">悬赏加里克·帕德弗特</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
+        <div class="way"><code class="coord">/way 48.2 42.9 Bounty on Garrick Padfoot</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 Bounty on Garrick Padfoot">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Garrick and a friend hide in a shack on the hillside (about 57, 48). Bring back his head.</span><span class="zh" lang="zh">加里克和同伙躲在山坡上的小屋里（约 57, 48）。带回他的头。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Layered Tunic, Ensign Cloak or Tapered Pants</span><span class="zh" lang="zh">分层外衣、少尉斗篷或收腿裤（三选一）</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 2</span><span class="zh" lang="zh">任务链 · 第 2 步，共 2 步</span></span> <b><span class="en">Thieves in Northshire</span><span class="zh" lang="zh">北郡的盗贼</span></b><div class="qnav"><a href="#q-thieves" class="qjump" data-q="thieves">← <span class="en">Brotherhood of Thieves</span><span class="zh" lang="zh">盗贼兄弟会</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-milly" data-area="north" data-new="0" data-s="milly osworth 米莉·奥斯沃斯 deputy willem 威廉姆副官 find milly osworth by the abbey stables (about 50.7, 39.4).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 4</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Milly Osworth</span><span class="zh" lang="zh">米莉·奥斯沃斯</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Willem</span><span class="zh" lang="zh">威廉姆副官</span></p>
+        <div class="way"><code class="coord">/way 48.2 42.9 Milly Osworth</code><button type="button" class="copy-btn" data-copy="/way 48.2 42.9 Milly Osworth">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Find Milly Osworth by the abbey stables (about 50.7, 39.4).</span><span class="zh" lang="zh">在修道院马厩旁找到米莉·奥斯沃斯（约 50.7, 39.4）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 3</span><span class="zh" lang="zh">任务链 · 第 1 步，共 3 步</span></span> <b><span class="en">Milly&#x27;s vineyard</span><span class="zh" lang="zh">米莉的葡萄园</span></b><div class="qnav"><a href="#q-harvest" class="qjump" data-q="harvest"><span class="en">Milly&#x27;s Harvest</span><span class="zh" lang="zh">米莉的收成</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-harvest" data-area="north" data-new="0" data-s="milly&#x27;s harvest 米莉的收成 milly osworth 米莉·奥斯沃斯 thugs took over the vineyards (about 53.5, 50.0). grab the crates of grapes they are guarding.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 4</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Milly&#x27;s Harvest</span><span class="zh" lang="zh">米莉的收成</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Milly Osworth</span><span class="zh" lang="zh">米莉·奥斯沃斯</span></p>
+        <div class="way"><code class="coord">/way 50.7 39.4 Milly&#x27;s Harvest</code><button type="button" class="copy-btn" data-copy="/way 50.7 39.4 Milly&#x27;s Harvest">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Thugs took over the vineyards (about 53.5, 50.0). Grab the crates of grapes they are guarding.</span><span class="zh" lang="zh">暴徒占领了葡萄园（约 53.5, 50.0）。把他们守着的葡萄箱拿回来。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 3</span><span class="zh" lang="zh">任务链 · 第 2 步，共 3 步</span></span> <b><span class="en">Milly&#x27;s vineyard</span><span class="zh" lang="zh">米莉的葡萄园</span></b><div class="qnav"><a href="#q-milly" class="qjump" data-q="milly">← <span class="en">Milly Osworth</span><span class="zh" lang="zh">米莉·奥斯沃斯</span></a><a href="#q-manifest" class="qjump" data-q="manifest"><span class="en">Grape Manifest</span><span class="zh" lang="zh">葡萄清单</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-manifest" data-area="north" data-new="0" data-s="grape manifest 葡萄清单 milly osworth 米莉·奥斯沃斯 take the grape list up to brother neals at the top of the abbey bell tower.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 4</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Grape Manifest</span><span class="zh" lang="zh">葡萄清单</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Milly Osworth</span><span class="zh" lang="zh">米莉·奥斯沃斯</span></p>
+        <div class="way"><code class="coord">/way 50.7 39.4 Grape Manifest</code><button type="button" class="copy-btn" data-copy="/way 50.7 39.4 Grape Manifest">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Take the grape list up to Brother Neals at the top of the abbey bell tower.</span><span class="zh" lang="zh">把葡萄清单送给修道院钟楼顶上的尼尔斯修士。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Wine-stained Cloak or Latched Belt</span><span class="zh" lang="zh">酒渍斗篷或扣环腰带</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 3</span><span class="zh" lang="zh">任务链 · 第 3 步，共 3 步</span></span> <b><span class="en">Milly&#x27;s vineyard</span><span class="zh" lang="zh">米莉的葡萄园</span></b><div class="qnav"><a href="#q-harvest" class="qjump" data-q="harvest">← <span class="en">Milly&#x27;s Harvest</span><span class="zh" lang="zh">米莉的收成</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-rodents" data-area="north" data-new="1" data-s="rascally rodents 捣蛋的小老鼠 brother paxton 帕克斯顿修士 kobolds have stolen books from the abbey. get 8 stolen books back from them.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 3</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Rascally Rodents</span><span class="zh" lang="zh">捣蛋的小老鼠</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Brother Paxton</span><span class="zh" lang="zh">帕克斯顿修士</span></p>
+        <div class="way"><code class="coord">/way 49.6 40.4 Rascally Rodents</code><button type="button" class="copy-btn" data-copy="/way 49.6 40.4 Rascally Rodents">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kobolds have stolen books from the abbey. Get 8 Stolen Books back from them.</span><span class="zh" lang="zh">狗头人偷走了修道院的书。从它们身上夺回 8 本失窃的书。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 3</span><span class="zh" lang="zh">任务链 · 第 1 步，共 3 步</span></span> <b><span class="en">Paxton&#x27;s missing books</span><span class="zh" lang="zh">帕克斯顿丢失的书</span></b><div class="qnav"><a href="#q-inventory" class="qjump" data-q="inventory"><span class="en">Book Inventory</span><span class="zh" lang="zh">书籍清点</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-inventory" data-area="north" data-new="1" data-s="book inventory 书籍清点 brother paxton 帕克斯顿修士 speak with daniel in the abbey library.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 3</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Book Inventory</span><span class="zh" lang="zh">书籍清点</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Brother Paxton</span><span class="zh" lang="zh">帕克斯顿修士</span></p>
+        <div class="way"><code class="coord">/way 49.6 40.4 Book Inventory</code><button type="button" class="copy-btn" data-copy="/way 49.6 40.4 Book Inventory">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Speak with Daniel in the abbey library.</span><span class="zh" lang="zh">到修道院图书馆和丹尼尔对话。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 3</span><span class="zh" lang="zh">任务链 · 第 2 步，共 3 步</span></span> <b><span class="en">Paxton&#x27;s missing books</span><span class="zh" lang="zh">帕克斯顿丢失的书</span></b><div class="qnav"><a href="#q-rodents" class="qjump" data-q="rodents">← <span class="en">Rascally Rodents</span><span class="zh" lang="zh">捣蛋的小老鼠</span></a><a href="#q-nibbled" class="qjump" data-q="nibbled"><span class="en">Nibbled-On Book</span><span class="zh" lang="zh">被啃过的书</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-nibbled" data-area="north" data-new="1" data-s="nibbled-on book 被啃过的书 starts from a chewed book you loot 从拾取的被啃书本开始 loot a chewed-up book from a kobold, then return it to brother paxton.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 3</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Nibbled-On Book</span><span class="zh" lang="zh">被啃过的书</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Starts from a chewed book you loot</span><span class="zh" lang="zh">从拾取的被啃书本开始</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Loot a chewed-up book from a kobold, then return it to Brother Paxton.</span><span class="zh" lang="zh">从狗头人身上拾到一本被啃过的书，然后交还给帕克斯顿修士。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 3</span><span class="zh" lang="zh">任务链 · 第 3 步，共 3 步</span></span> <b><span class="en">Paxton&#x27;s missing books</span><span class="zh" lang="zh">帕克斯顿丢失的书</span></b><div class="qnav"><a href="#q-inventory" class="qjump" data-q="inventory">← <span class="en">Book Inventory</span><span class="zh" lang="zh">书籍清点</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-consult" data-area="north" data-new="1" data-s="mining consultant 采矿顾问 brother paxton 帕克斯顿修士 find kelsey fargo outside echo ridge mine.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Mining Consultant</span><span class="zh" lang="zh">采矿顾问</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Brother Paxton</span><span class="zh" lang="zh">帕克斯顿修士</span></p>
+        <div class="way"><code class="coord">/way 49.6 40.4 Mining Consultant</code><button type="button" class="copy-btn" data-copy="/way 49.6 40.4 Mining Consultant">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Find Kelsey Fargo outside Echo Ridge Mine.</span><span class="zh" lang="zh">在回音山矿洞外找到凯尔茜·法戈。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 4</span><span class="zh" lang="zh">任务链 · 第 1 步，共 4 步</span></span> <b><span class="en">The kobold mystery</span><span class="zh" lang="zh">狗头人之谜</span></b><div class="qnav"><a href="#q-picture" class="qjump" data-q="picture"><span class="en">The Big Picture</span><span class="zh" lang="zh">全局观</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-picture" data-area="north" data-new="1" data-s="the big picture 全局观 kelsey fargo 凯尔茜·法戈 get the picture books from shinyfinder narf in echo ridge mine (about 47.8, 31.6), clearing kobold laborers on the way, then bring them to marshal mcbride.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">The Big Picture</span><span class="zh" lang="zh">全局观</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Kelsey Fargo</span><span class="zh" lang="zh">凯尔茜·法戈</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Get the picture books from Shinyfinder Narf in Echo Ridge Mine (about 47.8, 31.6), clearing Kobold Laborers on the way, then bring them to Marshal McBride.</span><span class="zh" lang="zh">在回音山矿洞（约 47.8, 31.6）从寻宝者纳夫那里拿到图画书，沿途清掉狗头人劳工，再交给麦克布莱德元帅。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 4</span><span class="zh" lang="zh">任务链 · 第 2 步，共 4 步</span></span> <b><span class="en">The kobold mystery</span><span class="zh" lang="zh">狗头人之谜</span></b><div class="qnav"><a href="#q-consult" class="qjump" data-q="consult">← <span class="en">Mining Consultant</span><span class="zh" lang="zh">采矿顾问</span></a><a href="#q-follow" class="qjump" data-q="follow"><span class="en">Follow That Kobold!</span><span class="zh" lang="zh">跟上那个狗头人！</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-follow" data-area="north" data-new="1" data-s="follow that kobold! 跟上那个狗头人！ marshal mcbride 麦克布莱德元帅 speak with tordrin sternblade by the stable.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Follow That Kobold!</span><span class="zh" lang="zh">跟上那个狗头人！</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal McBride</span><span class="zh" lang="zh">麦克布莱德元帅</span></p>
+        <div class="way"><code class="coord">/way 48.9 41.6 Follow That Kobold!</code><button type="button" class="copy-btn" data-copy="/way 48.9 41.6 Follow That Kobold!">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Speak with Tordrin Sternblade by the stable.</span><span class="zh" lang="zh">到马厩旁和托德林·斯特恩布雷德对话。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 4</span><span class="zh" lang="zh">任务链 · 第 3 步，共 4 步</span></span> <b><span class="en">The kobold mystery</span><span class="zh" lang="zh">狗头人之谜</span></b><div class="qnav"><a href="#q-picture" class="qjump" data-q="picture">← <span class="en">The Big Picture</span><span class="zh" lang="zh">全局观</span></a><a href="#q-shhh" class="qjump" data-q="shhh"><span class="en">Shhh! We&#x27;re Hunting Kobolds</span><span class="zh" lang="zh">嘘！我们在猎狗头人</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-shhh" data-area="north" data-new="1" data-s="shhh! we&#x27;re hunting kobolds 嘘！我们在猎狗头人 tordrin sternblade 托德林·斯特恩布雷德 carry the kobold tracking kit down to marshal dughan in goldshire.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Shhh! We&#x27;re Hunting Kobolds</span><span class="zh" lang="zh">嘘！我们在猎狗头人</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Tordrin Sternblade</span><span class="zh" lang="zh">托德林·斯特恩布雷德</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Carry the Kobold Tracking Kit down to Marshal Dughan in Goldshire.</span><span class="zh" lang="zh">把狗头人追踪工具包送到闪金镇的杜汉元帅那里。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">The kobold mystery</span><span class="zh" lang="zh">狗头人之谜</span></b><div class="qnav"><a href="#q-follow" class="qjump" data-q="follow">← <span class="en">Follow That Kobold!</span><span class="zh" lang="zh">跟上那个狗头人！</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-rest" data-area="north" data-new="0" data-s="rest and relaxation 休息与放松 falkhaan isenstrider 法尔汉·艾森斯泰德 visit innkeeper farley at the lion&#x27;s pride inn in goldshire and set your hearthstone there.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 5</span> <span class="en">Northshire Valley</span><span class="zh" lang="zh">北郡山谷</span> </p><h3><span class="en">Rest and Relaxation</span><span class="zh" lang="zh">休息与放松</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Falkhaan Isenstrider</span><span class="zh" lang="zh">法尔汉·艾森斯泰德</span></p>
+        <div class="way"><code class="coord">/way 45.6 47.7 Rest and Relaxation</code><button type="button" class="copy-btn" data-copy="/way 45.6 47.7 Rest and Relaxation">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Visit Innkeeper Farley at the Lion&#x27;s Pride Inn in Goldshire and set your hearthstone there.</span><span class="zh" lang="zh">去闪金镇狮王之傲旅店找旅店老板法雷，把炉石绑定在那里。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience · hearthstone set</span><span class="zh" lang="zh">经验 · 绑定炉石</span></p>
+        
+      </article>
+    </div>
+  </section>
+  <section class="qarea" data-area-sec="gold" aria-labelledby="qa-gold">
+    <div class="sec-head"><h2 id="qa-gold"><span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span></h2></div>
+    <div class="qlist">
+      <article class="qcard" id="q-fargo" data-area="gold" data-new="0" data-s="the fargodeep mine 法戈第矿洞 marshal dughan 杜汉元帅 scout fargodeep mine, south of goldshire, and report back.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">The Fargodeep Mine</span><span class="zh" lang="zh">法戈第矿洞</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 The Fargodeep Mine</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 The Fargodeep Mine">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Scout Fargodeep Mine, south of Goldshire, and report back.</span><span class="zh" lang="zh">侦察闪金镇南边的法戈第矿洞，然后回来报告。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 2</span><span class="zh" lang="zh">任务链 · 第 1 步，共 2 步</span></span> <b><span class="en">Dughan&#x27;s mines</span><span class="zh" lang="zh">杜汉的矿洞</span></b><div class="qnav"><a href="#q-jasper" class="qjump" data-q="jasper"><span class="en">The Jasperlode Mine</span><span class="zh" lang="zh">碧玉矿洞</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-jasper" data-area="gold" data-new="0" data-s="the jasperlode mine 碧玉矿洞 marshal dughan 杜汉元帅 scout jasperlode mine, north of the tower of azora, and report back.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">The Jasperlode Mine</span><span class="zh" lang="zh">碧玉矿洞</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 The Jasperlode Mine</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 The Jasperlode Mine">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Scout Jasperlode Mine, north of the Tower of Azora, and report back.</span><span class="zh" lang="zh">侦察阿祖拉之塔北边的碧玉矿洞，然后回来报告。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 2</span><span class="zh" lang="zh">任务链 · 第 2 步，共 2 步</span></span> <b><span class="en">Dughan&#x27;s mines</span><span class="zh" lang="zh">杜汉的矿洞</span></b><div class="qnav"><a href="#q-fargo" class="qjump" data-q="fargo">← <span class="en">The Fargodeep Mine</span><span class="zh" lang="zh">法戈第矿洞</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-bookret" data-area="gold" data-new="1" data-s="book return 还书 marshal dughan 杜汉元帅 group quest: find 6 lost books and the book fun with elementals inside fargodeep mine.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Book Return</span><span class="zh" lang="zh">还书</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 Book Return</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 Book Return">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Group quest: find 6 Lost Books and the book Fun with Elementals inside Fargodeep Mine.</span><span class="zh" lang="zh">组队任务：在法戈第矿洞里找到 6 本丢失的书和《元素的乐趣》。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-candles" data-area="gold" data-new="0" data-s="kobold candles 狗头人的蜡烛 william pestle 威廉·匹斯特 collect large candles from the kobolds in the mines and forests nearby.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Kobold Candles</span><span class="zh" lang="zh">狗头人的蜡烛</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">William Pestle</span><span class="zh" lang="zh">威廉·匹斯特</span></p>
+        <div class="way"><code class="coord">/way 43.3 65.7 Kobold Candles</code><button type="button" class="copy-btn" data-copy="/way 43.3 65.7 Kobold Candles">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Large Candles from the kobolds in the mines and forests nearby.</span><span class="zh" lang="zh">从附近矿洞和树林里的狗头人身上收集大蜡烛。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 2</span><span class="zh" lang="zh">任务链 · 第 1 步，共 2 步</span></span> <b><span class="en">Pestle&#x27;s candles</span><span class="zh" lang="zh">匹斯特的蜡烛</span></b><div class="qnav"><a href="#q-shipment" class="qjump" data-q="shipment"><span class="en">Shipment to Stormwind</span><span class="zh" lang="zh">运往暴风城的货物</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-shipment" data-area="gold" data-new="0" data-s="shipment to stormwind 运往暴风城的货物 william pestle 威廉·匹斯特 deliver william&#x27;s shipment to his brother in stormwind.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Shipment to Stormwind</span><span class="zh" lang="zh">运往暴风城的货物</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">William Pestle</span><span class="zh" lang="zh">威廉·匹斯特</span></p>
+        <div class="way"><code class="coord">/way 43.3 65.7 Shipment to Stormwind</code><button type="button" class="copy-btn" data-copy="/way 43.3 65.7 Shipment to Stormwind">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Deliver William&#x27;s shipment to his brother in Stormwind.</span><span class="zh" lang="zh">把威廉的货物送给他在暴风城的兄弟。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 2</span><span class="zh" lang="zh">任务链 · 第 2 步，共 2 步</span></span> <b><span class="en">Pestle&#x27;s candles</span><span class="zh" lang="zh">匹斯特的蜡烛</span></b><div class="qnav"><a href="#q-candles" class="qjump" data-q="candles">← <span class="en">Kobold Candles</span><span class="zh" lang="zh">狗头人的蜡烛</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-golddust" data-area="gold" data-new="0" data-s="gold dust exchange 金粉交易 remy &quot;two times&quot; &quot;两次&quot;雷米 collect gold dust from kobolds for remy.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 8</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Gold Dust Exchange</span><span class="zh" lang="zh">金粉交易</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Remy &quot;Two Times&quot;</span><span class="zh" lang="zh">&quot;两次&quot;雷米</span></p>
+        <div class="way"><code class="coord">/way 42.1 67.3 Gold Dust Exchange</code><button type="button" class="copy-btn" data-copy="/way 42.1 67.3 Gold Dust Exchange">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Gold Dust from kobolds for Remy.</span><span class="zh" lang="zh">从狗头人身上收集金粉交给雷米。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-necklace" data-area="gold" data-new="0" data-s="lost necklace 丢失的项链 &quot;auntie&quot; bernice stonefield &quot;婶婶&quot;伯妮丝·石田 bernice lost her necklace. ask billy maclure at the maclure vineyards about it.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Lost Necklace</span><span class="zh" lang="zh">丢失的项链</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">&quot;Auntie&quot; Bernice Stonefield</span><span class="zh" lang="zh">&quot;婶婶&quot;伯妮丝·石田</span></p>
+        <div class="way"><code class="coord">/way 34.5 84.3 Lost Necklace</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Lost Necklace">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Bernice lost her necklace. Ask Billy Maclure at the Maclure Vineyards about it.</span><span class="zh" lang="zh">伯妮丝丢了项链。去麦克劳葡萄园问问比利·麦克劳。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 4</span><span class="zh" lang="zh">任务链 · 第 1 步，共 4 步</span></span> <b><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span></b><div class="qnav"><a href="#q-pie" class="qjump" data-q="pie"><span class="en">Pie for Billy</span><span class="zh" lang="zh">给比利的馅饼</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-pie" data-area="gold" data-new="0" data-s="pie for billy 给比利的馅饼 &quot;auntie&quot; bernice stonefield &quot;婶婶&quot;伯妮丝·石田 bring bernice 4 chunks of boar meat from stonetusk boars (around 42, 69.5) so she can bake a pie.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Pie for Billy</span><span class="zh" lang="zh">给比利的馅饼</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">&quot;Auntie&quot; Bernice Stonefield</span><span class="zh" lang="zh">&quot;婶婶&quot;伯妮丝·石田</span></p>
+        <div class="way"><code class="coord">/way 34.5 84.3 Pie for Billy</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Pie for Billy">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Bring Bernice 4 Chunks of Boar Meat from Stonetusk Boars (around 42, 69.5) so she can bake a pie.</span><span class="zh" lang="zh">从石牙野猪身上（约 42, 69.5）带回 4 块野猪肉，让伯妮丝烤馅饼。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 4</span><span class="zh" lang="zh">任务链 · 第 2 步，共 4 步</span></span> <b><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span></b><div class="qnav"><a href="#q-necklace" class="qjump" data-q="necklace">← <span class="en">Lost Necklace</span><span class="zh" lang="zh">丢失的项链</span></a><a href="#q-backbilly" class="qjump" data-q="backbilly"><span class="en">Back to Billy</span><span class="zh" lang="zh">回到比利那里</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-backbilly" data-area="gold" data-new="0" data-s="back to billy 回到比利那里 &quot;auntie&quot; bernice stonefield &quot;婶婶&quot;伯妮丝·石田 take the warm pie to billy maclure.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Back to Billy</span><span class="zh" lang="zh">回到比利那里</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">&quot;Auntie&quot; Bernice Stonefield</span><span class="zh" lang="zh">&quot;婶婶&quot;伯妮丝·石田</span></p>
+        <div class="way"><code class="coord">/way 34.5 84.3 Back to Billy</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Back to Billy">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Take the warm pie to Billy Maclure.</span><span class="zh" lang="zh">把热乎乎的馅饼送给比利·麦克劳。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 4</span><span class="zh" lang="zh">任务链 · 第 3 步，共 4 步</span></span> <b><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span></b><div class="qnav"><a href="#q-pie" class="qjump" data-q="pie">← <span class="en">Pie for Billy</span><span class="zh" lang="zh">给比利的馅饼</span></a><a href="#q-goldtooth" class="qjump" data-q="goldtooth"><span class="en">Goldtooth</span><span class="zh" lang="zh">金牙</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-goldtooth" data-area="gold" data-new="0" data-s="goldtooth 金牙 billy maclure 比利·麦克劳 a kobold called goldtooth has the necklace. find him in fargodeep mine (about 41.7, 78.0) and bring bernice&#x27;s necklace home.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Goldtooth</span><span class="zh" lang="zh">金牙</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Billy Maclure</span><span class="zh" lang="zh">比利·麦克劳</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">A kobold called Goldtooth has the necklace. Find him in Fargodeep Mine (about 41.7, 78.0) and bring Bernice&#x27;s Necklace home.</span><span class="zh" lang="zh">一个叫金牙的狗头人拿走了项链。到法戈第矿洞（约 41.7, 78.0）找到他，把伯妮丝的项链带回来。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">The lost necklace</span><span class="zh" lang="zh">丢失的项链</span></b><div class="qnav"><a href="#q-backbilly" class="qjump" data-q="backbilly">← <span class="en">Back to Billy</span><span class="zh" lang="zh">回到比利那里</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-lovers" data-area="gold" data-new="0" data-s="young lovers 年轻的恋人 maybell maclure 梅贝尔·麦克劳 carry maybell&#x27;s secret letter to tommy joe stonefield (about 29.8, 86.0).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Young Lovers</span><span class="zh" lang="zh">年轻的恋人</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Maybell Maclure</span><span class="zh" lang="zh">梅贝尔·麦克劳</span></p>
+        <div class="way"><code class="coord">/way 43.2 89.6 Young Lovers</code><button type="button" class="copy-btn" data-copy="/way 43.2 89.6 Young Lovers">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Carry Maybell&#x27;s secret letter to Tommy Joe Stonefield (about 29.8, 86.0).</span><span class="zh" lang="zh">把梅贝尔的秘密信件送给汤米·乔·石田（约 29.8, 86.0）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 5</span><span class="zh" lang="zh">任务链 · 第 1 步，共 5 步</span></span> <b><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span></b><div class="qnav"><a href="#q-gramma" class="qjump" data-q="gramma"><span class="en">Speak with Gramma</span><span class="zh" lang="zh">和奶奶谈谈</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-gramma" data-area="gold" data-new="0" data-s="speak with gramma 和奶奶谈谈 tommy joe stonefield 汤米·乔·石田 talk to gramma stonefield inside the farmhouse.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Speak with Gramma</span><span class="zh" lang="zh">和奶奶谈谈</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Tommy Joe Stonefield</span><span class="zh" lang="zh">汤米·乔·石田</span></p>
+        <div class="way"><code class="coord">/way 29.8 86 Speak with Gramma</code><button type="button" class="copy-btn" data-copy="/way 29.8 86 Speak with Gramma">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Talk to Gramma Stonefield inside the farmhouse.</span><span class="zh" lang="zh">到农舍里和石田奶奶说话。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 5</span><span class="zh" lang="zh">任务链 · 第 2 步，共 5 步</span></span> <b><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span></b><div class="qnav"><a href="#q-lovers" class="qjump" data-q="lovers">← <span class="en">Young Lovers</span><span class="zh" lang="zh">年轻的恋人</span></a><a href="#q-notewill" class="qjump" data-q="notewill"><span class="en">Note to William</span><span class="zh" lang="zh">给威廉的便条</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-notewill" data-area="gold" data-new="0" data-s="note to william 给威廉的便条 gramma stonefield 石田奶奶 take gramma&#x27;s note to william pestle in goldshire.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 6</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Note to William</span><span class="zh" lang="zh">给威廉的便条</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Gramma Stonefield</span><span class="zh" lang="zh">石田奶奶</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Take Gramma&#x27;s note to William Pestle in Goldshire.</span><span class="zh" lang="zh">把奶奶的便条送给闪金镇的威廉·匹斯特。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 5</span><span class="zh" lang="zh">任务链 · 第 3 步，共 5 步</span></span> <b><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span></b><div class="qnav"><a href="#q-gramma" class="qjump" data-q="gramma">← <span class="en">Speak with Gramma</span><span class="zh" lang="zh">和奶奶谈谈</span></a><a href="#q-kelp" class="qjump" data-q="kelp"><span class="en">Collecting Kelp</span><span class="zh" lang="zh">收集海藻</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-kelp" data-area="gold" data-new="0" data-s="collecting kelp 收集海藻 william pestle 威廉·匹斯特 collect crystal kelp fronds from the murlocs at crystal lake.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Collecting Kelp</span><span class="zh" lang="zh">收集海藻</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">William Pestle</span><span class="zh" lang="zh">威廉·匹斯特</span></p>
+        <div class="way"><code class="coord">/way 43.3 65.7 Collecting Kelp</code><button type="button" class="copy-btn" data-copy="/way 43.3 65.7 Collecting Kelp">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Crystal Kelp Fronds from the murlocs at Crystal Lake.</span><span class="zh" lang="zh">从水晶湖的鱼人身上收集水晶海藻。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 5</span><span class="zh" lang="zh">任务链 · 第 4 步，共 5 步</span></span> <b><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span></b><div class="qnav"><a href="#q-notewill" class="qjump" data-q="notewill">← <span class="en">Note to William</span><span class="zh" lang="zh">给威廉的便条</span></a><a href="#q-escape" class="qjump" data-q="escape"><span class="en">The Escape</span><span class="zh" lang="zh">逃离</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-escape" data-area="gold" data-new="0" data-s="the escape 逃离 william pestle 威廉·匹斯特 bring the finished potion to maybell so the young lovers can be together.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">The Escape</span><span class="zh" lang="zh">逃离</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">William Pestle</span><span class="zh" lang="zh">威廉·匹斯特</span></p>
+        <div class="way"><code class="coord">/way 43.3 65.7 The Escape</code><button type="button" class="copy-btn" data-copy="/way 43.3 65.7 The Escape">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Bring the finished potion to Maybell so the young lovers can be together.</span><span class="zh" lang="zh">把做好的药水送给梅贝尔，让这对年轻恋人在一起。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 5 of 5</span><span class="zh" lang="zh">任务链 · 第 5 步，共 5 步</span></span> <b><span class="en">Young lovers</span><span class="zh" lang="zh">年轻的恋人</span></b><div class="qnav"><a href="#q-kelp" class="qjump" data-q="kelp">← <span class="en">Collecting Kelp</span><span class="zh" lang="zh">收集海藻</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-netdis" data-area="gold" data-new="1" data-s="a net disaster 渔网灾难 jason mathers 杰森·马瑟斯 check jason&#x27;s fishing traps in crystal lake.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">A Net Disaster</span><span class="zh" lang="zh">渔网灾难</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Jason Mathers</span><span class="zh" lang="zh">杰森·马瑟斯</span></p>
+        <div class="way"><code class="coord">/way 47.5 62.2 A Net Disaster</code><button type="button" class="copy-btn" data-copy="/way 47.5 62.2 A Net Disaster">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Check Jason&#x27;s fishing traps in Crystal Lake.</span><span class="zh" lang="zh">检查杰森在水晶湖里的捕鱼陷阱。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 5</span><span class="zh" lang="zh">任务链 · 第 1 步，共 5 步</span></span> <b><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span></b><div class="qnav"><a href="#q-slimy" class="qjump" data-q="slimy"><span class="en">Slimy Menace</span><span class="zh" lang="zh">黏糊糊的威胁</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-slimy" data-area="gold" data-new="1" data-s="slimy menace 黏糊糊的威胁 jason mathers 杰森·马瑟斯 kill 7 murlocs and 4 murloc streamrunners at crystal lake.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Slimy Menace</span><span class="zh" lang="zh">黏糊糊的威胁</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Jason Mathers</span><span class="zh" lang="zh">杰森·马瑟斯</span></p>
+        <div class="way"><code class="coord">/way 47.5 62.2 Slimy Menace</code><button type="button" class="copy-btn" data-copy="/way 47.5 62.2 Slimy Menace">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kill 7 Murlocs and 4 Murloc Streamrunners at Crystal Lake.</span><span class="zh" lang="zh">在水晶湖消灭 7 个鱼人和 4 个鱼人奔流者。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 5</span><span class="zh" lang="zh">任务链 · 第 2 步，共 5 步</span></span> <b><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span></b><div class="qnav"><a href="#q-netdis" class="qjump" data-q="netdis">← <span class="en">A Net Disaster</span><span class="zh" lang="zh">渔网灾难</span></a><a href="#q-manmurloc" class="qjump" data-q="manmurloc"><span class="en">A Man About a Murloc</span><span class="zh" lang="zh">鱼人的事</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-manmurloc" data-area="gold" data-new="1" data-s="a man about a murloc 鱼人的事 jason mathers 杰森·马瑟斯 ask remy &quot;two times&quot; in goldshire for help.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 8</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">A Man About a Murloc</span><span class="zh" lang="zh">鱼人的事</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Jason Mathers</span><span class="zh" lang="zh">杰森·马瑟斯</span></p>
+        <div class="way"><code class="coord">/way 47.5 62.2 A Man About a Murloc</code><button type="button" class="copy-btn" data-copy="/way 47.5 62.2 A Man About a Murloc">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Ask Remy &quot;Two Times&quot; in Goldshire for help.</span><span class="zh" lang="zh">去闪金镇找&quot;两次&quot;雷米帮忙。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 5</span><span class="zh" lang="zh">任务链 · 第 3 步，共 5 步</span></span> <b><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span></b><div class="qnav"><a href="#q-slimy" class="qjump" data-q="slimy">← <span class="en">Slimy Menace</span><span class="zh" lang="zh">黏糊糊的威胁</span></a><a href="#q-enticing" class="qjump" data-q="enticing"><span class="en">An Enticing Offer</span><span class="zh" lang="zh">诱人的提议</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-enticing" data-area="gold" data-new="1" data-s="an enticing offer 诱人的提议 remy &quot;two times&quot; &quot;两次&quot;雷米 collect 6 vials of animal blood (stonetusk boars south of goldshire drop them best) and 18 duskweed petals from the purple flowers on the farms.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 8</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">An Enticing Offer</span><span class="zh" lang="zh">诱人的提议</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Remy &quot;Two Times&quot;</span><span class="zh" lang="zh">&quot;两次&quot;雷米</span></p>
+        <div class="way"><code class="coord">/way 42.1 67.3 An Enticing Offer</code><button type="button" class="copy-btn" data-copy="/way 42.1 67.3 An Enticing Offer">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect 6 Vials of Animal Blood (Stonetusk Boars south of Goldshire drop them best) and 18 Duskweed Petals from the purple flowers on the farms.</span><span class="zh" lang="zh">收集 6 瓶动物之血（闪金镇南边的石牙野猪最容易掉）和 18 片暮草花瓣（农场上的紫色小花）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 5</span><span class="zh" lang="zh">任务链 · 第 4 步，共 5 步</span></span> <b><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span></b><div class="qnav"><a href="#q-manmurloc" class="qjump" data-q="manmurloc">← <span class="en">A Man About a Murloc</span><span class="zh" lang="zh">鱼人的事</span></a><a href="#q-baited" class="qjump" data-q="baited"><span class="en">Baited for Success</span><span class="zh" lang="zh">诱饵制胜</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-baited" data-area="gold" data-new="1" data-s="baited for success 诱饵制胜 remy &quot;two times&quot; &quot;两次&quot;雷米 deliver the finished bait to jason mathers.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 8</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Baited for Success</span><span class="zh" lang="zh">诱饵制胜</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Remy &quot;Two Times&quot;</span><span class="zh" lang="zh">&quot;两次&quot;雷米</span></p>
+        <div class="way"><code class="coord">/way 42.1 67.3 Baited for Success</code><button type="button" class="copy-btn" data-copy="/way 42.1 67.3 Baited for Success">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Deliver the finished bait to Jason Mathers.</span><span class="zh" lang="zh">把做好的鱼饵送给杰森·马瑟斯。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 5 of 5</span><span class="zh" lang="zh">任务链 · 第 5 步，共 5 步</span></span> <b><span class="en">Jason&#x27;s murloc trouble</span><span class="zh" lang="zh">杰森的鱼人麻烦</span></b><div class="qnav"><a href="#q-enticing" class="qjump" data-q="enticing">← <span class="en">An Enticing Offer</span><span class="zh" lang="zh">诱人的提议</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-baubles" data-area="gold" data-new="1" data-s="bottles and baubles 瓶瓶罐罐 lee brown 李·布朗 collect 6 pieces of shiny junk around the lake shore.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 7</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Bottles and Baubles</span><span class="zh" lang="zh">瓶瓶罐罐</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Lee Brown</span><span class="zh" lang="zh">李·布朗</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect 6 pieces of shiny junk around the lake shore.</span><span class="zh" lang="zh">在湖边收集 6 件亮闪闪的小玩意。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-pelts" data-area="gold" data-new="1" data-s="rough wolf pelts 粗糙的狼皮 helene peltskinner 海伦·皮匠 collect 7 wolf pelts from the wolves in the forest.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 8</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Rough Wolf Pelts</span><span class="zh" lang="zh">粗糙的狼皮</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Helene Peltskinner</span><span class="zh" lang="zh">海伦·皮匠</span></p>
+        <div class="way"><code class="coord">/way 46.2 62.2 Rough Wolf Pelts</code><button type="button" class="copy-btn" data-copy="/way 46.2 62.2 Rough Wolf Pelts">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect 7 wolf pelts from the wolves in the forest.</span><span class="zh" lang="zh">从树林里的狼身上收集 7 张狼皮。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-princess" data-area="gold" data-new="0" data-s="princess must die! 公主必须死！ ma stonefield 石田大妈 kill princess, the prize pig of the brackwell pumpkin patch (about 69.7, 79.2), and bring back her brass collar. clear the farm first; her guard pigs join in.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Princess Must Die!</span><span class="zh" lang="zh">公主必须死！</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Ma Stonefield</span><span class="zh" lang="zh">石田大妈</span></p>
+        <div class="way"><code class="coord">/way 34.5 84.3 Princess Must Die!</code><button type="button" class="copy-btn" data-copy="/way 34.5 84.3 Princess Must Die!">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kill Princess, the prize pig of the Brackwell Pumpkin Patch (about 69.7, 79.2), and bring back her Brass Collar. Clear the farm first; her guard pigs join in.</span><span class="zh" lang="zh">消灭布拉克威尔南瓜田（约 69.7, 79.2）的猪王公主，带回她的黄铜项圈。先清理农场，她的护卫猪会一起冲上来。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Brass-studded Bracers, Weather-worn Boots or Farmer&#x27;s Boots</span><span class="zh" lang="zh">黄铜饰钉护腕、风化的靴子或农夫靴</span></p>
+        
+      </article>
+      <article class="qcard" id="q-fishy" data-area="gold" data-new="0" data-s="a fishy peril 鱼人的威胁 remy &quot;two times&quot; &quot;两次&quot;雷米 take remy&#x27;s worrying news to marshal dughan.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">A Fishy Peril</span><span class="zh" lang="zh">鱼人的威胁</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Remy &quot;Two Times&quot;</span><span class="zh" lang="zh">&quot;两次&quot;雷米</span></p>
+        <div class="way"><code class="coord">/way 42.1 67.3 A Fishy Peril</code><button type="button" class="copy-btn" data-copy="/way 42.1 67.3 A Fishy Peril">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Take Remy&#x27;s worrying news to Marshal Dughan.</span><span class="zh" lang="zh">把雷米带来的坏消息告诉杜汉元帅。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 7</span><span class="zh" lang="zh">任务链 · 第 1 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-further" class="qjump" data-q="further"><span class="en">Further Concerns</span><span class="zh" lang="zh">更多的担忧</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-further" data-area="gold" data-new="0" data-s="further concerns 更多的担忧 marshal dughan 杜汉元帅 ride east to guard thomas at the bridge near eastvale (about 74.0, 72.2).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Further Concerns</span><span class="zh" lang="zh">更多的担忧</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 Further Concerns</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 Further Concerns">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Ride east to Guard Thomas at the bridge near Eastvale (about 74.0, 72.2).</span><span class="zh" lang="zh">往东去东谷附近的桥头找卫兵托马斯（约 74.0, 72.2）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 7</span><span class="zh" lang="zh">任务链 · 第 2 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-fishy" class="qjump" data-q="fishy">← <span class="en">A Fishy Peril</span><span class="zh" lang="zh">鱼人的威胁</span></a><a href="#q-lostguards" class="qjump" data-q="lostguards"><span class="en">Find the Lost Guards</span><span class="zh" lang="zh">寻找失踪的卫兵</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-armor" data-area="gold" data-new="0" data-s="cloth and leather armor 布甲和皮甲 marshal dughan 杜汉元帅 a delivery run for dughan after the murloc report. follow the quest log to the turn-in.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Goldshire &amp; southern farms</span><span class="zh" lang="zh">闪金镇与南部农场</span> </p><h3><span class="en">Cloth and Leather Armor</span><span class="zh" lang="zh">布甲和皮甲</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 Cloth and Leather Armor</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 Cloth and Leather Armor">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">A delivery run for Dughan after the murloc report. Follow the quest log to the turn-in.</span><span class="zh" lang="zh">鱼人报告之后杜汉元帅的送货任务。按任务日志去交任务。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 7 of 7</span><span class="zh" lang="zh">任务链 · 第 7 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-thomasrep" class="qjump" data-q="thomasrep">← <span class="en">Deliver Thomas&#x27; Report</span><span class="zh" lang="zh">递交托马斯的报告</span></a></div></div>
+      </article>
+    </div>
+  </section>
+  <section class="qarea" data-area-sec="east" aria-labelledby="qa-east">
+    <div class="sec-head"><h2 id="qa-east"><span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span></h2></div>
+    <div class="qlist">
+      <article class="qcard" id="q-lostguards" data-area="east" data-new="0" data-s="find the lost guards 寻找失踪的卫兵 guard thomas 卫兵托马斯 search north along the river for the missing guards. you&#x27;ll find a half-eaten body (about 72.7, 60.3).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Find the Lost Guards</span><span class="zh" lang="zh">寻找失踪的卫兵</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Guard Thomas</span><span class="zh" lang="zh">卫兵托马斯</span></p>
+        <div class="way"><code class="coord">/way 74 72.2 Find the Lost Guards</code><button type="button" class="copy-btn" data-copy="/way 74 72.2 Find the Lost Guards">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Search north along the river for the missing guards. You&#x27;ll find a half-eaten body (about 72.7, 60.3).</span><span class="zh" lang="zh">沿河往北寻找失踪的卫兵。你会发现一具被吃掉一半的尸体（约 72.7, 60.3）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 7</span><span class="zh" lang="zh">任务链 · 第 3 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-further" class="qjump" data-q="further">← <span class="en">Further Concerns</span><span class="zh" lang="zh">更多的担忧</span></a><a href="#q-rolf" class="qjump" data-q="rolf"><span class="en">Discover Rolf&#x27;s Fate</span><span class="zh" lang="zh">发现罗尔夫的命运</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-rolf" data-area="east" data-new="0" data-s="discover rolf&#x27;s fate 发现罗尔夫的命运 a half-eaten body 被吃掉一半的尸体 keep following the river to find rolf&#x27;s corpse (about 79.8, 55.5), guarded by murlocs.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Discover Rolf&#x27;s Fate</span><span class="zh" lang="zh">发现罗尔夫的命运</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">A half-eaten body</span><span class="zh" lang="zh">被吃掉一半的尸体</span></p>
+        <div class="way"><code class="coord">/way 72.7 60.3 Discover Rolf&#x27;s Fate</code><button type="button" class="copy-btn" data-copy="/way 72.7 60.3 Discover Rolf&#x27;s Fate">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Keep following the river to find Rolf&#x27;s corpse (about 79.8, 55.5), guarded by murlocs.</span><span class="zh" lang="zh">继续沿河走，找到罗尔夫的尸体（约 79.8, 55.5），周围有鱼人看守。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 7</span><span class="zh" lang="zh">任务链 · 第 4 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-lostguards" class="qjump" data-q="lostguards">← <span class="en">Find the Lost Guards</span><span class="zh" lang="zh">寻找失踪的卫兵</span></a><a href="#q-tothomas" class="qjump" data-q="tothomas"><span class="en">Report to Thomas</span><span class="zh" lang="zh">向托马斯报告</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-tothomas" data-area="east" data-new="0" data-s="report to thomas 向托马斯报告 rolf&#x27;s corpse 罗尔夫的尸体 return to guard thomas with the sad news.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Report to Thomas</span><span class="zh" lang="zh">向托马斯报告</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Rolf&#x27;s corpse</span><span class="zh" lang="zh">罗尔夫的尸体</span></p>
+        <div class="way"><code class="coord">/way 79.8 55.5 Report to Thomas</code><button type="button" class="copy-btn" data-copy="/way 79.8 55.5 Report to Thomas">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Return to Guard Thomas with the sad news.</span><span class="zh" lang="zh">把这个不幸的消息带回给卫兵托马斯。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 5 of 7</span><span class="zh" lang="zh">任务链 · 第 5 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-rolf" class="qjump" data-q="rolf">← <span class="en">Discover Rolf&#x27;s Fate</span><span class="zh" lang="zh">发现罗尔夫的命运</span></a><a href="#q-thomasrep" class="qjump" data-q="thomasrep"><span class="en">Deliver Thomas&#x27; Report</span><span class="zh" lang="zh">递交托马斯的报告</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-thomasrep" data-area="east" data-new="0" data-s="deliver thomas&#x27; report 递交托马斯的报告 guard thomas 卫兵托马斯 carry thomas&#x27; report back to marshal dughan in goldshire.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Deliver Thomas&#x27; Report</span><span class="zh" lang="zh">递交托马斯的报告</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Guard Thomas</span><span class="zh" lang="zh">卫兵托马斯</span></p>
+        <div class="way"><code class="coord">/way 74 72.2 Deliver Thomas&#x27; Report</code><button type="button" class="copy-btn" data-copy="/way 74 72.2 Deliver Thomas&#x27; Report">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Carry Thomas&#x27; report back to Marshal Dughan in Goldshire.</span><span class="zh" lang="zh">把托马斯的报告送回闪金镇的杜汉元帅。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 6 of 7</span><span class="zh" lang="zh">任务链 · 第 6 步，共 7 步</span></span> <b><span class="en">Rolf and the murlocs</span><span class="zh" lang="zh">罗尔夫与鱼人</span></b><div class="qnav"><a href="#q-tothomas" class="qjump" data-q="tothomas">← <span class="en">Report to Thomas</span><span class="zh" lang="zh">向托马斯报告</span></a><a href="#q-armor" class="qjump" data-q="armor"><span class="en">Cloth and Leather Armor</span><span class="zh" lang="zh">布甲和皮甲</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-murlocs" data-area="east" data-new="0" data-s="bounty on murlocs 悬赏鱼人 guard thomas 卫兵托马斯 collect torn murloc fins from the murlocs along the eastern river.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Bounty on Murlocs</span><span class="zh" lang="zh">悬赏鱼人</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Guard Thomas</span><span class="zh" lang="zh">卫兵托马斯</span></p>
+        <div class="way"><code class="coord">/way 74 72.2 Bounty on Murlocs</code><button type="button" class="copy-btn" data-copy="/way 74 72.2 Bounty on Murlocs">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Torn Murloc Fins from the murlocs along the eastern river.</span><span class="zh" lang="zh">从东边河岸的鱼人身上收集破损的鱼人鳍。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-frontier" data-area="east" data-new="0" data-s="protect the frontier 保卫边境 guard thomas 卫兵托马斯 thin out the prowlers and young forest bears roaming near eastvale.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Protect the Frontier</span><span class="zh" lang="zh">保卫边境</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Guard Thomas</span><span class="zh" lang="zh">卫兵托马斯</span></p>
+        <div class="way"><code class="coord">/way 74 72.2 Protect the Frontier</code><button type="button" class="copy-btn" data-copy="/way 74 72.2 Protect the Frontier">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Thin out the Prowlers and Young Forest Bears roaming near Eastvale.</span><span class="zh" lang="zh">清理东谷附近游荡的潜行狼和小森林熊。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-linen" data-area="east" data-new="0" data-s="red linen goods 红色亚麻货物 sara timberlain 萨拉·林木 collect red linen bandanas from the defias bandits west of goldshire (about 30.0, 57.5).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">Red Linen Goods</span><span class="zh" lang="zh">红色亚麻货物</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Sara Timberlain</span><span class="zh" lang="zh">萨拉·林木</span></p>
+        <div class="way"><code class="coord">/way 79.5 68.8 Red Linen Goods</code><button type="button" class="copy-btn" data-copy="/way 79.5 68.8 Red Linen Goods">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Red Linen Bandanas from the Defias Bandits west of Goldshire (about 30.0, 57.5).</span><span class="zh" lang="zh">从闪金镇西边的迪菲亚强盗身上收集红色亚麻头巾（约 30.0, 57.5）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Red Linen Sash or Shirt</span><span class="zh" lang="zh">红色亚麻腰带或衬衫</span></p>
+        
+      </article>
+      <article class="qcard" id="q-bundle" data-area="east" data-new="0" data-s="a bundle of trouble 一捆麻烦 supervisor raelen 监工雷伦 gather the bundles of wood left by the river north of camp (about 80.5, 55.2).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> </p><h3><span class="en">A Bundle of Trouble</span><span class="zh" lang="zh">一捆麻烦</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Supervisor Raelen</span><span class="zh" lang="zh">监工雷伦</span></p>
+        <div class="way"><code class="coord">/way 81.4 66.1 A Bundle of Trouble</code><button type="button" class="copy-btn" data-copy="/way 81.4 66.1 A Bundle of Trouble">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Gather the bundles of wood left by the river north of camp (about 80.5, 55.2).</span><span class="zh" lang="zh">收集营地北边河岸上的木材捆（约 80.5, 55.2）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-steel" data-area="east" data-new="1" data-s="good steel 好钢 hagar lowe 哈加尔·罗 bring back 4 mining tools from jasperlode mine.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Good Steel</span><span class="zh" lang="zh">好钢</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Hagar Lowe</span><span class="zh" lang="zh">哈加尔·罗</span></p>
+        <div class="way"><code class="coord">/way 82.5 63.8 Good Steel</code><button type="button" class="copy-btn" data-copy="/way 82.5 63.8 Good Steel">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Bring back 4 Mining Tools from Jasperlode Mine.</span><span class="zh" lang="zh">从碧玉矿洞带回 4 件采矿工具。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-downstream" data-area="east" data-new="1" data-s="downstream 顺流而下 ormin pelford 奥敏·佩尔福德 recover the waterlogged axe, saw and toolbox from the river.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Downstream</span><span class="zh" lang="zh">顺流而下</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Ormin Pelford</span><span class="zh" lang="zh">奥敏·佩尔福德</span></p>
+        <div class="way"><code class="coord">/way 76.5 71.9 Downstream</code><button type="button" class="copy-btn" data-copy="/way 76.5 71.9 Downstream">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Recover the Waterlogged Axe, Saw and Toolbox from the river.</span><span class="zh" lang="zh">从河里找回泡水的斧头、锯子和工具箱。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-enchant" data-area="east" data-new="1" data-s="an enchanting lesson 附魔课 kitta firewind 基塔·火风 take crude wax effigies from kobold geomancers and disenchant them into 3 luminous residue.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">An Enchanting Lesson</span><span class="zh" lang="zh">附魔课</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Kitta Firewind</span><span class="zh" lang="zh">基塔·火风</span></p>
+        <div class="way"><code class="coord">/way 64.9 70.7 An Enchanting Lesson</code><button type="button" class="copy-btn" data-copy="/way 64.9 70.7 An Enchanting Lesson">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Take Crude Wax Effigies from Kobold Geomancers and disenchant them into 3 Luminous Residue.</span><span class="zh" lang="zh">从狗头人地卜师身上取得粗糙蜡像，把它们分解成 3 份发光残渣。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 4</span><span class="zh" lang="zh">任务链 · 第 1 步，共 4 步</span></span> <b><span class="en">Tower of Azora enchanters</span><span class="zh" lang="zh">阿祖拉之塔的附魔师</span></b><div class="qnav"><a href="#q-delicate1" class="qjump" data-q="delicate1"><span class="en">Delicate Instruments</span><span class="zh" lang="zh">精密仪器</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-delicate1" data-area="east" data-new="1" data-s="delicate instruments 精密仪器 hamish bergwort 哈米什·伯格沃特 kill 8 kobold geomancers in jasperlode mine.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 9</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Delicate Instruments</span><span class="zh" lang="zh">精密仪器</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Hamish Bergwort</span><span class="zh" lang="zh">哈米什·伯格沃特</span></p>
+        <div class="way"><code class="coord">/way 65.1 69.8 Delicate Instruments</code><button type="button" class="copy-btn" data-copy="/way 65.1 69.8 Delicate Instruments">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kill 8 Kobold Geomancers in Jasperlode Mine.</span><span class="zh" lang="zh">在碧玉矿洞消灭 8 个狗头人地卜师。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 4</span><span class="zh" lang="zh">任务链 · 第 2 步，共 4 步</span></span> <b><span class="en">Tower of Azora enchanters</span><span class="zh" lang="zh">阿祖拉之塔的附魔师</span></b><div class="qnav"><a href="#q-enchant" class="qjump" data-q="enchant">← <span class="en">An Enchanting Lesson</span><span class="zh" lang="zh">附魔课</span></a><a href="#q-delicate2" class="qjump" data-q="delicate2"><span class="en">Delicate Instruments (part 2)</span><span class="zh" lang="zh">精密仪器（第二部分）</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-delicate2" data-area="east" data-new="1" data-s="delicate instruments (part 2) 精密仪器（第二部分） hamish bergwort 哈米什·伯格沃特 kill 8 defias rogue wizards at stone cairn lake.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Delicate Instruments (part 2)</span><span class="zh" lang="zh">精密仪器（第二部分）</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Hamish Bergwort</span><span class="zh" lang="zh">哈米什·伯格沃特</span></p>
+        <div class="way"><code class="coord">/way 65.1 69.8 Delicate Instruments (part 2)</code><button type="button" class="copy-btn" data-copy="/way 65.1 69.8 Delicate Instruments (part 2)">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Kill 8 Defias Rogue Wizards at Stone Cairn Lake.</span><span class="zh" lang="zh">在石冢湖消灭 8 个迪菲亚巫师。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 4</span><span class="zh" lang="zh">任务链 · 第 3 步，共 4 步</span></span> <b><span class="en">Tower of Azora enchanters</span><span class="zh" lang="zh">阿祖拉之塔的附魔师</span></b><div class="qnav"><a href="#q-delicate1" class="qjump" data-q="delicate1">← <span class="en">Delicate Instruments</span><span class="zh" lang="zh">精密仪器</span></a><a href="#q-supplies" class="qjump" data-q="supplies"><span class="en">Stolen Enchanting Supplies</span><span class="zh" lang="zh">被偷的附魔材料</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-supplies" data-area="east" data-new="1" data-s="stolen enchanting supplies 被偷的附魔材料 blixie fitzwink 布里克西·菲茨温克 recover 5 stolen supplies from the gnoll camps near stone cairn lake.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Eastvale &amp; Tower of Azora</span><span class="zh" lang="zh">东谷伐木场与阿祖拉之塔</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Stolen Enchanting Supplies</span><span class="zh" lang="zh">被偷的附魔材料</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Blixie Fitzwink</span><span class="zh" lang="zh">布里克西·菲茨温克</span></p>
+        <div class="way"><code class="coord">/way 63.2 72.6 Stolen Enchanting Supplies</code><button type="button" class="copy-btn" data-copy="/way 63.2 72.6 Stolen Enchanting Supplies">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Recover 5 stolen supplies from the gnoll camps near Stone Cairn Lake.</span><span class="zh" lang="zh">从石冢湖附近的豺狼人营地夺回 5 份被偷的材料。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">Tower of Azora enchanters</span><span class="zh" lang="zh">阿祖拉之塔的附魔师</span></b><div class="qnav"><a href="#q-delicate2" class="qjump" data-q="delicate2">← <span class="en">Delicate Instruments (part 2)</span><span class="zh" lang="zh">精密仪器（第二部分）</span></a></div></div>
+      </article>
+    </div>
+  </section>
+  <section class="qarea" data-area-sec="west" aria-labelledby="qa-west">
+    <div class="sec-head"><h2 id="qa-west"><span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span></h2></div>
+    <div class="qlist">
+      <article class="qcard" id="q-garrison" data-area="west" data-new="0" data-s="westbrook garrison needs help! 西泉要塞需要帮助！ marshal dughan 杜汉元帅 head west to deputy rainer at westbrook garrison (about 24.2, 74.5).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Westbrook Garrison Needs Help!</span><span class="zh" lang="zh">西泉要塞需要帮助！</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 Westbrook Garrison Needs Help!</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 Westbrook Garrison Needs Help!">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Head west to Deputy Rainer at Westbrook Garrison (about 24.2, 74.5).</span><span class="zh" lang="zh">往西去西泉要塞找雷纳副官（约 24.2, 74.5）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 1 of 4</span><span class="zh" lang="zh">任务链 · 第 1 步，共 4 步</span></span> <b><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span></b><div class="qnav"><a href="#q-armbands" class="qjump" data-q="armbands"><span class="en">Riverpaw Gnoll Bounty</span><span class="zh" lang="zh">河爪豺狼人赏金</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-armbands" data-area="west" data-new="0" data-s="riverpaw gnoll bounty 河爪豺狼人赏金 deputy rainer 雷纳副官 collect painted gnoll armbands from riverpaw gnolls (around 26.5, 85.0). keep going until a gold pickup schedule drops.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Riverpaw Gnoll Bounty</span><span class="zh" lang="zh">河爪豺狼人赏金</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Deputy Rainer</span><span class="zh" lang="zh">雷纳副官</span></p>
+        <div class="way"><code class="coord">/way 24.2 74.5 Riverpaw Gnoll Bounty</code><button type="button" class="copy-btn" data-copy="/way 24.2 74.5 Riverpaw Gnoll Bounty">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Collect Painted Gnoll Armbands from Riverpaw gnolls (around 26.5, 85.0). Keep going until a Gold Pickup Schedule drops.</span><span class="zh" lang="zh">从河爪豺狼人身上收集彩绘豺狼人臂章（约 26.5, 85.0）。继续打，直到掉落一张取金时间表。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Militia Buckler or Urchin&#x27;s Pants</span><span class="zh" lang="zh">民兵圆盾或顽童长裤</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 2 of 4</span><span class="zh" lang="zh">任务链 · 第 2 步，共 4 步</span></span> <b><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span></b><div class="qnav"><a href="#q-garrison" class="qjump" data-q="garrison">← <span class="en">Westbrook Garrison Needs Help!</span><span class="zh" lang="zh">西泉要塞需要帮助！</span></a><a href="#q-collector" class="qjump" data-q="collector"><span class="en">The Collector</span><span class="zh" lang="zh">收集者</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-collector" data-area="west" data-new="0" data-s="the collector 收集者 starts from the gold pickup schedule 从取金时间表开始 read the schedule a gnoll dropped and take it to marshal dughan.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">The Collector</span><span class="zh" lang="zh">收集者</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Starts from the Gold Pickup Schedule</span><span class="zh" lang="zh">从取金时间表开始</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Read the schedule a gnoll dropped and take it to Marshal Dughan.</span><span class="zh" lang="zh">阅读豺狼人掉落的时间表，交给杜汉元帅。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 3 of 4</span><span class="zh" lang="zh">任务链 · 第 3 步，共 4 步</span></span> <b><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span></b><div class="qnav"><a href="#q-armbands" class="qjump" data-q="armbands">← <span class="en">Riverpaw Gnoll Bounty</span><span class="zh" lang="zh">河爪豺狼人赏金</span></a><a href="#q-manhunt" class="qjump" data-q="manhunt"><span class="en">Manhunt</span><span class="zh" lang="zh">追捕</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="q-manhunt" data-area="west" data-new="0" data-s="manhunt 追捕 marshal dughan 杜汉元帅 hunt down morgan the collector (about 71.1, 80.7).">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Manhunt</span><span class="zh" lang="zh">追捕</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Marshal Dughan</span><span class="zh" lang="zh">杜汉元帅</span></p>
+        <div class="way"><code class="coord">/way 42.1 65.9 Manhunt</code><button type="button" class="copy-btn" data-copy="/way 42.1 65.9 Manhunt">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Hunt down Morgan the Collector (about 71.1, 80.7).</span><span class="zh" lang="zh">追捕收集者摩根（约 71.1, 80.7）。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Stormwind Chain Gloves or Elastic Wristguards</span><span class="zh" lang="zh">暴风城链甲手套或弹性护腕</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Chain · step 4 of 4</span><span class="zh" lang="zh">任务链 · 第 4 步，共 4 步</span></span> <b><span class="en">Gnolls and the Collector</span><span class="zh" lang="zh">豺狼人与收集者</span></b><div class="qnav"><a href="#q-collector" class="qjump" data-q="collector">← <span class="en">The Collector</span><span class="zh" lang="zh">收集者</span></a></div></div>
+      </article>
+      <article class="qcard" id="q-hogger" data-area="west" data-new="0" data-s="wanted: hogger 通缉：霍格 wanted poster 通缉告示 hogger is a level 11 elite gnoll (about 25.0, 92.9). bring a friend, then take his claw back to marshal dughan.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 11</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Wanted: Hogger</span><span class="zh" lang="zh">通缉：霍格</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Wanted poster</span><span class="zh" lang="zh">通缉告示</span></p>
+        <div class="way"><code class="coord">/way 24.6 74.7 Wanted: Hogger</code><button type="button" class="copy-btn" data-copy="/way 24.6 74.7 Wanted: Hogger">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Hogger is a level 11 elite gnoll (about 25.0, 92.9). Bring a friend, then take his claw back to Marshal Dughan.</span><span class="zh" lang="zh">霍格是一个 11 级精英豺狼人（约 25.0, 92.9）。找个朋友一起打，然后把他的爪子交给杜汉元帅。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Footman Tunic, Stormwind Guard Leggings, Balanced Fighting Stick or Apprentice Wizard&#x27;s Gown (new)</span><span class="zh" lang="zh">步兵外衣、暴风城卫兵护腿、平衡战斗短棍或学徒法师长袍（新）</span></p>
+        
+      </article>
+      <article class="qcard" id="q-apple" data-area="west" data-new="1" data-s="an apple treat 苹果点心 sergeant de vries 德弗里斯中士 bring the sergeant a bottle of thunder applejack.">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">An Apple Treat</span><span class="zh" lang="zh">苹果点心</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Sergeant De Vries</span><span class="zh" lang="zh">德弗里斯中士</span></p>
+        <div class="way"><code class="coord">/way 24.1 73.2 An Apple Treat</code><button type="button" class="copy-btn" data-copy="/way 24.1 73.2 An Apple Treat">Copy</button></div>
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Bring the sergeant a bottle of Thunder Applejack.</span><span class="zh" lang="zh">给中士带一瓶雷霆苹果酒。</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+      <article class="qcard" id="q-gryan" data-area="west" data-new="0" data-s="report to gryan stoutmantle 向格里安·斯托曼报到 goldshire (send-off quest) 闪金镇（出发任务） walk west into westfall and report to gryan stoutmantle at sentinel hill. time to leave elwynn!">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 10</span> <span class="en">Westbrook &amp; Hogger</span><span class="zh" lang="zh">西泉要塞与霍格</span> </p><h3><span class="en">Report to Gryan Stoutmantle</span><span class="zh" lang="zh">向格里安·斯托曼报到</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Quest giver</span><span class="zh" lang="zh">任务发布者</span></span> <span class="en">Goldshire (send-off quest)</span><span class="zh" lang="zh">闪金镇（出发任务）</span></p>
+        
+        <h4 class="qsec"><span class="en">Objectives</span><span class="zh" lang="zh">任务目标</span></h4>
+        <p class="qobj"><span class="en">Walk west into Westfall and report to Gryan Stoutmantle at Sentinel Hill. Time to leave Elwynn!</span><span class="zh" lang="zh">往西走进西部荒野，到哨兵岭向格里安·斯托曼报到。该离开艾尔文森林了！</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4>
+        <p class="qrew"><span class="en">Experience</span><span class="zh" lang="zh">经验</span></p>
+        
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <p class="small"><span class="en">Quest names, givers, places and rewards gathered from Warcraft Wiki&#x27;s Elwynn Forest quest lists and the games.gg WoW Forever Elwynn guide, December 2026. Objectives are short summaries, not the in-game text; counts can change in Forever, so your quest log is the final word. The Chinese is our own translation, so names may differ slightly from the Chinese game client. Class quests are left out.</span><span class="zh" lang="zh">任务名、发布者、地点和奖励整理自 Warcraft Wiki 的艾尔文森林任务列表和 games.gg 的 WoW Forever 艾尔文森林攻略（2026 年 12 月）。任务目标是简短概括，不是游戏原文；Forever 里数量可能有变化，以游戏任务日志为准。中文是我们自己的翻译，名字可能和中文客户端略有不同。职业任务未列入。</span></p>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#westfall-info" data-page-link="westfall">⚒ Westfall Info</a>
+      <a class="primary" href="#rogue-talent" data-page-link="rogue">🗡️ Rogue Talent →</a>
     </nav>
   </div>
 
@@ -3169,6 +4029,7 @@ pre.macro-code{
     rogue: document.getElementById('page-rogue'),
     hunter: document.getElementById('page-hunter'),
     westfall: document.getElementById('page-westfall'),
+    elwynn: document.getElementById('page-elwynn'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
     sleeping: document.getElementById('page-sleeping'),
@@ -3183,13 +4044,14 @@ pre.macro-code{
     rogue: 'Rogue Talent — Combat Path, Levels 10 to 20',
     hunter: 'Hunter Spells — Every Trainer Skill, Levels 1 to 20',
     westfall: 'Westfall Info — Coordinates, Forges & Anvils, Westfall Stew',
+    elwynn: 'Elwynn Quests — Every Quest in English and Chinese',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
     sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -3235,6 +4097,7 @@ pre.macro-code{
     if (hash === 'rogue-talent') { showPage('rogue'); return; }
     if (hash === 'hunter-spells') { showPage('hunter'); return; }
     if (hash === 'westfall-info') { showPage('westfall'); return; }
+    if (hash === 'elwynn-quests') { showPage('elwynn'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
     if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
@@ -3479,5 +4342,40 @@ pre.macro-code{
   });
 })();
 </script>
+
+<script>
+(function(){
+  var pg = document.getElementById('page-elwynn'); if (!pg) return;
+  var cards = [].slice.call(pg.querySelectorAll('.qcard')), filt = 'all';
+  var all = document.getElementById('qAllLang'), srch = document.getElementById('qSearch'), cnt = document.getElementById('qCount');
+  function setCard(c, on){ c.classList.toggle('zh-on', on); c.querySelector('[data-qlang]').setAttribute('aria-pressed', on); }
+  function setAll(on){ pg.classList.toggle('zh-all', on); all.setAttribute('aria-pressed', on); cards.forEach(function(c){ setCard(c, on); }); try{ localStorage.setItem('elwynnZh', on ? '1' : '0'); }catch(e){} }
+  all.addEventListener('click', function(){ setAll(!pg.classList.contains('zh-all')); });
+  cards.forEach(function(c){ c.querySelector('[data-qlang]').addEventListener('click', function(){ setCard(c, !c.classList.contains('zh-on')); }); });
+  function apply(){
+    var t = (srch.value || '').trim().toLowerCase(), shown = 0;
+    cards.forEach(function(c){
+      var ok = (filt === 'all' || (filt === 'new' ? c.dataset.new === '1' : c.dataset.area === filt)) && (!t || c.dataset.s.indexOf(t) >= 0);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    pg.querySelectorAll('.qarea').forEach(function(sec){ sec.hidden = !sec.querySelector('.qcard:not([hidden])'); });
+    cnt.textContent = shown + ' / ' + cards.length;
+  }
+  pg.querySelectorAll('.qf').forEach(function(b){ b.addEventListener('click', function(){ filt = b.dataset.f; pg.querySelectorAll('.qf').forEach(function(x){ x.classList.toggle('on', x === b); }); apply(); }); });
+  srch.addEventListener('input', apply);
+  pg.addEventListener('click', function(e){
+    var a = e.target.closest('.qjump'); if (!a) return;
+    e.preventDefault();
+    var el = document.getElementById('q-' + a.dataset.q); if (!el) return;
+    if (el.hidden){ filt = 'all'; srch.value = ''; pg.querySelectorAll('.qf').forEach(function(x){ x.classList.toggle('on', x.dataset.f === 'all'); }); apply(); }
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1600);
+  });
+  var saved = null; try{ saved = localStorage.getItem('elwynnZh'); }catch(e){}
+  if (saved === '1') setAll(true);
+  apply();
+})();
+</script>
+
 </body>
 </html>
