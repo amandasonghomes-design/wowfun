@@ -922,6 +922,21 @@ pre.macro-code{
 #page-elwynn .qcard.flash{outline:0;background:linear-gradient(180deg,#fff4cf,#f3dc9f)}
 .qdlg{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
 .qdlg-frame{border:0;border-radius:0;box-shadow:inset 0 0 50px rgba(140,98,40,.35);clip-path:polygon(0.0% 4.6px,4.2% 5.6px,8.3% 6.1px,12.5% 0.5px,16.7% 8.1px,20.8% 7.0px,25.0% 7.9px,29.2% 7.2px,33.3% 3.5px,37.5% 3.6px,41.7% 0.9px,45.8% 5.7px,50.0% 0.6px,54.2% 0.6px,58.3% 1.9px,62.5% 1.5px,66.7% 3.1px,70.8% 0.5px,75.0% 0.0px,79.2% 1.4px,83.3% 0.9px,87.5% 3.3px,91.7% 0.2px,95.8% 7.9px,100.0% 5.5px,calc(100% - 1.3px) 4.2%,calc(100% - 2.3px) 8.3%,calc(100% - 3.1px) 12.5%,calc(100% - 3.3px) 16.7%,calc(100% - 1.1px) 20.8%,calc(100% - 7.6px) 25.0%,calc(100% - 8.9px) 29.2%,calc(100% - 4.2px) 33.3%,calc(100% - 4.4px) 37.5%,calc(100% - 0.8px) 41.7%,calc(100% - 0.9px) 45.8%,calc(100% - 3.1px) 50.0%,calc(100% - 2.4px) 54.2%,calc(100% - 7.5px) 58.3%,calc(100% - 1.5px) 62.5%,calc(100% - 0.2px) 66.7%,calc(100% - 8.6px) 70.8%,calc(100% - 4.8px) 75.0%,calc(100% - 1.3px) 79.2%,calc(100% - 4.9px) 83.3%,calc(100% - 0.2px) 87.5%,calc(100% - 4.8px) 91.7%,calc(100% - 8.8px) 95.8%,100.0% calc(100% - 7.8px),95.8% calc(100% - 6.3px),91.7% calc(100% - 2.4px),87.5% calc(100% - 3.3px),83.3% calc(100% - 1.5px),79.2% calc(100% - 6.9px),75.0% calc(100% - 4.8px),70.8% calc(100% - 7.0px),66.7% calc(100% - 3.0px),62.5% calc(100% - 2.0px),58.3% calc(100% - 7.3px),54.2% calc(100% - 8.9px),50.0% calc(100% - 7.7px),45.8% calc(100% - 7.3px),41.7% calc(100% - 7.4px),37.5% calc(100% - 6.7px),33.3% calc(100% - 2.0px),29.2% calc(100% - 4.7px),25.0% calc(100% - 3.2px),20.8% calc(100% - 0.3px),16.7% calc(100% - 0.3px),12.5% calc(100% - 2.5px),8.3% calc(100% - 2.3px),4.2% calc(100% - 6.2px),0.0% calc(100% - 8.6px),4.0px 95.8%,8.4px 91.7%,8.9px 87.5%,8.6px 83.3%,3.3px 79.2%,2.0px 75.0%,2.0px 70.8%,1.8px 66.7%,1.8px 62.5%,5.6px 58.3%,8.1px 54.2%,7.6px 50.0%,4.3px 45.8%,5.9px 41.7%,7.2px 37.5%,0.8px 33.3%,5.9px 29.2%,8.2px 25.0%,7.0px 20.8%,6.8px 16.7%,4.3px 12.5%,1.6px 8.3%,7.1px 4.2%);padding:30px 26px 24px}
+/* ---------- Deadmines page (shares Elwynn quest-log look) ---------- */
+#page-deadmines .zh{display:none}
+#page-deadmines.zh-all .zh{display:inline} #page-deadmines.zh-all .en{display:none}
+#page-deadmines .qcard .zh{display:none} #page-deadmines .qcard .en{display:inline}
+#page-deadmines .qcard.zh-on .zh{display:inline} #page-deadmines .qcard.zh-on .en{display:none}
+#page-deadmines .qcard{border:0;border-radius:0;box-shadow:inset 0 0 40px rgba(140,98,40,.28);padding:22px 22px 20px}
+#page-deadmines .qlist{filter:drop-shadow(0 6px 10px rgba(74,52,20,.30))}
+#page-deadmines .qcard.zh-on .qstory p{font-family:inherit;font-size:17px}
+#page-deadmines .qcard.flash{background:linear-gradient(180deg,#fff4cf,#f3dc9f)}
+#page-deadmines .dboss h3{color:#5a1d12}
+.dmcheck{list-style:none;padding:0;display:grid;gap:8px;margin:0 0 12px}
+.dmcheck label{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;font-size:16.5px;cursor:pointer}
+.dmcheck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.dmcheck input:checked + span, .dmcheck label:has(input:checked){text-decoration:line-through;opacity:.7}
+#page-deadmines .qcard{clip-path:polygon(0.0% 2.3px,3.6% 1.1px,7.1% 4.6px,10.7% 0.5px,14.3% 3.8px,17.9% 2.6px,21.4% 0.4px,25.0% 3.6px,28.6% 0.3px,32.1% 3.0px,35.7% 0.5px,39.3% 0.6px,42.9% 3.0px,46.4% 5.8px,50.0% 0.9px,53.6% 1.6px,57.1% 4.4px,60.7% 6.6px,64.3% 4.0px,67.9% 2.8px,71.4% 6.8px,75.0% 0.3px,78.6% 6.0px,82.1% 2.0px,85.7% 1.0px,89.3% 0.8px,92.9% 2.2px,96.4% 5.7px,100.0% 1.3px,calc(100% - 4.1px) 3.6%,calc(100% - 4.5px) 7.1%,calc(100% - 2.6px) 10.7%,calc(100% - 3.8px) 14.3%,calc(100% - 0.4px) 17.9%,calc(100% - 0.4px) 21.4%,calc(100% - 1.4px) 25.0%,calc(100% - 4.8px) 28.6%,calc(100% - 3.0px) 32.1%,calc(100% - 2.2px) 35.7%,calc(100% - 4.1px) 39.3%,calc(100% - 3.2px) 42.9%,calc(100% - 2.1px) 46.4%,calc(100% - 5.6px) 50.0%,calc(100% - 4.9px) 53.6%,calc(100% - 1.7px) 57.1%,calc(100% - 4.0px) 60.7%,calc(100% - 3.7px) 64.3%,calc(100% - 6.1px) 67.9%,calc(100% - 5.1px) 71.4%,calc(100% - 2.0px) 75.0%,calc(100% - 6.9px) 78.6%,calc(100% - 0.8px) 82.1%,calc(100% - 2.9px) 85.7%,calc(100% - 5.3px) 89.3%,calc(100% - 1.1px) 92.9%,calc(100% - 3.4px) 96.4%,100.0% calc(100% - 0.3px),96.4% calc(100% - 4.7px),92.9% calc(100% - 5.4px),89.3% calc(100% - 4.0px),85.7% calc(100% - 6.1px),82.1% calc(100% - 2.2px),78.6% calc(100% - 4.9px),75.0% calc(100% - 4.2px),71.4% calc(100% - 4.1px),67.9% calc(100% - 3.2px),64.3% calc(100% - 5.9px),60.7% calc(100% - 6.6px),57.1% calc(100% - 3.3px),53.6% calc(100% - 4.6px),50.0% calc(100% - 0.4px),46.4% calc(100% - 4.9px),42.9% calc(100% - 4.5px),39.3% calc(100% - 7.0px),35.7% calc(100% - 5.8px),32.1% calc(100% - 2.0px),28.6% calc(100% - 2.7px),25.0% calc(100% - 4.7px),21.4% calc(100% - 0.2px),17.9% calc(100% - 3.2px),14.3% calc(100% - 1.2px),10.7% calc(100% - 0.8px),7.1% calc(100% - 0.4px),3.6% calc(100% - 5.4px),0.0% calc(100% - 0.9px),1.7px 96.4%,2.7px 92.9%,6.1px 89.3%,0.6px 85.7%,3.1px 82.1%,3.8px 78.6%,6.2px 75.0%,5.7px 71.4%,6.0px 67.9%,1.9px 64.3%,2.9px 60.7%,2.5px 57.1%,6.2px 53.6%,6.7px 50.0%,1.1px 46.4%,1.2px 42.9%,1.6px 39.3%,1.6px 35.7%,3.4px 32.1%,4.1px 28.6%,1.8px 25.0%,0.0px 21.4%,2.9px 17.9%,2.6px 14.3%,4.0px 10.7%,6.7px 7.1%,4.8px 3.6%)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -1016,6 +1031,11 @@ pre.macro-code{
       <a href="#elwynn-quests" data-page="elwynn">
         <span class="menu-ico" aria-hidden="true">📜</span>
         <span><b>Elwynn Quests</b><small>Every quest, English &amp; 中文, chains in order</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="#deadmines" data-page="deadmines">
+        <span class="menu-ico" aria-hidden="true">⚓</span>
+        <span><b>The Deadmines</b><small>Dungeon quests, loot checklist &amp; bosses, English &amp; 中文</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
       <a href="#goblin-moneybags" data-page="gold">
@@ -2910,6 +2930,215 @@ pre.macro-code{
     </nav>
   </div>
 
+  <!-- ================= PAGE · DEADMINES ================= -->
+  <div class="page" id="page-deadmines" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">⚓</div>
+      <p class="kicker">WoW Forever · Dungeon · Westfall · Levels 17 to 26</p>
+      <h1>The Deadmines <span class="thin">Every quest, every boss, in English or 中文</span></h1>
+      <p class="lede">The Defias Brotherhood's secret shipyard under Moonbrook. Pick up all eight quests before you go, tick off the items as you loot them, then follow the stages down to Edwin VanCleef.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>8</b><span>quests, all Alliance</span></div>
+        <div class="fact"><b>8</b><span>bosses, 2 of them optional</span></div>
+        <div class="fact"><b>18+</b><span>safe level for a normal group</span></div>
+      </div>
+    </header>
+
+  <div class="qtools"><button type="button" class="qall" id="dmAllLang" aria-pressed="false"><span class="en">全部中文</span><span class="zh">All English</span></button></div>
+
+  <section aria-labelledby="dm-chains-h">
+    <div class="sec-head"><p class="kicker"><span class="en">Before you go</span><span class="zh" lang="zh">出发之前</span></p><h2 id="dm-chains-h"><span class="en">Quest chains and pickup route</span><span class="zh" lang="zh">任务链与接任务路线</span></h2>
+      <p><span class="en">Best order: Gnoarn in Ironforge, then Shoni and Wilder in Stormwind, then Scout Riell and Gryan at Sentinel Hill, and Alba Fairmoon in Westfall.</span><span class="zh" lang="zh">最佳顺序：先去铁炉堡找格诺恩，再去暴风城找肖尼和维尔德，然后到哨兵岭找斥候里尔和格里安，最后找西部荒野的阿尔芭·月光。</span></p></div>
+    <div class="qchains"><div class="qchain-row"><h3><span class="en">Gnoarn&#x27;s shredder hunt</span><span class="zh" lang="zh">格诺恩的伐木机追猎</span></h3><ol><li><a href="#d-speak" class="qjump" data-q="speak"><span class="en">Speak with Shoni</span><span class="zh" lang="zh">与肖尼谈话</span></a></li><li><a href="#d-assault" class="qjump" data-q="assault"><span class="en">Underground Assault</span><span class="zh" lang="zh">地底突袭</span></a></li></ol></div><div class="qchain-row"><h3><span class="en">The Thistlenettle brothers</span><span class="zh" lang="zh">蓟草兄弟</span></h3><ol><li><a href="#d-memories" class="qjump" data-q="memories"><span class="en">Collecting Memories</span><span class="zh" lang="zh">收集记忆</span></a></li><li><a href="#d-brother" class="qjump" data-q="brother"><span class="en">Oh Brother...</span><span class="zh" lang="zh">我的兄弟……</span></a></li></ol></div><div class="qchain-row"><h3><span class="en">Gryan&#x27;s war on the Defias</span><span class="zh" lang="zh">格里安讨伐迪菲亚</span></h3><ol><li><a href="#d-redsilk" class="qjump" data-q="redsilk"><span class="en">Red Silk Bandanas</span><span class="zh" lang="zh">红色丝质面罩</span></a></li><li><a href="#d-defias" class="qjump" data-q="defias"><span class="en">The Defias Brotherhood</span><span class="zh" lang="zh">迪菲亚兄弟会</span></a></li><li><a href="#d-unsent" class="qjump" data-q="unsent"><span class="en">The Unsent Letter</span><span class="zh" lang="zh">未寄出的信</span></a></li></ol></div><div class="qchain-row"><h3><span class="en">On its own</span><span class="zh" lang="zh">单独任务</span> <span class="qnew"><span class="en">New</span><span class="zh" lang="zh">新</span></span></h3><ol><li><a href="#d-destruct" class="qjump" data-q="destruct"><span class="en">Destruction in Deadmines</span><span class="zh" lang="zh">摧毁死亡矿井</span></a></li></ol></div></div>
+  </section>
+
+  <section aria-labelledby="dm-check-h">
+    <div class="sec-head"><p class="kicker"><span class="en">Don&#x27;t forget</span><span class="zh" lang="zh">别忘了</span></p><h2 id="dm-check-h"><span class="en">Loot checklist</span><span class="zh" lang="zh">拾取清单</span></h2>
+      <p><span class="en">Tick each one as you grab it. Your ticks stay on this phone.</span><span class="zh" lang="zh">拿到一个就勾一个，勾选会保存在这台手机上。</span></p></div>
+    <ul class="dmcheck"><li><label><input type="checkbox" data-dm="memories"> <span class="en">4 Miners&#x27; Union Cards: undead miners, outside the portal</span><span class="zh" lang="zh">4 张矿工工会卡：传送门外的亡灵矿工</span></label></li><li><label><input type="checkbox" data-dm="brother"> <span class="en">Foreman Thistlenettle&#x27;s badge: outside the portal</span><span class="zh" lang="zh">工头蓟草的徽章：传送门外</span></label></li><li><label><input type="checkbox" data-dm="assault"> <span class="en">Gnoam Sprecklesprocket: Sneed&#x27;s Shredder, lumber mill</span><span class="zh" lang="zh">格诺姆齿轮：伐木场的斯尼德的伐木机</span></label></li><li><label><input type="checkbox" data-dm="destruct"> <span class="en">Plant Alba&#x27;s explosives: Gilnid&#x27;s forge room</span><span class="zh" lang="zh">放置阿尔芭的炸药：基尔尼格的熔炉房间</span></label></li><li><label><input type="checkbox" data-dm="redsilk"> <span class="en">10 Red Silk Bandanas: Defias elites all the way through</span><span class="zh" lang="zh">10 条红色丝质面罩：一路上的迪菲亚精英</span></label></li><li><label><input type="checkbox" data-dm="defias"> <span class="en">Head of VanCleef: loot it from Edwin VanCleef</span><span class="zh" lang="zh">范克里夫的头颅：从艾德温·范克里夫身上拾取</span></label></li><li><label><input type="checkbox" data-dm="unsent"> <span class="en">An Unsent Letter: also from VanCleef, don&#x27;t leave without it</span><span class="zh" lang="zh">未寄出的信：同样来自范克里夫，别忘了拿</span></label></li></ul>
+    <button type="button" class="qf" id="dmReset"><span class="en">Clear ticks</span><span class="zh" lang="zh">清空勾选</span></button>
+  </section>
+
+  <section aria-labelledby="dm-quests-h">
+    <div class="sec-head"><h2 id="dm-quests-h"><span class="en">The quests</span><span class="zh" lang="zh">任务</span></h2></div>
+    <div class="qlist">
+      <article class="qcard" id="d-speak">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 15</span><span class="zh" lang="zh">15 级可接</span></span> <span class="en">Ironforge · Tinker Town</span><span class="zh" lang="zh">铁炉堡 · 侏儒区</span> </p><h3><span class="en">Speak with Shoni</span><span class="zh" lang="zh">与肖尼谈话</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Gnoarn</span><span class="zh" lang="zh">格诺恩</span></p>
+        <div class="way"><code class="coord">/way Ironforge 69.4 50.6 Gnoarn</code><button type="button" class="copy-btn" data-copy="/way Ironforge 69.4 50.6 Gnoarn">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">The goblins of the Deadmines have built a monstrous shredder, and it beareth a part stolen from gnomish hands. Mine friend Shoni in Stormwind knoweth more. Go, and hear her out.</span><span class="zh" lang="zh">死亡矿井的地精造了一台可怕的伐木机，上面装着从侏儒手里偷来的零件。我的朋友肖尼在暴风城，她知道得更多。去吧，听听她怎么说。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">A short errand: travel to Stormwind and talk to Shoni the Shilent in the Dwarven District.</span><span class="zh" lang="zh">一个小跑腿：去暴风城矮人区找沉默的肖尼谈话。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">None</span><span class="zh" lang="zh">无</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Shoni the Shilent, Stormwind Dwarven District</span><span class="zh" lang="zh">暴风城矮人区，沉默的肖尼</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">270 XP · Gnomeregan Exiles reputation</span><span class="zh" lang="zh">270 经验 · 诺莫瑞根流亡者声望</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 1 of 2</span><span class="zh" lang="zh">第 1 个，共 2 个</span></span> <b><span class="en">Gnoarn&#x27;s shredder hunt</span><span class="zh" lang="zh">格诺恩的伐木机追猎</span></b><div class="qnav"><a href="#d-assault" class="qjump" data-q="assault"><span class="en">Underground Assault</span><span class="zh" lang="zh">地底突袭</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="d-assault">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 15</span><span class="zh" lang="zh">15 级可接</span></span> <span class="en">Stormwind · Dwarven District</span><span class="zh" lang="zh">暴风城 · 矮人区</span> </p><h3><span class="en">Underground Assault</span><span class="zh" lang="zh">地底突袭</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Shoni the Shilent</span><span class="zh" lang="zh">沉默的肖尼</span></p>
+        <div class="way"><code class="coord">/way Stormwind City 55.4 12.6 Shoni the Shilent</code><button type="button" class="copy-btn" data-copy="/way Stormwind City 55.4 12.6 Shoni the Shilent">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">A gnome speaketh little, but hear me now. The goblins did steal a sprecklesprocket of my people&#x27;s making and bolted it into their great shredder.</span><span class="zh" lang="zh">侏儒话不多，但你现在听好。地精偷走了我族人打造的一个齿轮，把它钉进了他们的大伐木机里。</span></p><p><span class="en">Tear that clanking beast asunder, and bring home what is ours.</span><span class="zh" lang="zh">把那台哐当作响的怪物拆个粉碎，把属于我们的东西带回来。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">Defeat Sneed&#x27;s Shredder in the Deadmines lumber mill and bring back the Gnoam Sprecklesprocket.</span><span class="zh" lang="zh">在死亡矿井的伐木场击败斯尼德的伐木机，带回格诺姆齿轮。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">Gnoam Sprecklesprocket, from Sneed&#x27;s Shredder (lumber mill)</span><span class="zh" lang="zh">格诺姆齿轮，由斯尼德的伐木机掉落（伐木场）</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Shoni the Shilent, Stormwind</span><span class="zh" lang="zh">暴风城，沉默的肖尼</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">3,700 XP · choose Polar Gauntlets, Sable Wand, Bravo&#x27;s Armbands or Dreamer&#x27;s Leggings</span><span class="zh" lang="zh">3,700 经验 · 四选一：Polar Gauntlets、Sable Wand、Bravo&#x27;s Armbands、Dreamer&#x27;s Leggings</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 2 of 2</span><span class="zh" lang="zh">第 2 个，共 2 个</span></span> <b><span class="en">Gnoarn&#x27;s shredder hunt</span><span class="zh" lang="zh">格诺恩的伐木机追猎</span></b><div class="qnav"><a href="#d-speak" class="qjump" data-q="speak">← <span class="en">Speak with Shoni</span><span class="zh" lang="zh">与肖尼谈话</span></a></div></div>
+      </article>
+      <article class="qcard" id="d-memories">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 14</span><span class="zh" lang="zh">14 级可接</span></span> <span class="en">Stormwind · Dwarven District</span><span class="zh" lang="zh">暴风城 · 矮人区</span> </p><h3><span class="en">Collecting Memories</span><span class="zh" lang="zh">收集记忆</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Wilder Thistlenettle</span><span class="zh" lang="zh">维尔德·蓟草</span></p>
+        <div class="way"><code class="coord">/way Stormwind City 65.2 21.2 Wilder Thistlenettle</code><button type="button" class="copy-btn" data-copy="/way Stormwind City 65.2 21.2 Wilder Thistlenettle">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">Good miners died in those tunnels, and now they walk again, restless and wrong. Each carried his union card, proud as any banner.</span><span class="zh" lang="zh">好矿工死在了那些矿道里，如今又重新走动，不得安宁，面目全非。每个人都带着自己的工会卡，像旗帜一样骄傲。</span></p><p><span class="en">Bring me four of them, that their names be not forgotten.</span><span class="zh" lang="zh">给我带回四张，让他们的名字不被遗忘。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">Bring back 4 Miners&#x27; Union Cards from the undead miners in the tunnels outside the instance. They drop slowly, so grab them on the way in.</span><span class="zh" lang="zh">从副本外矿道里的亡灵矿工身上带回 4 张矿工工会卡。掉率不高，进本前顺路打。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">4 × Miners&#x27; Union Card, from undead miners outside the portal</span><span class="zh" lang="zh">4 张矿工工会卡，由传送门外的亡灵矿工掉落</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Wilder Thistlenettle, Stormwind</span><span class="zh" lang="zh">暴风城，维尔德·蓟草</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">1,350 XP · choose Tunneler&#x27;s Boots, Dusty Mining Gloves or Worn Miner&#x27;s Waistcord</span><span class="zh" lang="zh">1,350 经验 · 三选一：Tunneler&#x27;s Boots、Dusty Mining Gloves、Worn Miner&#x27;s Waistcord</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 1 of 2</span><span class="zh" lang="zh">第 1 个，共 2 个</span></span> <b><span class="en">The Thistlenettle brothers</span><span class="zh" lang="zh">蓟草兄弟</span></b><div class="qnav"><a href="#d-brother" class="qjump" data-q="brother"><span class="en">Oh Brother...</span><span class="zh" lang="zh">我的兄弟……</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="d-brother">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 15</span><span class="zh" lang="zh">15 级可接</span></span> <span class="en">Stormwind · Dwarven District</span><span class="zh" lang="zh">暴风城 · 矮人区</span> </p><h3><span class="en">Oh Brother...</span><span class="zh" lang="zh">我的兄弟……</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Wilder Thistlenettle</span><span class="zh" lang="zh">维尔德·蓟草</span></p>
+        <div class="way"><code class="coord">/way Stormwind City 65.2 21.2 Wilder Thistlenettle</code><button type="button" class="copy-btn" data-copy="/way Stormwind City 65.2 21.2 Wilder Thistlenettle">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">My brother went down into that mine a proud explorer, and there he stayeth, risen and cursed.</span><span class="zh" lang="zh">我的兄弟作为骄傲的探险者走进那座矿井，从此留在了那里，复活了，也被诅咒了。</span></p><p><span class="en">Free him, friend. Bring me his badge, and let me grieve him properly.</span><span class="zh" lang="zh">让他解脱吧，朋友。把他的徽章带给我，让我好好为他哀悼。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">Defeat Foreman Thistlenettle, a named elite undead in the tunnels outside the instance, and take his Explorers&#x27; League badge.</span><span class="zh" lang="zh">击败副本外矿道里的精英亡灵工头蓟草，拿回他的探险者协会徽章。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">Foreman Thistlenettle&#x27;s Explorers&#x27; League Badge (outside the portal)</span><span class="zh" lang="zh">工头蓟草的探险者协会徽章（传送门外）</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Wilder Thistlenettle, Stormwind</span><span class="zh" lang="zh">暴风城，维尔德·蓟草</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">1,550 XP · choose Miner&#x27;s Revenge, Miner&#x27;s Workgloves or Miner&#x27;s Workboots</span><span class="zh" lang="zh">1,550 经验 · 三选一：Miner&#x27;s Revenge、Miner&#x27;s Workgloves、Miner&#x27;s Workboots</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 2 of 2</span><span class="zh" lang="zh">第 2 个，共 2 个</span></span> <b><span class="en">The Thistlenettle brothers</span><span class="zh" lang="zh">蓟草兄弟</span></b><div class="qnav"><a href="#d-memories" class="qjump" data-q="memories">← <span class="en">Collecting Memories</span><span class="zh" lang="zh">收集记忆</span></a></div></div>
+      </article>
+      <article class="qcard" id="d-redsilk">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 14</span><span class="zh" lang="zh">14 级可接</span></span> <span class="en">Westfall · Sentinel Hill tower</span><span class="zh" lang="zh">西部荒野 · 哨兵岭塔楼</span> </p><h3><span class="en">Red Silk Bandanas</span><span class="zh" lang="zh">红色丝质面罩</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Scout Riell</span><span class="zh" lang="zh">斥候里尔</span></p>
+        <div class="way"><code class="coord">/way Westfall 56.6 47.4 Scout Riell</code><button type="button" class="copy-btn" data-copy="/way Westfall 56.6 47.4 Scout Riell">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">The Defias fine themselves up in red silk now, as though thieves were lords. Silk costeth coin, and that coin was stolen from Westfall&#x27;s farmers.</span><span class="zh" lang="zh">迪菲亚现在都披上了红丝绸，好像小偷也成了老爷。丝绸要花钱，而那些钱是从西部荒野的农夫手里抢来的。</span></p><p><span class="en">Strip it from them, ten kerchiefs at the least, and let every man of them know the People&#x27;s Militia is watching.</span><span class="zh" lang="zh">从他们身上扒下来，至少十条，让他们每个人都知道，人民军在盯着他们。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">Collect 10 Red Silk Bandanas from the Defias inside the Deadmines. Elites drop them best; usually done in one run. Opens only after Red Leather Bandanas and the Defias Traitor part of Gryan&#x27;s chain.</span><span class="zh" lang="zh">从死亡矿井里的迪菲亚身上收集 10 条红色丝质面罩。精英怪最容易掉，一般一趟就够。需要先完成红色皮质面罩和格里安任务链里护送迪菲亚叛徒的部分。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">10 × Red Silk Bandana, from Defias throughout the dungeon</span><span class="zh" lang="zh">10 条红色丝质面罩，副本里的迪菲亚都会掉</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Scout Riell, Sentinel Hill tower</span><span class="zh" lang="zh">哨兵岭塔楼，斥候里尔</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">2,950 XP · choose Solid Shortblade, Scrimshaw Dagger, Piercing Axe or Monastic Hammer</span><span class="zh" lang="zh">2,950 经验 · 四选一：Solid Shortblade、Scrimshaw Dagger、Piercing Axe、Monastic Hammer</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 1 of 3</span><span class="zh" lang="zh">第 1 个，共 3 个</span></span> <b><span class="en">Gryan&#x27;s war on the Defias</span><span class="zh" lang="zh">格里安讨伐迪菲亚</span></b><div class="qnav"><a href="#d-defias" class="qjump" data-q="defias"><span class="en">The Defias Brotherhood</span><span class="zh" lang="zh">迪菲亚兄弟会</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="d-defias">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 14</span><span class="zh" lang="zh">14 级可接</span></span> <span class="en">Westfall · Sentinel Hill</span><span class="zh" lang="zh">西部荒野 · 哨兵岭</span> </p><h3><span class="en">The Defias Brotherhood</span><span class="zh" lang="zh">迪菲亚兄弟会</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Gryan Stoutmantle</span><span class="zh" lang="zh">格里安·斯托曼</span></p>
+        <div class="way"><code class="coord">/way Westfall 56.2 47.6 Gryan Stoutmantle</code><button type="button" class="copy-btn" data-copy="/way Westfall 56.2 47.6 Gryan Stoutmantle">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">It all leadeth here, to the man who built Stormwind&#x27;s walls and was cheated of his wage: Edwin VanCleef. His grievance was real once; his crimes are greater now.</span><span class="zh" lang="zh">一切都指向这里，指向那个为暴风城筑起城墙却被赖掉工钱的人：艾德温·范克里夫。他的冤屈曾经是真的，可他如今的罪行更大。</span></p><p><span class="en">End his brotherhood. Bring me his head, and Westfall shall breathe again.</span><span class="zh" lang="zh">终结他的兄弟会。把他的头颅带给我，西部荒野才能重新喘口气。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">The last step of Gryan&#x27;s long chain (trips to Mathias Shaw in Stormwind and an escort of the Defias Traitor to Moonbrook come first). Kill Edwin VanCleef and bring back his head.</span><span class="zh" lang="zh">格里安长任务链的最后一步（之前要去暴风城找马迪亚斯·肖尔，还要护送迪菲亚叛徒到月溪镇）。杀死艾德温·范克里夫，带回他的头颅。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">Head of VanCleef, from Edwin VanCleef (top of the ship)</span><span class="zh" lang="zh">范克里夫的头颅，由艾德温·范克里夫掉落（船顶）</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Gryan Stoutmantle, Sentinel Hill</span><span class="zh" lang="zh">哨兵岭，格里安·斯托曼</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">6,200 XP · choose Chausses, Tunic or Staff of Westfall (blue!)</span><span class="zh" lang="zh">6,200 经验 · 三选一：Chausses of Westfall、Tunic of Westfall、Staff of Westfall（蓝装！）</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 2 of 3</span><span class="zh" lang="zh">第 2 个，共 3 个</span></span> <b><span class="en">Gryan&#x27;s war on the Defias</span><span class="zh" lang="zh">格里安讨伐迪菲亚</span></b><div class="qnav"><a href="#d-redsilk" class="qjump" data-q="redsilk">← <span class="en">Red Silk Bandanas</span><span class="zh" lang="zh">红色丝质面罩</span></a><a href="#d-unsent" class="qjump" data-q="unsent"><span class="en">The Unsent Letter</span><span class="zh" lang="zh">未寄出的信</span> →</a></div></div>
+      </article>
+      <article class="qcard" id="d-unsent">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 16</span><span class="zh" lang="zh">16 级可接</span></span> <span class="en">Inside the Deadmines</span><span class="zh" lang="zh">死亡矿井内</span> </p><h3><span class="en">The Unsent Letter</span><span class="zh" lang="zh">未寄出的信</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Drops from Edwin VanCleef</span><span class="zh" lang="zh">艾德温·范克里夫掉落</span></p>
+        
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">A letter, sealed and never sent, tucked within a dead man&#x27;s coat. The hand is careful, the words bitter.</span><span class="zh" lang="zh">一封封好却从未寄出的信，藏在死者的外套里。字迹工整，字句苦涩。</span></p><p><span class="en">It nameth names in Stormwind. Someone there must read it.</span><span class="zh" lang="zh">信里点了暴风城里一些人的名字。那里得有人读到它。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">Loot An Unsent Letter from VanCleef (everyone in the group gets one) and carry it to Baros Alexston, City Architect, in Stormwind. It opens the chain into The Stockade.</span><span class="zh" lang="zh">从范克里夫身上拾取未寄出的信（队伍每人都有一封），交给暴风城的城市建筑师巴隆斯·阿历克斯顿。它会开启通往监狱的任务链。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">An Unsent Letter, from Edwin VanCleef</span><span class="zh" lang="zh">未寄出的信，由艾德温·范克里夫掉落</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Baros Alexston, Stormwind (about 49, 30.2)</span><span class="zh" lang="zh">暴风城，巴隆斯·阿历克斯顿（约 49, 30.2）</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">2,050 XP · 7 silver · start of the chain toward Seal of Wrynn</span><span class="zh" lang="zh">2,050 经验 · 7 银币 · 通往乌瑞恩印章的任务链开端</span></p>
+        <div class="qchain"><span class="qc-step"><span class="en">Group · 3 of 3</span><span class="zh" lang="zh">第 3 个，共 3 个</span></span> <b><span class="en">Gryan&#x27;s war on the Defias</span><span class="zh" lang="zh">格里安讨伐迪菲亚</span></b><div class="qnav"><a href="#d-defias" class="qjump" data-q="defias">← <span class="en">The Defias Brotherhood</span><span class="zh" lang="zh">迪菲亚兄弟会</span></a></div></div>
+      </article>
+      <article class="qcard" id="d-destruct">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv"><span class="en">Pick up at Lv 9</span><span class="zh" lang="zh">9 级可接</span></span> <span class="en">Westfall (new in Forever)</span><span class="zh" lang="zh">西部荒野（Forever 新任务）</span> <span class="qnew"><span class="en">New in Forever</span><span class="zh" lang="zh">Forever 新任务</span></span></p><h3><span class="en">Destruction in Deadmines</span><span class="zh" lang="zh">摧毁死亡矿井</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <p class="qgiver"><span class="qlbl"><span class="en">Starts with</span><span class="zh" lang="zh">发布者</span></span> <span class="en">Alba Fairmoon</span><span class="zh" lang="zh">阿尔芭·月光</span></p>
+        <div class="way"><code class="coord">/way Westfall 52.4 53.0 Alba Fairmoon</code><button type="button" class="copy-btn" data-copy="/way Westfall 52.4 53.0 Alba Fairmoon">Copy</button></div>
+        <h4 class="qsec"><span class="en">The tale</span><span class="zh" lang="zh">故事</span></h4><div class="qstory"><p><span class="en">Deep below Moonbrook the goblins stoke a forge that never sleepeth, and from it come the blades that bleed Westfall dry.</span><span class="zh" lang="zh">在月溪镇地下深处，地精守着一座永不熄灭的熔炉，从里面打出来的刀剑，让西部荒野流尽了血。</span></p><p><span class="en">Carry this bundle down, set it by the fires, and then run, friend. Run as though the earth itself were chasing thee.</span><span class="zh" lang="zh">把这包东西带下去，放在炉火旁，然后快跑，朋友。跑得好像大地本身在追你。</span></p></div>
+        <h4 class="qsec"><span class="en">What to do</span><span class="zh" lang="zh">任务目标</span></h4><p class="qobj"><span class="en">New in WoW Forever. Alba gives you Extra-Destructive Explosives: plant them by the hidden goblin forge, in the room where Gilnid is. Guides differ on whether an earlier Westfall chain is needed first.</span><span class="zh" lang="zh">WoW Forever 新任务。阿尔芭给你一包超强破坏炸药：把它放在隐藏的地精熔炉旁，也就是基尔尼格所在的房间。各攻略对是否需要先做西部荒野的前置任务说法不一。</span></p>
+        <h4 class="qsec"><span class="en">Quest item to grab</span><span class="zh" lang="zh">要拿的任务物品</span></h4><p class="qobj">🎒 <span class="en">Extra-Destructive Explosives (from Alba), used at the goblin forge</span><span class="zh" lang="zh">超强破坏炸药（阿尔芭给的），在地精熔炉使用</span></p>
+        <h4 class="qsec"><span class="en">Turn in to</span><span class="zh" lang="zh">交任务给</span></h4><p class="qobj">📍 <span class="en">Alba Fairmoon, at the Deadmines exit in the hills behind Moonbrook</span><span class="zh" lang="zh">阿尔芭·月光，在月溪镇后山的死亡矿井出口</span></p>
+        <h4 class="qsec"><span class="en">Rewards</span><span class="zh" lang="zh">奖励</span></h4><p class="qrew"><span class="en">2,700 XP · 10 silver · Stormwind reputation</span><span class="zh" lang="zh">2,700 经验 · 10 银币 · 暴风城声望</span></p>
+        
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="dm-stages-h">
+    <div class="sec-head"><p class="kicker"><span class="en">Inside the Deadmines</span><span class="zh" lang="zh">死亡矿井内部</span></p><h2 id="dm-stages-h"><span class="en">The route, stage by stage</span><span class="zh" lang="zh">路线，一段一段走</span></h2>
+      <p><span class="en">A straight line from the mine to the ship. Plan about an hour and a half.</span><span class="zh" lang="zh">从矿洞一路直走到船上，大约一个半小时。</span></p></div>
+    <ol class="glance"><li><span class="n">1</span><span><b><span class="en">Getting in</span><span class="zh" lang="zh">进本</span></b><span class="where"><span class="en">Fly to Sentinel Hill, ride south to Moonbrook, and enter the mine under the big ruined building in the village. Follow the tunnel past the Defias miners. The undead miners and Foreman Thistlenettle are here, before the portal, so finish Collecting Memories and Oh Brother first. The portal is at the bottom (about 42.5, 71.5).</span><span class="zh" lang="zh">飞到哨兵岭，往南骑到月溪镇，从村中那座大废墟下面进入矿洞。顺着矿道走过迪菲亚矿工。亡灵矿工和工头蓟草就在这里、传送门之前，所以先把收集记忆和我的兄弟做完。传送门在最下面（约 42.5, 71.5）。</span></span></span></li><li><span class="n">2</span><span><b><span class="en">Mine tunnels</span><span class="zh" lang="zh">矿道</span></b><span class="where"><span class="en">Rhahk&#x27;Zor waits behind the first doors, and Miner Johnson may appear nearby.</span><span class="zh" lang="zh">拉克佐在第一道门后等着，矿工约翰森可能会出现在附近。</span></span></span></li><li><span class="n">3</span><span><b><span class="en">Lumber mill</span><span class="zh" lang="zh">伐木场</span></b><span class="where"><span class="en">Sneed&#x27;s Shredder and Sneed. Grab the Gnoam Sprecklesprocket.</span><span class="zh" lang="zh">斯尼德的伐木机和斯尼德。拿格诺姆齿轮。</span></span></span></li><li><span class="n">4</span><span><b><span class="en">Goblin foundry</span><span class="zh" lang="zh">地精铸造厂</span></b><span class="where"><span class="en">Gilnid and his workers. Plant Alba&#x27;s explosives here.</span><span class="zh" lang="zh">基尔尼格和他的工人。在这里放置阿尔芭的炸药。</span></span></span></li><li><span class="n">5</span><span><b><span class="en">Ironclad Cove</span><span class="zh" lang="zh">铁甲湾</span></b><span class="where"><span class="en">The hidden shipyard: Captain Greenskin, Mr. Smite and Cookie on the ship, and Edwin VanCleef on the top deck.</span><span class="zh" lang="zh">隐藏的船坞：船上有绿皮队长、重拳先生和曲奇，顶层甲板上是艾德温·范克里夫。</span></span></span></li></ol>
+  </section>
+
+  <section aria-labelledby="dm-boss-h">
+    <div class="sec-head"><p class="kicker"><span class="en">Bosses in order</span><span class="zh" lang="zh">首领顺序</span></p><h2 id="dm-boss-h"><span class="en">Who you fight, and how</span><span class="zh" lang="zh">打谁，怎么打</span></h2></div>
+    <div class="qlist">
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 19</span> <span class="en">Mine tunnels, first boss</span><span class="zh" lang="zh">矿道，第一个首领</span></p><h3><span class="en">Rhahk&#x27;Zor</span><span class="zh" lang="zh">拉克佐</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">A huge ogre foreman who hits the tank hard and stuns for 3 seconds.</span><span class="zh" lang="zh">一个巨大的食人魔工头，打坦克很痛，还会击晕 3 秒。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Let the tank grab him and build threat before anyone attacks. Healer watches the tank during the stun.</span><span class="zh" lang="zh">让坦克先拉住他、稳住仇恨，其他人再打。击晕时治疗盯紧坦克。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Rhahk&#x27;Zor&#x27;s Hammer, Rockslicer, Ogre Loincloth</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 19</span> <span class="en">Mine tunnels; doesn&#x27;t always appear</span><span class="zh" lang="zh">矿道；不一定出现</span></p><h3><span class="en">Miner Johnson (optional)</span><span class="zh" lang="zh">矿工约翰森（可选）</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">Pierce Armor cuts the tank&#x27;s armor by 75% for 20 seconds, and he runs for help at 15%.</span><span class="zh" lang="zh">破甲会让坦克的护甲降低 75%，持续 20 秒；血量到 15% 时会逃跑叫帮手。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Burn him fast and stop him running: stun, snare or slow him near the end.</span><span class="zh" lang="zh">快速集火，别让他跑：快死时用击晕、定身或减速。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Gold-plated Buckler, Miner&#x27;s Cape</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 20</span> <span class="en">Lumber mill</span><span class="zh" lang="zh">伐木场</span></p><h3><span class="en">Sneed&#x27;s Shredder → Sneed</span><span class="zh" lang="zh">斯尼德的伐木机 → 斯尼德</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">The shredder uses Terrify (fear) and Distracting Pain. When it breaks, goblin Sneed jumps out and disarms the tank for 6 seconds.</span><span class="zh" lang="zh">伐木机会用恐惧和干扰之痛。机器被打坏后，地精斯尼德跳出来，缴械坦克 6 秒。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Tank keeps the shredder turned away; healer ready for the fear. Loot the Gnoam Sprecklesprocket from the shredder for Underground Assault.</span><span class="zh" lang="zh">坦克让伐木机背对大家；治疗准备应付恐惧。从伐木机身上拿格诺姆齿轮（地底突袭任务）。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Gold-flecked Gloves, Taskmaster Axe, Bandsaw Wristbands, Buzz Saw, Buzzer Blade</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 20</span> <span class="en">Goblin foundry</span><span class="zh" lang="zh">地精铸造厂</span></p><h3><span class="en">Gilnid</span><span class="zh" lang="zh">基尔尼格</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">A goblin smelter surrounded by workers. Casts Molten Metal.</span><span class="zh" lang="zh">被工人包围的地精熔炼工，会施放熔化金属。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Clear the workers first, then pull him. Interrupt Molten Metal. Plant Alba&#x27;s explosives in this room.</span><span class="zh" lang="zh">先清掉工人再拉他。打断熔化金属。在这个房间放置阿尔芭的炸药。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Smelting Pants, Lavishly Jeweled Ring, Goblin Hammer</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 20</span> <span class="en">Ironclad Cove, on the ship</span><span class="zh" lang="zh">铁甲湾，船上</span></p><h3><span class="en">Captain Greenskin</span><span class="zh" lang="zh">绿皮队长</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">A goblin captain with adds, a Poisoned Harpoon and a Cleave.</span><span class="zh" lang="zh">带着小怪的地精船长，会用淬毒鱼叉和顺劈斩。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Pull the adds off him first. Cure or interrupt the poison. Melee stay away from the tank&#x27;s front.</span><span class="zh" lang="zh">先把小怪拉开。驱散或打断毒。近战别站在坦克正面。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Emberstone Staff, Blackened Defias Belt, Impaling Harpoon</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 20</span> <span class="en">Ironclad Cove, on the ship</span><span class="zh" lang="zh">铁甲湾，船上</span></p><h3><span class="en">Mr. Smite</span><span class="zh" lang="zh">重拳先生</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">The first mate. At 66% and 33% health he stuns the whole group and swaps weapons; below 33% his Smite Slam stuns the tank.</span><span class="zh" lang="zh">大副。血量到 66% 和 33% 时会击晕全队并换武器；33% 以下他的重拳猛击会击晕坦克。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Save healing cooldowns for the last third. Everyone keep attacking right after the stuns.</span><span class="zh" lang="zh">最后三分之一血量时留好治疗技能。每次群晕结束后大家马上继续输出。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Smite&#x27;s Reaver, Thief&#x27;s Blade, Smite&#x27;s Mighty Hammer, First Mate Band</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 20</span> <span class="en">Ship deck</span><span class="zh" lang="zh">甲板</span></p><h3><span class="en">Cookie (optional)</span><span class="zh" lang="zh">曲奇（可选）</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">The murloc cook. Acid Splash hits everyone nearby every 5 seconds; heals himself with Cookie&#x27;s Cooking.</span><span class="zh" lang="zh">鱼人厨师。酸液飞溅每 5 秒伤害附近所有人；会用曲奇的烹饪给自己回血。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Ranged keep their distance. Interrupt Cookie&#x27;s Cooking below half health.</span><span class="zh" lang="zh">远程保持距离。半血以下打断曲奇的烹饪。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Cookie&#x27;s Tenderizer, Cookie&#x27;s Stirring Rod, Lookie&#x27;s Spyglass</p>
+      </article>
+      <article class="qcard dboss">
+        <div class="qhead"><div><p class="qmeta"><span class="spell-lv">Lv 21</span> <span class="en">Top deck of the ship, final boss</span><span class="zh" lang="zh">船顶甲板，最终首领</span></p><h3><span class="en">Edwin VanCleef</span><span class="zh" lang="zh">艾德温·范克里夫</span></h3></div>
+        <button type="button" class="qlang" aria-pressed="false" data-qlang><span class="en">中文</span><span class="zh">English</span></button></div>
+        <h4 class="qsec"><span class="en">What it does</span><span class="zh" lang="zh">首领技能</span></h4><p class="qobj"><span class="en">Leader of the Defias. Extra attacks on the tank; at half health he calls two Defias Blackguards.</span><span class="zh" lang="zh">迪菲亚的首领。对坦克有额外攻击；半血时召唤两个迪菲亚黑衣卫士。</span></p>
+        <h4 class="qsec"><span class="en">How to win</span><span class="zh" lang="zh">打法</span></h4><p class="qobj"><span class="en">Save stuns and cooldowns for the adds at 50%. Afterwards loot the Head of VanCleef and An Unsent Letter.</span><span class="zh" lang="zh">把击晕和大招留给 50% 时出的小怪。打完拾取范克里夫的头颅和未寄出的信。</span></p>
+        <h4 class="qsec"><span class="en">Notable loot</span><span class="zh" lang="zh">值得关注的掉落</span></h4><p class="qrew">Cape of the Brotherhood, Corsair&#x27;s Overshirt, Blackened Defias Armor, Cruel Barb</p>
+      </article>
+    </div>
+    <p class="small" style="margin-top:10px"><span class="en">Quest details from Icy Veins, FrostyBoost and Warcraft Tavern; bosses and route from Gamer Guides (WoW Forever, late 2026). Guides list slightly different levels and coordinates; your quest log is the final word. Tales are our own retellings; Chinese quest names follow the Chinese client where known, otherwise they are our translation.</span><span class="zh" lang="zh">任务信息来自 Icy Veins、FrostyBoost 和 Warcraft Tavern；首领和路线来自 Gamer Guides（WoW Forever，2026 年末）。各攻略的等级和坐标略有出入，以游戏任务日志为准。故事是我们自己的重新讲述；中文任务名尽量采用中文客户端译名，否则为我们的翻译。</span></p>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#elwynn-quests" data-page-link="elwynn">📜 Elwynn Quests</a>
+      <a class="primary" href="#goblin-moneybags" data-page-link="gold">💰 Goblin Moneybags →</a>
+    </nav>
+  </div>
+
   <!-- ================= PAGE · GOBLIN MONEYBAGS ================= -->
   <div class="page" id="page-gold" hidden>
     <header class="hero">
@@ -4327,6 +4556,7 @@ pre.macro-code{
     westfall: document.getElementById('page-westfall'),
     elwynn: document.getElementById('page-elwynn'),
     gold: document.getElementById('page-gold'),
+    deadmines: document.getElementById('page-deadmines'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
     sleeping: document.getElementById('page-sleeping'),
@@ -4343,13 +4573,14 @@ pre.macro-code{
     westfall: 'Westfall Info — Coordinates, Forges & Anvils, Westfall Stew',
     elwynn: 'Elwynn Quests — Every Quest in English and Chinese',
     gold: 'Goblin Moneybags — My Gold-Making Brag Board',
+    deadmines: 'The Deadmines — Quests, Loot Checklist and Bosses',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
     sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', gold: 'goblin-moneybags', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', gold: 'goblin-moneybags', deadmines: 'deadmines', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -4397,6 +4628,7 @@ pre.macro-code{
     if (hash === 'westfall-info') { showPage('westfall'); return; }
     if (hash === 'elwynn-quests') { showPage('elwynn'); return; }
     if (hash === 'goblin-moneybags') { showPage('gold'); return; }
+    if (hash === 'deadmines') { showPage('deadmines'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
     if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
@@ -4707,6 +4939,29 @@ pre.macro-code{
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
 })();
 </script>
+
+<script>
+(function(){
+  var pg = document.getElementById('page-deadmines'); if (!pg) return;
+  var cards = [].slice.call(pg.querySelectorAll('.qcard')), all = document.getElementById('dmAllLang');
+  function setCard(c, on){ c.classList.toggle('zh-on', on); c.querySelector('[data-qlang]').setAttribute('aria-pressed', on); }
+  function setAll(on){ pg.classList.toggle('zh-all', on); all.setAttribute('aria-pressed', on); cards.forEach(function(c){ setCard(c, on); }); try{ localStorage.setItem('dmZh', on ? '1' : '0'); }catch(e){} }
+  all.addEventListener('click', function(){ setAll(!pg.classList.contains('zh-all')); });
+  cards.forEach(function(c){ c.querySelector('[data-qlang]').addEventListener('click', function(){ setCard(c, !c.classList.contains('zh-on')); }); });
+  pg.addEventListener('click', function(e){
+    var a = e.target.closest('.qjump'); if (!a) return; e.preventDefault();
+    var el = document.getElementById('d-' + a.dataset.q); if (!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1600);
+  });
+  var boxes = [].slice.call(pg.querySelectorAll('[data-dm]')), saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('dmCheck') || '{}'); }catch(e){}
+  function save(){ var o = {}; boxes.forEach(function(b){ o[b.dataset.dm] = b.checked; }); try{ localStorage.setItem('dmCheck', JSON.stringify(o)); }catch(e){} }
+  boxes.forEach(function(b){ b.checked = !!saved[b.dataset.dm]; b.addEventListener('change', save); });
+  document.getElementById('dmReset').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); save(); });
+  var z = null; try{ z = localStorage.getItem('dmZh'); }catch(e){} if (z === '1') setAll(true);
+})();
+</script>
+
 
 
 </body>
