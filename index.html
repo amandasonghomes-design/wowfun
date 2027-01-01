@@ -3045,6 +3045,34 @@ pre.macro-code{
     </div>
   </section>
 
+  <section aria-labelledby="dg-solo-h">
+    <div class="sec-head">
+      <p class="kicker">Solo tricks · Also handy out in the world</p>
+      <h2 id="dg-solo-h">Fight back, and pick targets by hovering</h2>
+      <p>Ever stood still while a mob chewed on you? Your character only swings back on its own when that mob is already your target. This key fixes it.</p>
+    </div>
+    <div class="grid2">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Melee · Fight back</span><span class="danger-tag safe">Any class</span></div>
+        <h4>Grab the nearest enemy and fight back</h4>
+        <p class="macro-what">If you have no living enemy targeted, it picks the closest one; then it starts your auto attack. Press it whenever something jumps you.</p>
+        <pre class="macro-code">#showtooltip
+/targetenemy [noharm][dead]
+/startattack</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Blizzard's own keys do the same in two presses: <b>Tab</b> targets the nearest enemy, and <b>T</b> is Start Attack.</p>
+      </article>
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Target only</span><span class="danger-tag safe">Any class</span></div>
+        <h4>Target by hovering, no attack</h4>
+        <p class="macro-what">Hover over a mob and press the key: it becomes your target, nothing more. Walking close won't start a fight by itself, though an angry mob may still attack you first.</p>
+        <pre class="macro-code">/target [@mouseover,harm,nodead]</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Want it as your focus instead? Use /focus [@mouseover,harm,nodead].</p>
+      </article>
+    </div>
+  </section>
+
     <nav class="page-nav" aria-label="More pages">
       <a href="#mage-macros" data-page-link="macros">🔮 Mage Macros</a>
       <a class="primary" href="#deadmines" data-page-link="deadmines">⚓ The Deadmines →</a>
