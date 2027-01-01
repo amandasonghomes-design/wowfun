@@ -1005,6 +1005,11 @@ pre.macro-code{
         <span><b>Mage Macros</b><small>Home — copy-ready spellbook macros</small></span>
         <span class="menu-arrow" aria-hidden="true">›</span>
       </a>
+      <a href="#dungeon-macros" data-page="dungeon">
+        <span class="menu-ico" aria-hidden="true">⚔</span>
+        <span><b>Dungeon Macros</b><small>Follow the tank with one key, any class</small></span>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
       <a href="#mage-talent" data-page="talents">
         <span class="menu-ico" aria-hidden="true">❄️</span>
         <span><b>Mage Talent</b><small>Frost &amp; Arcane build for level 20</small></span>
@@ -2932,6 +2937,120 @@ pre.macro-code{
     </nav>
   </div>
 
+  <!-- ================= PAGE · DUNGEON MACROS ================= -->
+  <div class="page" id="page-dungeon" hidden>
+    <header class="hero">
+      <svg class="hero-compass" aria-hidden="true"><use href="#i-compass"/></svg>
+      <svg class="hero-compass left" aria-hidden="true"><use href="#i-compass"/></svg>
+      <div class="wax-seal" aria-hidden="true">⚔</div>
+      <p class="kicker">WoW Forever · Group play · Works on every character</p>
+      <h1>Dungeon Macros <span class="thin">Follow the tank with one key</span></h1>
+      <p class="lede">In a dungeon, the easiest way to help is to hit whatever the tank is hitting. Set the tank as your <b>focus</b> once, then one key jumps you onto the tank's enemy, whichever class you are playing.</p>
+      <div class="rule" aria-hidden="true"><span>✦</span></div>
+      <div class="facts">
+        <div class="fact"><b>1</b><span>click to set the tank as focus</span></div>
+        <div class="fact"><b>2</b><span>kinds of macro: switch or don't switch</span></div>
+        <div class="fact"><b>0</b><span>mouse aiming needed</span></div>
+      </div>
+    </header>
+
+  <section aria-labelledby="dg-focus-h">
+    <div class="sec-head">
+      <p class="kicker">Step 1 · Once per group</p>
+      <h2 id="dg-focus-h">Set the tank as your focus</h2>
+      <p>Your focus is a second "remembered" player that stays in a small frame on its own, while your normal target keeps changing. Set it once when the group starts.</p>
+    </div>
+    <ol class="glance">
+      <li><span class="n">1</span><span><b>Click the tank</b><span class="where">Click their character or their name in the party frame.</span></span></li>
+      <li><span class="n">2</span><span><b>Type /focus</b><span class="where">Or right-click their portrait and choose Set Focus. A small frame with the tank's name appears, and beside it, whoever the tank is fighting.</span></span></li>
+      <li><span class="n">3</span><span><b>That's it</b><span class="where">The focus stays on the tank until you change it or leave the group. New group, new tank: set it again.</span></span></li>
+    </ol>
+    <div class="grid2" style="margin-top:14px">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Focus · Setup</span><span class="danger-tag safe">Any class</span></div>
+        <h4>Set focus by hovering</h4>
+        <p class="macro-what">Hover your mouse over the tank (or their party frame) and press the key. With nothing under the mouse, it focuses your current target instead.</p>
+        <pre class="macro-code">/focus [@mouseover,exists][]</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Handy if you'd rather not type /focus every run.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="dg-a-h">
+    <div class="sec-head">
+      <p class="kicker">Step 2 · Kind A · Switch to the tank's enemy</p>
+      <h2 id="dg-a-h">Attack what the tank attacks</h2>
+      <p>Press the key and the tank's enemy becomes <b>your</b> target: its name and health bar show in your normal target frame, and you start fighting it. The tank stays in the little focus frame. Your mouse can be anywhere. When the tank moves on, press the key again.</p>
+    </div>
+    <div class="grid2">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Melee · Rogue, Warrior, Paladin</span><span class="danger-tag safe">Melee</span></div>
+        <h4>Assist the tank + auto attack</h4>
+        <p class="macro-what">Takes the tank's target and starts your free auto attack (no energy or mana needed). Follow up with Sinister Strike or your other moves.</p>
+        <pre class="macro-code">#showtooltip
+/assist focus
+/startattack</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">/startattack only turns on melee swings.</p>
+      </article>
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Casters · Mage, Priest, Warlock</span><span class="danger-tag safe">Casters</span></div>
+        <h4>Assist the tank + cast a spell</h4>
+        <p class="macro-what">Takes the tank's target and casts your main spell at it.</p>
+        <pre class="macro-code">#showtooltip Frostbolt
+/assist focus
+/cast Frostbolt</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Swap Frostbolt for your own spell: Fireball, Smite, Shadow Bolt…</p>
+      </article>
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Hunter</span><span class="danger-tag safe">Hunter</span></div>
+        <h4>Assist the tank + Auto Shot</h4>
+        <p class="macro-what">Takes the tank's target and starts Auto Shot. The ! stops a second press from turning Auto Shot off.</p>
+        <pre class="macro-code">#showtooltip
+/assist focus
+/cast !Auto Shot</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Send your pet too: add a line /petattack at the end.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="dg-b-h">
+    <div class="sec-head">
+      <p class="kicker">Kind B · Don't switch</p>
+      <h2 id="dg-b-h">Hit the tank's enemy without changing your target</h2>
+      <p>Say you are fighting <b>mob A</b> and the tank is fighting <b>mob B</b>. Press this key and the spell flies at mob B, while mob A stays your target. Clever, but easy to lose track of, so for everyday dungeons Kind A is the simpler choice.</p>
+    </div>
+    <div class="grid2">
+      <article class="macro-card">
+        <div class="macro-top"><span class="macro-school">Any spell</span><span class="danger-tag safe">Any class</span></div>
+        <h4>Cast at the tank's target</h4>
+        <p class="macro-what">Fires the spell at whatever the tank is fighting. If the tank has no living enemy, it casts at your own target instead.</p>
+        <pre class="macro-code">#showtooltip Frostbolt
+/cast [@focustarget,harm,nodead][] Frostbolt</pre>
+        <div class="macro-actions"><button type="button" class="copy-btn" data-copy-macro>Copy macro</button></div>
+        <p class="macro-what">Works with any single-target spell: swap in Sinister Strike, Arcane Shot, Smite…</p>
+      </article>
+      <div class="check-card">
+        <h3>Good to know</h3>
+        <ul class="ticks">
+          <li><b>No focus set?</b> <span class="why">/assist focus does nothing. Set the focus first (Step 1).</span></li>
+          <li><b>Making a macro</b> <span class="why">type /macro, press New, pick the question mark icon, paste, Save, then drag it to your action bar.</span></li>
+          <li><b>One page, every character</b> <span class="why">macros made under "General Macros" are shared by all your characters; "Character Specific" ones belong to one.</span></li>
+          <li><b>Kind A vs Kind B</b> <span class="why">A moves your target to the tank's enemy; B hits it but leaves your target alone.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+    <nav class="page-nav" aria-label="More pages">
+      <a href="#mage-macros" data-page-link="macros">🔮 Mage Macros</a>
+      <a class="primary" href="#deadmines" data-page-link="deadmines">⚓ The Deadmines →</a>
+    </nav>
+  </div>
+
   <!-- ================= PAGE · DEADMINES ================= -->
   <div class="page" id="page-deadmines" hidden>
     <header class="hero">
@@ -4572,6 +4691,7 @@ pre.macro-code{
     elwynn: document.getElementById('page-elwynn'),
     gold: document.getElementById('page-gold'),
     deadmines: document.getElementById('page-deadmines'),
+    dungeon: document.getElementById('page-dungeon'),
     alchemy: document.getElementById('page-alchemy'),
     featured: document.getElementById('page-featured'),
     sleeping: document.getElementById('page-sleeping'),
@@ -4589,13 +4709,14 @@ pre.macro-code{
     elwynn: 'Elwynn Quests — Every Quest in English and Chinese',
     gold: 'Goblin Moneybags — My Gold-Making Brag Board',
     deadmines: 'The Deadmines — Quests, Loot Checklist and Bosses',
+    dungeon: 'Dungeon Macros — Follow the Tank, Any Class',
     alchemy: 'Alchemist Guide — Early Potions That Make Money',
     featured: 'WoW Forever Quest Atlas — Featured Quests',
     sleeping: 'Cozy Sleeping Bag Quest Map — Alliance Level 19, from Westfall',
     books: 'Book Locations — Alliance Library Book Gathering, Low to High',
     more: 'More Quest Lines — Coming Soon'
   };
-  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', gold: 'goblin-moneybags', deadmines: 'deadmines', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
+  var pageHashes = { macros: 'mage-macros', talents: 'mage-talent', keys: 'shortcut-keys', pally: 'pally-talent', rogue: 'rogue-talent', hunter: 'hunter-spells', westfall: 'westfall-info', elwynn: 'elwynn-quests', gold: 'goblin-moneybags', deadmines: 'deadmines', dungeon: 'dungeon-macros', alchemy: 'alchemist-guide', featured: 'featured', sleeping: 'sleeping-bag', books: 'book-locations', more: 'more-quests' };
   function showPage(name, targetId, opts){
     if (!pageViews[name]) name = 'macros';
     Object.keys(pageViews).forEach(function(key){
@@ -4644,6 +4765,7 @@ pre.macro-code{
     if (hash === 'elwynn-quests') { showPage('elwynn'); return; }
     if (hash === 'goblin-moneybags') { showPage('gold'); return; }
     if (hash === 'deadmines') { showPage('deadmines'); return; }
+    if (hash === 'dungeon-macros') { showPage('dungeon'); return; }
     if (hash === 'alchemist-guide') { showPage('alchemy'); return; }
     if (hash === 'sleeping-bag') { showPage('sleeping'); return; }
     if (hash === 'book-locations' || hash === 'books-h') { showPage('books'); return; }
